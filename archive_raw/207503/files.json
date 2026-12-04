@@ -1,1 +1,38 @@
-[]
+[
+  {
+    "name": "w4l-efuse-summary-lamp2-redacted.txt",
+    "description": "Read-only eFuse summary of the second bulb. DISABLE_APP_CPU is set, so the chip is single core, and the stored MAC CRC (0x95) differs from the calculated one (0xaa). The MAC and the factory data bytes are hidden. Nothing was burned. plain - 7.67 kB - 12/01/2026 at 16:56",
+    "meta": "",
+    "url": "https://cdn.hackaday.io/files/2075038877808352/w4l-efuse-summary-lamp2-redacted.txt"
+  },
+  {
+    "name": "w4l-mac-crc-bootloop-log.txt",
+    "description": "UART log of the ESPHome build crashing in a boot loop on the W4L bulb. The factory MAC checksum in eFuse is invalid, so ESP-IDF 5.5 aborts in esp_phy_load_cal_and_init. This is the problem that the MAC CRC bypass option solves plain - 11.17 kB - 12/01/2026 at 16:55",
+    "meta": "",
+    "url": "https://cdn.hackaday.io/files/2075038877808352/w4l-mac-crc-bootloop-log.txt"
+  },
+  {
+    "name": "w4l-esptool-chip-info.txt",
+    "description": "esptool output for the ESP32 in the bulb: revision v1.0, single core, 240 MHz, 40 MHz crystal. The MAC address is hidden plain - 502.00 bytes - 12/01/2026 at 16:55",
+    "meta": "",
+    "url": "https://cdn.hackaday.io/files/2075038877808352/w4l-esptool-chip-info.txt"
+  },
+  {
+    "name": "secrets.yaml.example",
+    "description": "Template of the secrets file for a local build. Every key is explained, including how to make the API key. example - 1.04 kB - 12/01/2026 at 16:23",
+    "meta": "",
+    "url": "https://cdn.hackaday.io/files/2075038877808352/secrets.yaml.example"
+  },
+  {
+    "name": "w4l_light-component.zip",
+    "description": "The ESPHome light component for the W4L bulb. It holds the colour temperature table, the RGB to LED matrix, the minimum brightness handling and the pure blue mode. The maths in w4l_math.h has no ESPHome dependency and is easy to reuse in other firmware. x-zip-compressed - 4.70 kB - 12/01/2026 at 16:22",
+    "meta": "",
+    "url": "https://cdn.hackaday.io/files/2075038877808352/w4l_light-component.zip"
+  },
+  {
+    "name": "uart-log-example.txt",
+    "description": "UART boot log of the stock Yeelight firmware at 115200 baud with the esptool chip and flash info. Device id and MAC address are hidden. This is the stock firmware, not the ESPHome build. plain - 1.64 kB - 12/01/2026 at 15:51",
+    "meta": "",
+    "url": "https://cdn.hackaday.io/files/2075038877808352/uart-log-example.txt"
+  }
+]

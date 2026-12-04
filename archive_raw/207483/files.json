@@ -1,1 +1,8 @@
-[]
+[
+  {
+    "name": "unlock_wipe.py",
+    "description": "Optional MicroPython helper script for Raspberry Pi Pico (RP2040). Deterministically halts the TLSR8359 CPU out of reset, clears SPI flash SR1/SR2 write-protection locks, and erases only the three boot slots (0x00000, 0x20000, 0x40000) while preserving upper-flash factory panel calibration so you can flash cleanly via USB-UART. x-python - 2.16 kB - 11/30/2026 at 14:51",
+    "meta": "",
+    "url": "https://cdn.hackaday.io/files/2074838876952672/unlock_wipe.py"
+  }
+]

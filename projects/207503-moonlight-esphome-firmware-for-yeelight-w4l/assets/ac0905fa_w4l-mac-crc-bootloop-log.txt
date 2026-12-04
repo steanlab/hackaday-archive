@@ -1,0 +1,207 @@
+# ESP32 boot loop of ESPHome on the W4L bulb when the factory MAC CRC in eFuse is invalid.
+# ESP-IDF 5.5.6, unicore bootloader, no MAC CRC bypass in this build.
+# The abort comes from esp_efuse_mac_get_default() inside esp_phy_load_cal_and_init().
+
+ELF file SHA256: 684066368
+
+Rebooting...
+ets Jun  8 2016 00:22:57
+
+rst:0xc (SW_CPU_RESET),boot:0x13 (SPI_FAST_FLASH_BOOT)
+configsip: 0, SPIWP:0xee
+clk_drv:0x00,q_drv:0x00,d_drv:0x00,cs0_drv:0x00,hd_drv:0x00,wp_drv:0x00
+mode:DIO, clock div:2
+load:0x3fff0030,len:6176
+load:0x40078000,len:15796
+ho 0 tail 12 room 4
+load:0x40080400,len:3660
+entry 0x40080610
+I (29) boot: ESP-IDF v5.5.6 2nd stage bootloader
+W (29) boot: Unicore bootloader
+I (29) boot: chip revision: v1.0
+I (29) boot.esp32: SPI Speed      : 40MHz
+I (33) boot.esp32: SPI Mode       : DIO
+I (36) boot.esp32: SPI Flash Size : 4MB
+I (40) boot: Partition Table:
+I (42) boot: ## Label            Usage          Type ST Offset   Length
+I (49) boot:  0 otadata          OTA data         01 00 00009000 00002000
+I (55) boot:  1 phy_init         RF data          01 01 0000b000 00001000
+I (62) boot:  2 app0             OTA app          00 10 00010000 001c0000
+I (68) boot:  3 app1             OTA app          00 11 001d0000 001c0000
+I (75) boot:  4 nvs              WiFi data        01 02 00390000 00070000
+I (82) esp_image: segment 0: paddr=00010020 vaddr=3f400020 size=2f824h (194596) map
+I (155) esp_image: segment 1: paddr=0003f84c vaddr=3ffbdb60 size=007cch (  1996) load
+I (156) esp_image: segment 2: paddr=00040020 vaddr=400d0020 size=f8e2ch (1019436) map
+I (507) esp_image: segment 3: paddr=00138e54 vaddr=3ffbe32c size=045fch ( 17916) load
+I (514) esp_image: segment 4: paddr=0013d458 vaddr=40080000 size=196a0h (104096) load
+I (556) esp_image: segment 5: paddr=00156b00 vaddr=50000000 size=00020h (    32) load
+I (568) boot: Loaded app from partition at offset 0x10000
+E (586) system_api: Base MAC address version error, version = 106
+␛[0;32m[I][logger:136]: Log initialized␛[0m
+␛[1;31m[E][esp32.crash:451]: *** CRASH DETECTED ON PREVIOUS BOOT ***␛[0m
+␛[1;31m[E][esp32.crash:456]:   Reason: Abort␛[0m
+␛[1;31m[E][esp32.crash:458]:   Crashed core: 0␛[0m
+␛[1;31m[E][esp32.crash:465]:   PC:  0x4008E4FC  (fault location)␛[0m
+␛[1;31m[E][esp32.crash:374]:   BT0: 0x4008E4F9  (backtrace)␛[0m
+␛[1;31m[E][esp32.crash:374]:   BT1: 0x4008E4C1  (backtrace)␛[0m
+␛[1;31m[E][esp32.crash:374]:   BT2: 0x40092052  (backtrace)␛[0m
+␛[1;31m[E][esp32.crash:374]:   BT3: 0x4008E477  (backtrace)␛[0m
+␛[1;31m[E][esp32.crash:374]:   BT4: 0x40141EF2  (backtrace)␛[0m
+␛[1;31m[E][esp32.crash:374]:   BT5: 0x40141FB1  (backtrace)␛[0m
+␛[1;31m[E][esp32.crash:374]:   BT6: 0x401C4C89  (backtrace)␛[0m
+␛[1;31m[E][esp32.crash:374]:   BT7: 0x40175FA5  (backtrace)␛[0m
+␛[1;31m[E][esp32.crash:374]:   BT8: 0x40176911  (backtrace)␛[0m
+␛[1;31m[E][esp32.crash:374]:   BT9: 0x40174732  (backtrace)␛[0m
+␛[1;31m[E][esp32.crash:374]:   BT10: 0x400933B1  (backtrace)␛[0m
+␛[1;31m[E][esp32.crash:490]: Use: addr2line -pfiaC -e firmware.elf 0x4008E4FC 0x4008E4F9 0x4008E4C1 0x40092052 0x4008E477 0x40141EF2 0x40141FB1 0x401C4C89 0x40175FA5 0x40176911 0x40174732 0x400933B1␛[0m
+␛[0;35m[C][safe_mode:205]: Unsuccessful boot attempts: 5␛[0m
+␛[0;36m[D][preferences:255]: Writing 1 items: 0 cached, 1 written, 0 failed␛[0m
+␛[0;32m[I][app:073]: Running through setup()␛[0m
+␛[0;36m[D][template.select:033]: State from initial (no valid storedESP_ERROR_CHECK failed: esp_err_t 0x109 (ESP_ERR_INVALID_CRC) at 0x40141ef2
+file: "phy_init.c" line 989
+func: esp_phy_load_cal_and_init
+expression: esp_efuse_mac_get_default(sta_mac)
+
+abort() was called at PC 0x4008e477 on core 0
+
+
+Backtrace: 0x4008e4f9:0x3ffd5420 0x4008e4c1:0x3ffd5440 0x40092052:0x3ffd5460 0x4008e477:0x3ffd54d0 0x40141ef2:0x3ffd5500 0x40141fb1:0x3ffd5530 0x401c4c89:0x3ffd5550 0x40175fa5:0x3ffd5570 0x40176911:0x3ffd5590 0x40174732:0x3ffd55b0 0x400933b1:0x3ffd55d0
+
+
+
+
+ELF file SHA256: 684066368
+
+Rebooting...
+ets Jun  8 2016 00:22:57
+rst:0xc (SW_CPU_RESET),boot:0x13 (SPI_FAST_FLASH_BOOT)
+configsip: 0, SPIWP:0xee
+clk_drv:0x00,q_drv:0x00,d_drv:0x00,cs0_drv:0x00,hd_drv:0x00,wp_drv:0x00
+mode:DIO, clock div:2
+load:0x3fff0030,len:6176
+load:0x40078000,len:15796
+ho 0 tail 12 room 4
+load:0x40080400,len:3660
+entry 0x40080610
+I (29) boot: ESP-IDF v5.5.6 2nd stage bootloader
+W (29) boot: Unicore bootloader
+I (29) boot: chip revision: v1.0
+I (29) boot.esp32: SPI Speed      : 40MHz
+I (33) boot.esp32: SPI Mode       : DIO
+I (36) boot.esp32: SPI Flash Size : 4MB
+I (40) boot: Partition Table:
+I (42) boot: ## Label            Usage          Type ST Offset   Length
+I (49) boot:  0 otadata          OTA data         01 00 00009000 00002000
+I (55) boot:  1 phy_init         RF data          01 01 0000b000 00001000
+I (62) boot:  2 app0             OTA app          00 10 00010000 001c0000
+I (68) boot:  3 app1             OTA app          00 11 001d0000 001c0000
+I (75) boot:  4 nvs              WiFi data        01 02 00390000 00070000
+I (82) esp_image: segment 0: paddr=00010020 vaddr=3f400020 size=2f824h (194596) map
+I (155) esp_image: segment 1: paddr=0003f84c vaddr=3ffbdb60 size=007cch (  1996) load
+I (156) esp_image: segment 2: paddr=00040020 vaddr=400d0020 size=f8e2ch (1019436) map
+I (507) esp_image: segment 3: paddr=00138e54 vaddr=3ffbe32c size=045fch ( 17916) load
+I (514) esp_image: segment 4: paddr=0013d458 vaddr=40080000 size=196a0h (104096) load
+I (556) esp_image: segment 5: paddr=00156b00 vaddr=50000000 size=00020h (    32) load
+I (568) boot: Loaded app from partition at offset 0x10000
+E (586) system_api: Base MAC address version error, version = 106
+␛[0;32m[I][logger:136]: Log initialized␛[0m
+␛[1;31m[E][esp32.crash:451]: *** CRASH DETECTED ON PREVIOUS BOOT ***␛[0m
+␛[1;31m[E][esp32.crash:456]:   Reason: Abort␛[0m
+␛[1;31m[E][esp32.crash:458]:   Crashed core: 0␛[0m
+␛[1;31m[E][esp32.crash:465]:   PC:  0x4008E4FC  (fault location)␛[0m
+␛[1;31m[E][esp32.crash:374]:   BT0: 0x4008E4F9  (backtrace)␛[0m
+␛[1;31m[E][esp32.crash:374]:   BT1: 0x4008E4C1  (backtrace)␛[0m
+␛[1;31m[E][esp32.crash:374]:   BT2: 0x40092052  (backtrace)␛[0m
+␛[1;31m[E][esp32.crash:374]:   BT3: 0x4008E477  (backtrace)␛[0m
+␛[1;31m[E][esp32.crash:374]:   BT4: 0x40141EF2  (backtrace)␛[0m
+␛[1;31m[E][esp32.crash:374]:   BT5: 0x40141FB1  (backtrace)␛[0m
+␛[1;31m[E][esp32.crash:374]:   BT6: 0x401C4C89  (backtrace)␛[0m
+␛[1;31m[E][esp32.crash:374]:   BT7: 0x40175FA5  (backtrace)␛[0m
+␛[1;31m[E][esp32.crash:374]:   BT8: 0x40176911  (backtrace)␛[0m
+␛[1;31m[E][esp32.crash:374]:   BT9: 0x40174732  (backtrace)␛[0m
+␛[1;31m[E][esp32.crash:374]:   BT10: 0x400933B1  (backtrace)␛[0m
+␛[1;31m[E][esp32.crash:490]: Use: addr2line -pfiaC -e firmware.elf 0x4008E4FC 0x4008E4F9 0x4008E4C1 0x40092052 0x4008E477 0x40141EF2 0x40141FB1 0x401C4C89 0x40175FA5 0x40176911 0x40174732 0x400933B1␛[0m
+␛[0;35m[C][safe_mode:205]: Unsuccessful boot attempts: 6␛[0m
+␛[0;36m[D][preferences:255]: Writing 1 items: 0 cached, 1 written, 0 failed␛[0m
+␛[0;32m[I][app:073]: Running through setup()␛[0m
+␛[0;36m[D][template.select:033]: State from initial (no valid storedESP_ERROR_CHECK failed: esp_err_t 0x109 (ESP_ERR_INVALID_CRC) at 0x40141ef2
+file: "phy_init.c" line 989
+func: esp_phy_load_cal_and_init
+expression: esp_efuse_mac_get_default(sta_mac)
+
+abort() was called at PC 0x4008e477 on core 0
+
+
+Backtrace: 0x4008e4f9:0x3ffd5420 0x4008e4c1:0x3ffd5440 0x40092052:0x3ffd5460 0x4008e477:0x3ffd54d0 0x40141ef2:0x3ffd5500 0x40141fb1:0x3ffd5530 0x401c4c89:0x3ffd5550 0x40175fa5:0x3ffd5570 0x40176911:0x3ffd5590 0x40174732:0x3ffd55b0 0x400933b1:0x3ffd55d0
+
+
+
+
+ELF file SHA256: 684066368
+
+Rebooting...
+ets Jun  8 2016 00:22:57
+rst:0xc (SW_CPU_RESET),boot:0x13 (SPI_FAST_FLASH_BOOT)
+configsip: 0, SPIWP:0xee
+clk_drv:0x00,q_drv:0x00,d_drv:0x00,cs0_drv:0x00,hd_drv:0x00,wp_drv:0x00
+mode:DIO, clock div:2
+load:0x3fff0030,len:6176
+load:0x40078000,len:15796
+ho 0 tail 12 room 4
+load:0x40080400,len:3660
+entry 0x40080610
+I (29) boot: ESP-IDF v5.5.6 2nd stage bootloader
+W (29) boot: Unicore bootloader
+I (29) boot: chip revision: v1.0
+I (29) boot.esp32: SPI Speed      : 40MHz
+I (33) boot.esp32: SPI Mode       : DIO
+I (36) boot.esp32: SPI Flash Size : 4MB
+I (40) boot: Partition Table:
+I (42) boot: ## Label            Usage          Type ST Offset   Length
+I (49) boot:  0 otadata          OTA data         01 00 00009000 00002000
+I (55) boot:  1 phy_init         RF data          01 01 0000b000 00001000
+I (62) boot:  2 app0             OTA app          00 10 00010000 001c0000
+I (68) boot:  3 app1             OTA app          00 11 001d0000 001c0000
+I (75) boot:  4 nvs              WiFi data        01 02 00390000 00070000
+I (82) esp_image: segment 0: paddr=00010020 vaddr=3f400020 size=2f824h (194596) map
+I (155) esp_image: segment 1: paddr=0003f84c vaddr=3ffbdb60 size=007cch (  1996) load
+I (156) esp_image: segment 2: paddr=00040020 vaddr=400d0020 size=f8e2ch (1019436) map
+I (507) esp_image: segment 3: paddr=00138e54 vaddr=3ffbe32c size=045fch ( 17916) load
+I (514) esp_image: segment 4: paddr=0013d458 vaddr=40080000 size=196a0h (104096) load
+I (556) esp_image: segment 5: paddr=00156b00 vaddr=50000000 size=00020h (    32) load
+I (568) boot: Loaded app from partition at offset 0x10000
+E (586) system_api: Base MAC address version error, version = 106
+␛[0;32m[I][logger:136]: Log initialized␛[0m
+␛[1;31m[E][esp32.crash:451]: *** CRASH DETECTED ON PREVIOUS BOOT ***␛[0m
+␛[1;31m[E][esp32.crash:456]:   Reason: Abort␛[0m
+␛[1;31m[E][esp32.crash:458]:   Crashed core: 0␛[0m
+␛[1;31m[E][esp32.crash:465]:   PC:  0x4008E4FC  (fault location)␛[0m
+␛[1;31m[E][esp32.crash:374]:   BT0: 0x4008E4F9  (backtrace)␛[0m
+␛[1;31m[E][esp32.crash:374]:   BT1: 0x4008E4C1  (backtrace)␛[0m
+␛[1;31m[E][esp32.crash:374]:   BT2: 0x40092052  (backtrace)␛[0m
+␛[1;31m[E][esp32.crash:374]:   BT3: 0x4008E477  (backtrace)␛[0m
+␛[1;31m[E][esp32.crash:374]:   BT4: 0x40141EF2  (backtrace)␛[0m
+␛[1;31m[E][esp32.crash:374]:   BT5: 0x40141FB1  (backtrace)␛[0m
+␛[1;31m[E][esp32.crash:374]:   BT6: 0x401C4C89  (backtrace)␛[0m
+␛[1;31m[E][esp32.crash:374]:   BT7: 0x40175FA5  (backtrace)␛[0m
+␛[1;31m[E][esp32.crash:374]:   BT8: 0x40176911  (backtrace)␛[0m
+␛[1;31m[E][esp32.crash:374]:   BT9: 0x40174732  (backtrace)␛[0m
+␛[1;31m[E][esp32.crash:374]:   BT10: 0x400933B1  (backtrace)␛[0m
+␛[1;31m[E][esp32.crash:490]: Use: addr2line -pfiaC -e firmware.elf 0x4008E4FC 0x4008E4F9 0x4008E4C1 0x40092052 0x4008E477 0x40141EF2 0x40141FB1 0x401C4C89 0x40175FA5 0x40176911 0x40174732 0x400933B1␛[0m
+␛[0;35m[C][safe_mode:205]: Unsuccessful boot attempts: 7␛[0m
+␛[0;36m[D][preferences:255]: Writing 1 items: 0 cached, 1 written, 0 failed␛[0m
+␛[0;32m[I][app:073]: Running through setup()␛[0m
+␛[0;36m[D][template.select:033]: State from initial (no valid storedESP_ERROR_CHECK failed: esp_err_t 0x109 (ESP_ERR_INVALID_CRC) at 0x40141ef2
+file: "phy_init.c" line 989
+func: esp_phy_load_cal_and_init
+expression: esp_efuse_mac_get_default(sta_mac)
+
+abort() was called at PC 0x4008e477 on core 0
+
+
+Backtrace: 0x4008e4f9:0x3ffd5420 0x4008e4c1:0x3ffd5440 0x40092052:0x3ffd5460 0x4008e477:0x3ffd54d0 0x40141ef2:0x3ffd5500 0x40141fb1:0x3ffd5530 0x401c4c89:0x3ffd5550 0x40175fa5:0x3ffd5570 0x40176911:0x3ffd5590 0x40174732:0x3ffd55b0 0x400933b1:0x3ffd55d0
+
+
+
+
+ELF file SHA256: 684066368

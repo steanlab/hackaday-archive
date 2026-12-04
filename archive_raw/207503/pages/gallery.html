@@ -1,0 +1,648 @@
+<!doctype html>
+<!--[if lt IE 7]> <html class="no-js lt-ie9 lt-ie8 lt-ie7" lang="en"> <![endif]-->
+<!--[if IE 7]>    <html class="no-js lt-ie9 lt-ie8" lang="en"> <![endif]-->
+<!--[if IE 8]>    <html class="no-js lt-ie9" lang="en"> <![endif]-->
+<!--[if IE 9]>    <html class="no-js ie9" lang="en"> <![endif]-->
+<!--[if gt IE 9]><!--> <html class="no-js" lang="en"> <!--<![endif]-->
+
+<head>
+    
+    
+
+<title>Gallery | Moonlight: ESPHome Firmware for Yeelight W4L | Hackaday.io</title>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#333333">
+<link rel="apple-touch-icon-precomposed" href="/apple-touch-icon.png">
+<link rel="stylesheet" href="//cdn.hackaday.io/css/style.css?version=1.9.3" />
+<script type="text/plain" data-usercentrics="Adobe Fonts" src="//use.typekit.net/ymb0lgk.js"></script>
+<script type="text/plain" data-usercentrics="Adobe Fonts">try{Typekit.load({ async: true });}catch(e){}</script>
+    
+
+
+
+<!-- Twitter Card data -->
+<meta name="twitter:site" content="@hackadayio">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Gallery | Moonlight: ESPHome Firmware for Yeelight W4L">
+<meta name="twitter:description" content="Cloud-free ESPHome firmware for the Yeelight Smart LED Bulb W4L Multicolor (YLQPD-0011, ESP-WROOM-32D, 4 MB flash). Teardown &amp; quirks: Dumping stock flash/eFuses revealed a single-core ESP32 (DISABLE_APP_CPU) with an invalid factory MAC CRC8 in eFuse, requiring unicore mode and MAC CRC bypass in ESP-IDF 5.x. Bottom-side UART pads give wire access without desoldering. Warning: non-isolated mains PSU, flash at 3.3 V only. Features: A custom w4l_light component replicates Yeelight&#39;s extracted 14-point CCT curve (2700-6500 K), 3x3 CIE XYZ matrix, PWM floors, and a raw 468 nm blue bypass. Works standalone (web UI) or with Home Assistant: circadian adaptive light (solar + passive BLE Mi Flora lux), wind-down, 3 schedules, sunrise alarm, quick mains power-cycle gestures, encrypted UDP leader/follower sync, and an RTC event log. Drives 5 PWM channels (12-bit, 5 kHz) on GPIO19/21/23/26/27, leaves ~140 KB free heap, and builds factory/OTA images via GitHub Actions.">
+<meta name="twitter:image" content="https://cdn.hackaday.io/images/5052111796141587571.jpg">
+
+<!-- Open Graph data -->
+<meta property="og:type" content="website" />
+
+
+    <meta property="og:url" content="https://hackaday.io/project/207503-moonlight-esphome-firmware-for-yeelight-w4l">
+
+<meta property="og:title" content="Gallery | Moonlight: ESPHome Firmware for Yeelight W4L">
+<meta property="og:description" content="Cloud-free ESPHome firmware for the Yeelight Smart LED Bulb W4L Multicolor (YLQPD-0011, ESP-WROOM-32D, 4 MB flash). Teardown &amp; quirks: Dumping stock flash/eFuses revealed a single-core ESP32 (DISABLE_APP_CPU) with an invalid factory MAC CRC8 in eFuse, requiring unicore mode and MAC CRC bypass in ESP-IDF 5.x. Bottom-side UART pads give wire access without desoldering. Warning: non-isolated mains PSU, flash at 3.3 V only. Features: A custom w4l_light component replicates Yeelight&#39;s extracted 14-point CCT curve (2700-6500 K), 3x3 CIE XYZ matrix, PWM floors, and a raw 468 nm blue bypass. Works standalone (web UI) or with Home Assistant: circadian adaptive light (solar + passive BLE Mi Flora lux), wind-down, 3 schedules, sunrise alarm, quick mains power-cycle gestures, encrypted UDP leader/follower sync, and an RTC event log. Drives 5 PWM channels (12-bit, 5 kHz) on GPIO19/21/23/26/27, leaves ~140 KB free heap, and builds factory/OTA images via GitHub Actions.">
+<meta property="og:image" content="https://cdn.hackaday.io/images/5052111796141587571.jpg">
+
+</head>
+<body class="gallery-page">
+    
+
+<div class="header hfr-has-background-black" id="header">
+    
+    <div class="hfr-container hfr-is-max-widescreen">
+        <nav class="hfr-navbar" role="navigation" aria-label="main navigation">
+            <div class="hfr-navbar-brand">
+                <a href="/" title="Hackaday.io" class="hfr-navbar-item logo">
+                    <img src="/img/logo-squares.png" width="33px" height="23px" alt="Hackaday.io" class="hfr-is-hidden-touch hfr-is-hidden-widescreen">
+                    <img src="/img/hackaday-logo.svg" width="138px" height="17px" alt="Hackaday.io" class="hfr-is-hidden-desktop-only">
+                </a>
+                <a role="button" class="hfr-navbar-burger hfr-burger" aria-label="menu" aria-expanded="false" data-target="navbarBasicExample">
+                    <span aria-hidden="true"></span>
+                    <span aria-hidden="true"></span>
+                    <span aria-hidden="true"></span>
+                </a>
+            </div>
+
+            <div class="hfr-navbar-menu">
+                <div class="hfr-navbar-start">
+                    <div class="hfr-navbar-item hfr-has-dropdown hfr-is-hoverable">
+                        
+                            <a href="/projects" class="hfr-navbar-item hfr-is-family-secondary ">Projects</a>
+                        
+                    </div>
+                    <a href="/discover" class="hfr-navbar-item hfr-is-family-secondary ">Discover</a>
+                    <a href="/contests" class="hfr-navbar-item hfr-is-family-secondary ">Contests</a>
+                    <a href="/courses" class="hfr-navbar-item hfr-is-family-secondary hfr-is-hidden-desktop-only ">Courses</a>
+                    <a href="/stack" class="hfr-navbar-item hfr-is-family-secondary ">Stack</a>
+                    <div class="hfr-navbar-item hfr-has-dropdown hfr-is-hoverable">
+                        <a class="hfr-navbar-link hfr-is-arrowless hfr-is-family-secondary">More 
+
+
+
+
+    <div class="icon hfr-icon hfr-ml-3 hfr-has-text-grey hfr-is-hidden-touch">
+        <svg width="16" height="16" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16"><path d="m8 9.702 4.79-4.79a.707.707 0 1 1 1 .999l-5.14 5.14a.705.705 0 0 1-.652.197.712.712 0 0 1-.646-.196l-5.14-5.14a.703.703 0 0 1-.004-1.002.708.708 0 0 1 1.003.004L8 9.702z" fill-rule="evenodd"/></svg>
+        
+    </div>
+
+</a>
+                        <div class="hfr-navbar-dropdown">
+                            <a href="/courses" class="hfr-navbar-item hfr-is-hidden-touch hfr-is-hidden-widescreen">Courses</a>
+                            <a href="/list/159729" class="hfr-navbar-item">Tutorials</a>
+                            <a href="/events" class="hfr-navbar-item">Events</a>
+                            <a href="/hackerspaces" class="hfr-navbar-item">Hackerspaces</a>
+                            
+                            <a href="https://hackaday.com/" target="_blank" rel="noopener noreferrer" class="hfr-navbar-item">Hackaday.com</a>
+                            <a href="https://www.tindie.com/" target="_blank" rel="noopener noreferrer" class="hfr-navbar-item j-store-tracking">Tindie Marketplace</a>
+                        </div>
+                    </div>
+                    <div class="hfr-navbar-item nav search-holder" style="border-left: 1px solid #272727;">
+                        
+<form id="search-form" class="hfr-field hfr-has-addons" action="/search" onsubmit="return submitSearch();" method="GET">
+    <div class="hfr-control">
+        <input type="text" placeholder="Find projects and more" name="term" class="hfr-input hfr-is-static j-add-search t-input-search" id="add-search" value="" autocomplete="off" pattern=".{2,}" required title="Two characters minimum"  />
+    </div>
+    <div class="control">
+        <button type="submit" class="hfr-button button-search" title="Search">
+            
+
+
+
+
+    <div class="icon hfr-icon hfr-is-medium">
+        <svg width="16" height="16" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16"><path d="M10.542 9.368a4.547 4.547 0 1 0-1.015 1.079c.04.086.094.166.165.237l2.727 2.727a.8.8 0 0 0 1.137.006.801.801 0 0 0-.006-1.136l-2.726-2.727a.812.812 0 0 0-.282-.185zm-1.72-.473a2.91 2.91 0 1 0-4.114-4.116 2.91 2.91 0 0 0 4.114 4.117z" fill-rule="evenodd"/></svg>
+        
+    </div>
+
+
+        </button>
+    </div>
+</form>
+
+                    </div>
+                </div>
+
+                
+                    <div class="hfr-navbar-end">
+                        <div class="hfr-navbar-item">
+                            <div class="hfr-buttons">
+                                <a href="/signup" class="hfr-button hfr-is-primary hfr-is-outlined">Sign up</a>
+                                <a href="/signin?returnUrl=%2Fproject%2F207503%2Fgallery" class="hfr-button hfr-is-text">Log in</a>
+                            </div>
+                        </div>
+                    </div>
+                
+            </div>
+        </nav>
+    </div>
+</div>
+
+<div id="topMessage" class="alert small hide">
+    <span class="j-top-content"></span>
+    <a
+        href="javascript:void(0);"
+        class="alert-close j-top-message-close"
+        title="Close"
+    >
+        
+
+
+
+
+    <div class="icon icon-close-circle">
+        <svg width="16" height="16" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16"><path d="M10.047 10.658a.562.562 0 0 1-.398-.165L7.984 8.828 6.32 10.493a.562.562 0 0 1-.961-.398.56.56 0 0 1 .164-.398L7.19 8.033 5.523 6.368a.561.561 0 1 1 .795-.796l1.665 1.665L9.65 5.572a.563.563 0 0 1 .795.796L8.78 8.033l1.665 1.664a.562.562 0 0 1-.398.961zm-2.062-7.5a4.875 4.875 0 1 0 .002 9.75 4.875 4.875 0 0 0-.004-9.75zm0 10.875a6 6 0 1 1 0-12 6 6 0 0 1 0 12z" fill-rule="evenodd"/></svg>
+        
+    </div>
+
+ Close
+    </a>
+</div>
+
+
+
+
+<script>
+    var HIO = HIO || {};
+</script>
+    <div class="gallery-header">
+    <div class="container">
+        <div class="headline">
+            <h1>
+                <a href="/project/207503-moonlight-esphome-firmware-for-yeelight-w4l">Moonlight: ESPHome Firmware for Yeelight W4L Gallery</a>
+            </h1>
+            <a href="/project/207503-moonlight-esphome-firmware-for-yeelight-w4l" class="gray-link">&#171; Back to project</a>
+        </div>
+    </div>
+</div>
+
+    <div class="container">
+    <!-- fotorama options -->
+    <div
+        class="fotorama"
+        data-auto="false"
+        data-click="false"
+        data-keyboard="true"
+        data-nav="thumbs"
+        data-allowfullscreen="true"
+        data-fit="scaledown"
+        data-width="100%"
+        data-minwidth="400"
+        data-maxwidth="1200"
+        data-minheight="300"
+        data-maxheight="100%"
+        data-ratio="800/500"
+        data-navposition="top"
+        data-navwidth="500"
+        data-maxheight="80%"
+    >
+        <!-- set up images and videos -->
+        
+                        <div
+                            data-img="https://cdn.hackaday.io/images/5052111796141587571.jpg"
+                            data-thumb="https://cdn.hackaday.io/images/resize/100x100/5052111796141587571.jpg"
+                        >
+                            <div class="meta-wrap"></div>
+                            <!-- see image in full size in separate page -->
+                            <a
+                                href="https://cdn.hackaday.io/images/5052111796141587571.jpg"
+                                target="_blank"
+                                class="view-full-size grey-gold-button very-small-button"
+                            >View Full Size</a>
+                        </div>
+                    
+                        <div
+                            data-img="https://cdn.hackaday.io/images/6498081796138699526.jpg"
+                            data-thumb="https://cdn.hackaday.io/images/resize/100x100/6498081796138699526.jpg"
+                        >
+                            <div class="meta-wrap"></div>
+                            <!-- see image in full size in separate page -->
+                            <a
+                                href="https://cdn.hackaday.io/images/6498081796138699526.jpg"
+                                target="_blank"
+                                class="view-full-size grey-gold-button very-small-button"
+                            >View Full Size</a>
+                        </div>
+                    
+                        <div
+                            data-img="https://cdn.hackaday.io/files/2075038877808352/built-in web control page.jpg"
+                            data-thumb="https://cdn.hackaday.io/files/2075038877808352/built-in%20web%20control%20page.jpg"
+                        >
+                            <div class="meta-wrap">
+                                <a class="caption-wrap" href="https://cdn.hackaday.io/files/2075038877808352/built-in web control page.jpg">
+                                    
+                                </a>
+                            </div>
+                            <!-- see image in full size in separate page -->
+                            <a
+                                href="https://cdn.hackaday.io/files/2075038877808352/built-in web control page.jpg"
+                                target="_blank"
+                                class="view-full-size grey-gold-button very-small-button"
+                            >View Full Size</a>
+                        </div>
+                    
+                        <div
+                            data-img="https://cdn.hackaday.io/files/2075038877808352/board-module-closeup.jpg"
+                            data-thumb="https://cdn.hackaday.io/files/2075038877808352/board-module-closeup.jpg"
+                        >
+                            <div class="meta-wrap">
+                                <a class="caption-wrap" href="https://cdn.hackaday.io/files/2075038877808352/board-module-closeup.jpg">
+                                    
+                                </a>
+                            </div>
+                            <!-- see image in full size in separate page -->
+                            <a
+                                href="https://cdn.hackaday.io/files/2075038877808352/board-module-closeup.jpg"
+                                target="_blank"
+                                class="view-full-size grey-gold-button very-small-button"
+                            >View Full Size</a>
+                        </div>
+                    
+                        <div
+                            data-img="https://cdn.hackaday.io/files/2075038877808352/board-driver-top.jpg"
+                            data-thumb="https://cdn.hackaday.io/files/2075038877808352/board-driver-top.jpg"
+                        >
+                            <div class="meta-wrap">
+                                <a class="caption-wrap" href="https://cdn.hackaday.io/files/2075038877808352/board-driver-top.jpg">
+                                    
+                                </a>
+                            </div>
+                            <!-- see image in full size in separate page -->
+                            <a
+                                href="https://cdn.hackaday.io/files/2075038877808352/board-driver-top.jpg"
+                                target="_blank"
+                                class="view-full-size grey-gold-button very-small-button"
+                            >View Full Size</a>
+                        </div>
+                    
+                        <div
+                            data-img="https://cdn.hackaday.io/files/2075038877808352/board-driver-bottom-uart-pads.jpg"
+                            data-thumb="https://cdn.hackaday.io/files/2075038877808352/board-driver-bottom-uart-pads.jpg"
+                        >
+                            <div class="meta-wrap">
+                                <a class="caption-wrap" href="https://cdn.hackaday.io/files/2075038877808352/board-driver-bottom-uart-pads.jpg">
+                                    
+                                </a>
+                            </div>
+                            <!-- see image in full size in separate page -->
+                            <a
+                                href="https://cdn.hackaday.io/files/2075038877808352/board-driver-bottom-uart-pads.jpg"
+                                target="_blank"
+                                class="view-full-size grey-gold-button very-small-button"
+                            >View Full Size</a>
+                        </div>
+                    
+                        <div
+                            data-img="https://cdn.hackaday.io/images/9717411796139102331.jpg"
+                            data-thumb="https://cdn.hackaday.io/images/resize/100x100/9717411796139102331.jpg"
+                        >
+                            <div class="meta-wrap">
+                                <a class="caption-wrap" href="/project/207503/instructions">
+                                    
+                                </a>
+                            </div>
+                            <!-- see image in full size in separate page -->
+                            <a
+                                href="https://cdn.hackaday.io/images/9717411796139102331.jpg"
+                                target="_blank"
+                                class="view-full-size grey-gold-button very-small-button"
+                            >View Full Size</a>
+                        </div>
+                    
+    </div>
+</div>
+    <!-- more info about the project, displayed under image/video gallery -->
+<div class="gallery-footer">
+    <div class="container">
+        <div class="content-left">
+            <!-- project name -->
+            <h3 class="element-title">
+                <a href="/project/207503-moonlight-esphome-firmware-for-yeelight-w4l">Moonlight: ESPHome Firmware for Yeelight W4L Gallery</a>
+            </h3>
+            <div class="description-metainfo">
+                <!-- project owner -->
+                
+                    <span>created by
+                        <a href="/hacker/1917002-siarhei-besarab" title="Visit Profile">Siarhei Besarab</a>
+                        <span class="bull">&bull;</span>
+                    </span>
+                
+                    <!-- project created -->
+                    <span class='time-card' style='margin: 0' title='12/01/2026 at 15:04'>3 days ago</span>
+            </div>
+            <!-- project summary -->
+            
+                <p class="description">Cloud-free ESPHome firmware for Yeelight W4L (ESP32): factory color matrix, circadian adaptive light, BLE lux, and encrypted UDP sync.</p>
+            
+        </div>
+        <div class="content-right">
+            <!-- project stats -->
+            <div class="section-project-stats">
+                
+                    <div class="icon-view-count">
+                        
+
+
+
+
+    <div class="icon icon-eye">
+        <svg width="16" height="16" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16"><path d="M8.014 12.122c4.036 0 7.002-4.146 7.002-4.146S11.694 3.83 8.014 3.83c-3.68 0-7.002 4.146-7.002 4.146s2.965 4.146 7.002 4.146zm0-1.572a2.573 2.573 0 1 0-.002-5.146 2.573 2.573 0 0 0 .002 5.146zm0-1a1.573 1.573 0 0 0 0-3.146 1.572 1.572 0 0 0 0 3.145z" fill-rule="evenodd"/></svg>
+        
+    </div>
+
+
+                        <span class="view-count" title="View Count">141</span>
+                    </div>
+                
+                <div class="action-comment-with-hover" title="Comments">
+                    <a href="/project/207503-moonlight-esphome-firmware-for-yeelight-w4l/#j-discussions-title">
+                        
+
+
+
+
+    <div class="icon icon-comment">
+        <svg width="16" height="16" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16"><path d="M8.312 2.038c3.832 0 6.167 2.303 6.167 5.14 0 2.842-2.336 5.113-6.168 5.113-.467 0-.923-.14-1.364-.204-1.785 2.32-4.598 1.863-4.598 1.863 1.987-.968 1.947-2.57 1.594-2.783-1.56-.944-2.498-2.38-2.498-3.988 0-2.84 3.034-5.142 6.866-5.142" fill-rule="evenodd"/></svg>
+        
+    </div>
+
+
+                        <span class="comment_count" title="Comments" id="comment_count">0</span>
+                    </a>
+                </div>
+                <div class="action-view" title="Followers">
+                    
+                    
+
+
+
+
+    <div class="icon icon-users">
+        <svg width="16" height="16" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16"><path d="M9.48 10.79c.347-.278.478-.604.478-1.068 0-.496-.396-.335-.57-1.243-.073-.378-.423-.007-.49-.868 0-.343.19-.428.19-.428s-.096-.507-.134-.898c-.047-.486.29-1.743 2.094-1.743 1.802 0 2.14 1.257 2.093 1.743-.037.39-.134.898-.134.898s.19.085.19.428c-.066.86-.416.49-.49.867-.173.908-.57.746-.57 1.242 0 .826.416 1.212 1.715 1.67 1.303.46 2.15.927 2.15 1.246v1.072H0v-1.34c0-.4 1.042-.984 2.645-1.558 1.6-.572 2.11-1.054 2.11-2.087 0-.62-.488-.418-.703-1.554-.09-.47-.52-.006-.602-1.082 0-.43.235-.535.235-.535s-.12-.634-.166-1.123c-.06-.608.357-2.18 2.575-2.18 2.22 0 2.635 1.572 2.577 2.18-.047.49-.167 1.123-.167 1.123s.235.106.235.535c-.082 1.076-.513.612-.602 1.083-.214 1.137-.702.934-.702 1.555 0 1.02.497 1.502 2.045 2.064z" fill-rule="evenodd"/></svg>
+        
+    </div>
+
+
+                    <span class="follower_count" title="Followers" id="follower_count">0</span>
+                    
+                </div>
+                
+                    <div class="action-skull" title="Likes">
+                        
+                        
+
+
+
+
+    <div class="icon icon-skull">
+        <svg width="16" height="16" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16"><path d="m5.508 5.892.583-.582-.68-.627c-.522-.48-.703-.753-.77-1.166a1.694 1.694 0 0 0-1.41-1.395l-.544-.076.524.503.524.5-.51.577c-.28.317-.558.63-.618.7-.062.067-.3-.04-.542-.242-.238-.2-.48-.364-.54-.364-.234 0 .048.726.432 1.11.32.318.53.407.98.41.484 0 .686.1 1.264.613.38.336.697.614.707.617.01.003.28-.257.6-.578zm6.173.045c.635-.55.877-.676 1.292-.675a1.59 1.59 0 0 0 1.49-1.07c.09-.27.136-.514.106-.545-.03-.03-.286.134-.567.365l-.51.42-.606-.665-.607-.665.505-.535.506-.534-.544.083c-.71.108-1.296.69-1.41 1.402-.07.423-.25.688-.826 1.215l-.737.673.52.59c.286.325.54.597.565.604.025.007.396-.29.826-.663zm-2.137 3.52c-.06-.103-.29-.273-.51-.38-.603-.29-.745-.598-.434-.94.376-.418 1.082-.38 1.442.078.34.433.36.71.07 1.12-.244.352-.412.387-.57.12zm-3.82-.12c-.288-.41-.27-.69.07-1.122.36-.457 1.066-.496 1.444-.08.31.344.168.653-.433.943-.22.106-.45.276-.51.378-.158.266-.326.23-.57-.12zm1.85 1.21c0-.378.278-.927.44-.873.194.064.41.78.295.97-.045.072-.138.047-.21-.058-.103-.145-.148-.148-.202-.014-.096.235-.322.217-.322-.026zm-.275.997c0-.24.253-.306.23-.016-.012.18-.015.638.528.655.542.017.49-.384.493-.572.002-.36.246-.28.246.012 0 .296.22.545.6.547.38 0 .38-.323.38-.624 0-.252.146-.59.366-.85.535-.636.736-1.22.736-2.135 0-2.387-2.244-3.872-4.32-2.857-1.917.94-2.3 3.69-.72 5.168.198.184.36.466.36.627.01.535.12.67.554.676.435.007.445-.366.546-.63zm5.458 2.057-.51-.447.567-.654c.31-.36.634-.655.72-.655.084 0 .326.166.538.37.463.442.627.344.39-.23-.277-.666-.894-1.104-1.556-1.104-.47 0-.662-.09-1.108-.515-.323-.31-.563-.45-.6-.353-.032.09-.236.408-.453.706l-.394.544.47.456c.26.25.47.56.47.684 0 .857.754 1.645 1.573 1.646h.402l-.51-.447zm-8.896.24c.443-.23.822-.842.822-1.327 0-.17.195-.51.432-.756l.432-.446-.328-.402c-.18-.222-.4-.52-.487-.662-.148-.246-.18-.237-.618.17-.346.324-.63.45-1.133.503-.77.08-1.256.47-1.456 1.17-.153.533-.03.563.404.1.178-.19.4-.345.494-.345.094 0 .43.294.747.654l.574.653-.518.448-.518.448h.375c.205 0 .555-.094.777-.21z" fill-rule="evenodd"/></svg>
+        
+    </div>
+
+
+                        <span class="like_count" title="Likes" id="like_count">0</span>
+                        
+                    </div>
+                
+            </div>
+
+            <!-- project tags -->
+            
+                
+                    
+                    <div class="section-tags">
+                        
+                            
+                        
+                            
+                                <!-- <div class="special-tags"> -->
+                                <a href="/projects?tag=hardware" class="tag">
+                                    
+
+
+
+
+    <div class="icon icon-hardware">
+        <svg width="16" height="16" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16"><path d="M9.096 10.822a2.52 2.52 0 0 0 3.089 3.108l-1.428-1.428.374-1.4 1.4-.374 1.43 1.428a2.523 2.523 0 0 0-3.22-3.055L7.06 5.42l-.096-.096a2.526 2.526 0 0 0-.613-2.568 2.517 2.517 0 0 0-2.442-.65l1.428 1.428-.375 1.4-1.398.374-1.43-1.428a2.522 2.522 0 0 0 3.108 3.089l3.854 3.852zm-1.715-.528-.416.418c.285.874.08 1.873-.613 2.568-.66.662-1.6.878-2.442.65l1.428-1.428-.375-1.4-1.398-.374-1.428 1.428a2.522 2.522 0 0 1 3.108-3.089l.456-.456 1.683 1.684zM8.48 5.83l.618-.617a2.518 2.518 0 0 1 3.089-3.107l-1.43 1.428.376 1.4 1.4.374 1.43-1.428a2.523 2.523 0 0 1-3.22 3.055l-.578.58L8.478 5.83z" fill-rule="evenodd"/></svg>
+        
+    </div>
+
+
+                                    <span>hardware</span>
+                                </a>
+                                <!-- </div> -->
+                            
+                        
+                            
+                        
+                            
+                        
+                            
+                        
+                            
+                        
+                            
+                                <!-- <div class="special-tags"> -->
+                                <a href="/projects?tag=ongoing%20project" class="tag">
+                                    
+
+
+
+
+    <div class="icon icon-progress-circle">
+        <svg width="16" height="16" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16"><path d="M3.148 8.03a4.876 4.876 0 0 0 8.322 3.446L8.023 8.03V3.153a4.875 4.875 0 0 0-4.875 4.875zm4.875 6a6 6 0 1 1 0-12 6 6 0 0 1 0 12z" fill-rule="evenodd"/></svg>
+        
+    </div>
+
+
+                                    <span>ongoing project</span>
+                                </a>
+                                <!-- </div> -->
+                            
+                        
+                            
+                        
+                            
+                        
+                            
+                        
+                            
+                        
+                            
+                        
+                            
+                        
+                        
+                            
+                                <a href="/projects?tag=led" class="tag">led</a>
+                            
+                        
+                            
+                        
+                            
+                                <a href="/projects?tag=firmware" class="tag">firmware</a>
+                            
+                        
+                            
+                                <a href="/projects?tag=ble" class="tag">ble</a>
+                            
+                        
+                            
+                                <a href="/projects?tag=wifi" class="tag">wifi</a>
+                            
+                        
+                            
+                                <a href="/projects?tag=reverse%20engineering" class="tag">reverse engineering</a>
+                            
+                        
+                            
+                        
+                            
+                                <a href="/projects?tag=ESP32" class="tag">ESP32</a>
+                            
+                        
+                            
+                                <a href="/projects?tag=home%20assistant" class="tag">home assistant</a>
+                            
+                        
+                            
+                                <a href="/projects?tag=smart%20bulb" class="tag">smart bulb</a>
+                            
+                        
+                            
+                                <a href="/projects?tag=Yeelight" class="tag">Yeelight</a>
+                            
+                        
+                            
+                                <a href="/projects?tag=ESPHOME" class="tag">ESPHOME</a>
+                            
+                        
+                            
+                                <a href="/projects?tag=circadian%20lighting" class="tag">circadian lighting</a>
+                            
+                        
+                    </div>
+                
+            
+        </div>
+    </div>
+</div>
+
+    <script>
+  window.geoRegion = "AMER";
+  window.env       = "prod";
+</script>
+
+<div id="footer" class="footer">
+  
+    <a href="#header" class="back-to-top">
+      
+
+
+
+
+    <div class="icon icon-long-arrow-up">
+        <svg width="16" height="16" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16"><path d="M8.023 2.03 4.78 5.26h2.688v1.11h1.11V5.26h2.688L8.023 2.03zm-.555 5.505V8.92h1.11V7.534H7.47zm0 2.56v1.383h1.11v-1.384H7.47zm0 2.55v1.384h1.11v-1.385H7.47z" fill-rule="evenodd"/></svg>
+        
+    </div>
+
+ Going up?
+    </a>
+  
+
+  <p>
+    <a href="https://hackaday.com/about/">About Us</a>
+    <a href="mailto:projects-contact@hackaday.com">Contact Hackaday.io</a>
+    <a href="/project/37">Give Feedback</a>
+    <a href="/tos">Terms of Use</a>
+    <a href="https://supplyframe.com/company/privacy">Privacy Policy</a>
+    <a href="https://dev.hackaday.io/" target="_blank" rel="noopener noreferrer">Hackaday API</a>
+    
+    <a id="do-not-sell-link" href="#">Do not sell or share my personal information</a>
+    
+  </p>
+  
+  <p><a id="footer--home" href="/">&copy; 2026 Hackaday</a></p>
+
+  
+</div>
+
+
+<script type="text/plain" data-usercentrics="Google Analytics">
+    (function(i,s,o,g,r,a,m){i['GoogleAnalyticsObject']=r;i[r]=i[r]||function(){
+    (i[r].q=i[r].q||[]).push(arguments)},i[r].l=1*new Date();a=s.createElement(o),
+    m=s.getElementsByTagName(o)[0];a.async=1;a.src=g;m.parentNode.insertBefore(a,m)
+    })(window,document,'script','//www.google-analytics.com/analytics.js','ga');
+
+    ga('create', 'UA-47229708-1', 'auto');
+
+    var dimensionValue = 'nonregistered';
+    ga('set', 'dimension1', dimensionValue);
+    ga('require', 'displayfeatures');
+
+    ga('send', 'pageview');
+</script>
+
+<!-- Google tag (gtag.js) -->
+<script type="text/plain" data-usercentrics="Google Analytics" async src="https://www.googletagmanager.com/gtag/js?id=G-9XKDJZELWD"></script>
+<script type="text/plain" data-usercentrics="Google Analytics">
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+
+  gtag('config', 'G-9XKDJZELWD');
+</script>
+<script>
+    var csrftoken = '4PXWX03n-lWOrm-0bFnw9iEYjSLCEvbgcmL0';
+</script>
+
+
+<img
+    src="//analytics.supplyframe.com/trackingservlet/impression?action=pageImpression&amp;zone=HIO_gallery_page&amp;extra=logged%3Dfalse%7ChaveAccountCookie%3D0%7C&amp;ab=undefined"
+    alt=""
+    class="sf-impression"
+/>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+    
+    
+    <script src="//cdn.hackaday.io/build/BMYGeAy2cbQWKJq2%2BOUCBAVOetyg1P0mrMh7GwYaeoLfqE9LNsc1HOCGXMHbMX%2B7mrVgUJAq1wVhQbofTVkMkf5zzJMr935mf0bY4fTLnDOPMqP3ob5kuSmfIGRyPoQsuO7G4V9HO57DXFUVFXdu%2FvAlgJyzHJAS094kXQWMM1e0GcF4%2BUWNDySunpU6y76BJybFMdoyl5vbiRc92%2Fy68CDarVhP1lu%2BI70yl9ICk2u3z87F4cq4OBMF8pQkCDt4tFt8fueyF8UUkHqGBMc152ro7WakKgzn92zennDzAy8PnMUDMjg4tFFSm7W9cYvkRwjAPjNhYeUy2wTKoU6hg7LVA2RS94p0RohTMBugohQl%2FPL8aCy6A63g2v4IXThgcyTMT93HI2sGgwPHNTmEDSjQKK1dNkBXzjvJOs2uw9kV2%2FQ9BbsZAv6aXu0IPOkXPJLI4e1WGZ9FGZnHlFAKqWQiVjN6tpuu%2BRb4LUT7VsDzjP3a7xNLvJynSY4ALSMYnHzxafZ2StrXUzg0w0t3PL3xuLH%2BIy5PITgvJTbWFqo%3D-1.9.3.js" ></script>
+
+    <script type="text/javascript">
+        $(document).ready(function () {
+            // set variables from gallery_page route to be used in javascript file
+            var data = {
+                gallery: [{"imgTitle":"","imgUrl":"https://cdn.hackaday.io/images/5052111796141587571.jpg","imgLinkUrl":"","imgType":"image","imgId":"3b23b115c02e5dbf4b29d0620d1fe9a8"},{"imgTitle":"","imgUrl":"https://cdn.hackaday.io/images/6498081796138699526.jpg","imgLinkUrl":"","imgType":"image","imgId":"e447980493087459316dcb78d83a3693"},{"imgTitle":"built-in web control page.jpg","imgUrl":"https://cdn.hackaday.io/files/2075038877808352/built-in web control page.jpg","imgLinkUrl":"https://cdn.hackaday.io/files/2075038877808352/built-in web control page.jpg","imgType":"image","imgId":"b4f66d0d8a0cae764364143f02ee6954"},{"imgTitle":"board-module-closeup.jpg","imgUrl":"https://cdn.hackaday.io/files/2075038877808352/board-module-closeup.jpg","imgLinkUrl":"https://cdn.hackaday.io/files/2075038877808352/board-module-closeup.jpg","imgType":"image","imgId":"efbe7f1a5b9b446e46df3db76a446d3f"},{"imgTitle":"board-driver-top.jpg","imgUrl":"https://cdn.hackaday.io/files/2075038877808352/board-driver-top.jpg","imgLinkUrl":"https://cdn.hackaday.io/files/2075038877808352/board-driver-top.jpg","imgType":"image","imgId":"89476090057a794d87355ffc0d99909e"},{"imgTitle":"board-driver-bottom-uart-pads.jpg","imgUrl":"https://cdn.hackaday.io/files/2075038877808352/board-driver-bottom-uart-pads.jpg","imgLinkUrl":"https://cdn.hackaday.io/files/2075038877808352/board-driver-bottom-uart-pads.jpg","imgType":"image","imgId":"9417824c29f817a0ac450145fb5582aa"},{"imgTitle":"Wire UART and Back Up Stock Flash and eFuses","imgUrl":"https://cdn.hackaday.io/images/9717411796139102331.jpg","imgLinkUrl":"/project/207503/instructions","imgType":"image","imgId":"c69aac8eef2b73da22b2a0d598f9a776"}],
+                projectId: 207503,
+                projectName: "moonlight-esphome-firmware-for-yeelight-w4l",
+                screenName: "siarhei-besarab",
+                twitter: {
+                    related: "hackadayio",
+                    via: "hackadayio"
+                }
+            };
+
+            
+                data.shareLinks = true;
+            
+
+            setGalleryData(data);
+
+            // initialize gallery, i.e. which image to display first
+            initGallery();
+        });
+    </script>
+</body>
+</html>
