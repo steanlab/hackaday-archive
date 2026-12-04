@@ -31,6 +31,8 @@ jobs:
         env:
           HACKADAY_API_KEY: ${{ secrets.HACKADAY_API_KEY }}
           HACKADAY_USER_ID: ${{ vars.HACKADAY_USER_ID }}
+          HACKADAY_USERNAME: ${{ vars.HACKADAY_USERNAME }}
+          HACKADAY_PROJECT_IDS: ${{ vars.HACKADAY_PROJECT_IDS }}
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           REPO: ${{ github.repository }}
         run: python scripts/backup.py
