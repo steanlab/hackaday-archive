@@ -1,0 +1,457 @@
+<!doctype html>
+<!--[if lt IE 7]> <html class="no-js lt-ie9 lt-ie8 lt-ie7" lang="en"> <![endif]-->
+<!--[if IE 7]>    <html class="no-js lt-ie9 lt-ie8" lang="en"> <![endif]-->
+<!--[if IE 8]>    <html class="no-js lt-ie9" lang="en"> <![endif]-->
+<!--[if IE 9]>    <html class="no-js ie9" lang="en"> <![endif]-->
+<!--[if gt IE 9]><!--> <html class="no-js" lang="en"> <!--<![endif]-->
+
+<head>
+    
+    
+
+<title>badge437 | Details | Hackaday.io</title>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#333333">
+<link rel="apple-touch-icon-precomposed" href="/apple-touch-icon.png">
+<link rel="stylesheet" href="//cdn.hackaday.io/css/style.css?version=1.9.3" />
+<script type="text/plain" data-usercentrics="Adobe Fonts" src="//use.typekit.net/ymb0lgk.js"></script>
+<script type="text/plain" data-usercentrics="Adobe Fonts">try{Typekit.load({ async: true });}catch(e){}</script>
+        <script type="text/javascript">
+        function getCommentIdFromUrl() {
+            if(window.location.hash) {
+                var hash = window.location.hash.substring(1);
+                var commentId = parseInt(hash.replace('j-discussion-', ''));
+                if (commentId) {
+                    return commentId;
+                }
+            }
+            return null;
+        }
+
+        var commentId = getCommentIdFromUrl();
+        if (commentId) {
+            var url = window.location.href;
+            if (url.indexOf('?') > -1) {
+                url = url.substring(0, url.indexOf('?'));
+            }
+            if (url.indexOf('#') > -1) {
+                url = url.substring(0, url.indexOf('#'));
+            }
+            url += '/discussion-' + commentId;
+            window.location.href = url;
+        }
+    </script>
+    
+
+
+
+<!-- Twitter Card data -->
+<meta name="twitter:site" content="@hackadayio">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content=" | Details | Hackaday.io">
+<meta name="twitter:description" content="&lt;p&gt;I turned a 4.37-inch retail electronic shelf label&amp;#xA0;Hanshow Nebular Pro 437Q-N (480&amp;#xD7;176 pixels, Telink TLSR8258) into a standalone Bluetooth picture frame and wearable/desk badge&amp;#x2014;complete with an offline-capable Web Bluetooth PWA, 24 compressed flash slots, an 8-color dithering mode, NFC tap-to-advance, OpenDisplay compatibility, and self-recovering BLE OTA updates.&lt;/p&gt;
+
+&lt;blockquote&gt;Unofficial project: not affiliated with Hanshow, Telink, OpenDisplay, or OpenEPaperLink.&lt;/blockquote&gt;
+
+
+&lt;h2&gt;How installation works (two stages)&lt;/h2&gt;
+
+
+&lt;p&gt;Stock tags ship with factory firmware that cannot be updated over Bluetooth. Getting badge437 onto a tag happens in two stages:&lt;/p&gt;
+
+
+&lt;p&gt;&amp;#x2022; Stage 1 (once per tag): Wire a Raspberry Pi Pico (RP2040) SWire programmer bridge with one 1 kOhm resistor to the board&amp;apos;s debug pads, back up the tag&amp;apos;s full 512 KiB stock flash (mandatory&amp;#x2014;keep it safe!), and flash the binary.&lt;br&gt;&amp;#x2022; Stage 2 (everything afterward): Disconnect the wires and forget the programmer. All image uploads, slideshow schedules, mode switches, and future firmware updates happen over Bluetooth straight from the browser at &lt;a href=&#34;https://steanlab.github.io/badge437/&#34;&gt;https://steanlab.github.io/badge437/&lt;/a&gt; (Chrome or Edge on Android or desktop).&lt;/p&gt;
+
+
+&lt;h2&gt;Inside the hardware&lt;/h2&gt;
+
+
+&lt;p&gt;Display: 4.37-inch e-paper panel, 480&amp;#xD7;176 pixels (176&amp;#xD7;480 portrait scan), native black, white, dark red, and yellow (BWRY), full refresh in ~28 seconds&lt;/p&gt;
+
+&lt;p&gt;MCU &amp;amp; Radio: Telink TLSR8258 module (marked HS9118), 24 MHz, 512 KiB internal flash, Bluetooth Low Energy&lt;/p&gt;
+
+&lt;p&gt;NFC: Built-in Type">
+<meta name="twitter:image" content="https://cdn.hackaday.io/images/7850131796132824154.jpg">
+
+<!-- Open Graph data -->
+<meta property="og:type" content="website" />
+
+
+    <meta property="og:url" content="https://hackaday.io/project/project/207488-badge437/log/undefined-">
+
+<meta property="og:title" content=" | Details | Hackaday.io">
+<meta property="og:description" content="&lt;p&gt;I turned a 4.37-inch retail electronic shelf label&amp;#xA0;Hanshow Nebular Pro 437Q-N (480&amp;#xD7;176 pixels, Telink TLSR8258) into a standalone Bluetooth picture frame and wearable/desk badge&amp;#x2014;complete with an offline-capable Web Bluetooth PWA, 24 compressed flash slots, an 8-color dithering mode, NFC tap-to-advance, OpenDisplay compatibility, and self-recovering BLE OTA updates.&lt;/p&gt;
+
+&lt;blockquote&gt;Unofficial project: not affiliated with Hanshow, Telink, OpenDisplay, or OpenEPaperLink.&lt;/blockquote&gt;
+
+
+&lt;h2&gt;How installation works (two stages)&lt;/h2&gt;
+
+
+&lt;p&gt;Stock tags ship with factory firmware that cannot be updated over Bluetooth. Getting badge437 onto a tag happens in two stages:&lt;/p&gt;
+
+
+&lt;p&gt;&amp;#x2022; Stage 1 (once per tag): Wire a Raspberry Pi Pico (RP2040) SWire programmer bridge with one 1 kOhm resistor to the board&amp;apos;s debug pads, back up the tag&amp;apos;s full 512 KiB stock flash (mandatory&amp;#x2014;keep it safe!), and flash the binary.&lt;br&gt;&amp;#x2022; Stage 2 (everything afterward): Disconnect the wires and forget the programmer. All image uploads, slideshow schedules, mode switches, and future firmware updates happen over Bluetooth straight from the browser at &lt;a href=&#34;https://steanlab.github.io/badge437/&#34;&gt;https://steanlab.github.io/badge437/&lt;/a&gt; (Chrome or Edge on Android or desktop).&lt;/p&gt;
+
+
+&lt;h2&gt;Inside the hardware&lt;/h2&gt;
+
+
+&lt;p&gt;Display: 4.37-inch e-paper panel, 480&amp;#xD7;176 pixels (176&amp;#xD7;480 portrait scan), native black, white, dark red, and yellow (BWRY), full refresh in ~28 seconds&lt;/p&gt;
+
+&lt;p&gt;MCU &amp;amp; Radio: Telink TLSR8258 module (marked HS9118), 24 MHz, 512 KiB internal flash, Bluetooth Low Energy&lt;/p&gt;
+
+&lt;p&gt;NFC: Built-in Type">
+<meta property="og:image" content="https://cdn.hackaday.io/images/7850131796132824154.jpg">
+
+</head>
+<body>
+    
+
+<div class="header hfr-has-background-black" id="header">
+    
+    <div class="hfr-container hfr-is-max-widescreen">
+        <nav class="hfr-navbar" role="navigation" aria-label="main navigation">
+            <div class="hfr-navbar-brand">
+                <a href="/" title="Hackaday.io" class="hfr-navbar-item logo">
+                    <img src="/img/logo-squares.png" width="33px" height="23px" alt="Hackaday.io" class="hfr-is-hidden-touch hfr-is-hidden-widescreen">
+                    <img src="/img/hackaday-logo.svg" width="138px" height="17px" alt="Hackaday.io" class="hfr-is-hidden-desktop-only">
+                </a>
+                <a role="button" class="hfr-navbar-burger hfr-burger" aria-label="menu" aria-expanded="false" data-target="navbarBasicExample">
+                    <span aria-hidden="true"></span>
+                    <span aria-hidden="true"></span>
+                    <span aria-hidden="true"></span>
+                </a>
+            </div>
+
+            <div class="hfr-navbar-menu">
+                <div class="hfr-navbar-start">
+                    <div class="hfr-navbar-item hfr-has-dropdown hfr-is-hoverable">
+                        
+                            <a href="/projects" class="hfr-navbar-item hfr-is-family-secondary ">Projects</a>
+                        
+                    </div>
+                    <a href="/discover" class="hfr-navbar-item hfr-is-family-secondary ">Discover</a>
+                    <a href="/contests" class="hfr-navbar-item hfr-is-family-secondary ">Contests</a>
+                    <a href="/courses" class="hfr-navbar-item hfr-is-family-secondary hfr-is-hidden-desktop-only ">Courses</a>
+                    <a href="/stack" class="hfr-navbar-item hfr-is-family-secondary ">Stack</a>
+                    <div class="hfr-navbar-item hfr-has-dropdown hfr-is-hoverable">
+                        <a class="hfr-navbar-link hfr-is-arrowless hfr-is-family-secondary">More 
+
+
+
+
+    <div class="icon hfr-icon hfr-ml-3 hfr-has-text-grey hfr-is-hidden-touch">
+        <svg width="16" height="16" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16"><path d="m8 9.702 4.79-4.79a.707.707 0 1 1 1 .999l-5.14 5.14a.705.705 0 0 1-.652.197.712.712 0 0 1-.646-.196l-5.14-5.14a.703.703 0 0 1-.004-1.002.708.708 0 0 1 1.003.004L8 9.702z" fill-rule="evenodd"/></svg>
+        
+    </div>
+
+</a>
+                        <div class="hfr-navbar-dropdown">
+                            <a href="/courses" class="hfr-navbar-item hfr-is-hidden-touch hfr-is-hidden-widescreen">Courses</a>
+                            <a href="/list/159729" class="hfr-navbar-item">Tutorials</a>
+                            <a href="/events" class="hfr-navbar-item">Events</a>
+                            <a href="/hackerspaces" class="hfr-navbar-item">Hackerspaces</a>
+                            
+                            <a href="https://hackaday.com/" target="_blank" rel="noopener noreferrer" class="hfr-navbar-item">Hackaday.com</a>
+                            <a href="https://www.tindie.com/" target="_blank" rel="noopener noreferrer" class="hfr-navbar-item j-store-tracking">Tindie Marketplace</a>
+                        </div>
+                    </div>
+                    <div class="hfr-navbar-item nav search-holder" style="border-left: 1px solid #272727;">
+                        
+<form id="search-form" class="hfr-field hfr-has-addons" action="/search" onsubmit="return submitSearch();" method="GET">
+    <div class="hfr-control">
+        <input type="text" placeholder="Find projects and more" name="term" class="hfr-input hfr-is-static j-add-search t-input-search" id="add-search" value="" autocomplete="off" pattern=".{2,}" required title="Two characters minimum"  />
+    </div>
+    <div class="control">
+        <button type="submit" class="hfr-button button-search" title="Search">
+            
+
+
+
+
+    <div class="icon hfr-icon hfr-is-medium">
+        <svg width="16" height="16" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16"><path d="M10.542 9.368a4.547 4.547 0 1 0-1.015 1.079c.04.086.094.166.165.237l2.727 2.727a.8.8 0 0 0 1.137.006.801.801 0 0 0-.006-1.136l-2.726-2.727a.812.812 0 0 0-.282-.185zm-1.72-.473a2.91 2.91 0 1 0-4.114-4.116 2.91 2.91 0 0 0 4.114 4.117z" fill-rule="evenodd"/></svg>
+        
+    </div>
+
+
+        </button>
+    </div>
+</form>
+
+                    </div>
+                </div>
+
+                
+                    <div class="hfr-navbar-end">
+                        <div class="hfr-navbar-item">
+                            <div class="hfr-buttons">
+                                <a href="/signup" class="hfr-button hfr-is-primary hfr-is-outlined">Sign up</a>
+                                <a href="/signin?returnUrl=%2Fproject%2F207488-badge437%2Fdetails" class="hfr-button hfr-is-text">Log in</a>
+                            </div>
+                        </div>
+                    </div>
+                
+            </div>
+        </nav>
+    </div>
+</div>
+
+<div id="topMessage" class="alert small hide">
+    <span class="j-top-content"></span>
+    <a
+        href="javascript:void(0);"
+        class="alert-close j-top-message-close"
+        title="Close"
+    >
+        
+
+
+
+
+    <div class="icon icon-close-circle">
+        <svg width="16" height="16" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16"><path d="M10.047 10.658a.562.562 0 0 1-.398-.165L7.984 8.828 6.32 10.493a.562.562 0 0 1-.961-.398.56.56 0 0 1 .164-.398L7.19 8.033 5.523 6.368a.561.561 0 1 1 .795-.796l1.665 1.665L9.65 5.572a.563.563 0 0 1 .795.796L8.78 8.033l1.665 1.664a.562.562 0 0 1-.398.961zm-2.062-7.5a4.875 4.875 0 1 0 .002 9.75 4.875 4.875 0 0 0-.004-9.75zm0 10.875a6 6 0 1 1 0-12 6 6 0 0 1 0 12z" fill-rule="evenodd"/></svg>
+        
+    </div>
+
+ Close
+    </a>
+</div>
+
+
+
+
+<script>
+    var HIO = HIO || {};
+</script>
+
+    
+
+    
+        <div class="headline">
+    <div class="container">
+        
+            
+
+            <h1>Project Details</h1>
+            <p class="description-title">
+                For <a href="/project/207488">badge437</a>
+            </p>
+            <p class="description-summary">Custom BLE firmware &amp; Web Bluetooth PWA for a 4.37&#34; BWRY e-ink tag Hanshow Nebular Pro 437QN: 24 slides, 8 colors, NFC tap, OpenDisplay, OTA</p>
+            <div class="description-metainfo">
+                <span class="identity-card" data-id="1917002"><a href="/steanlab"><img     src="https://cdn.hackaday.io/images/resize/24x24/9917201794737289560.jpg"     alt="siarhei-besarab" />Siarhei Besarab</a></span>
+                <span class="bull">&bull;</span><span class='time-card' style='margin: 0' title='11/30/2026 at 17:14'>4 days ago</span>
+            </div>
+
+        
+
+    </div>
+</div>
+
+
+        <div class="container post-content ">
+            <p>I turned a 4.37-inch retail electronic shelf label&#xA0;Hanshow Nebular Pro 437Q-N (480&#xD7;176 pixels, Telink TLSR8258) into a standalone Bluetooth picture frame and wearable/desk badge&#x2014;complete with an offline-capable Web Bluetooth PWA, 24 compressed flash slots, an 8-color dithering mode, NFC tap-to-advance, OpenDisplay compatibility, and self-recovering BLE OTA updates.</p>
+
+<blockquote>Unofficial project: not affiliated with Hanshow, Telink, OpenDisplay, or OpenEPaperLink.</blockquote>
+
+
+<h2>How installation works (two stages)</h2>
+
+
+<p>Stock tags ship with factory firmware that cannot be updated over Bluetooth. Getting badge437 onto a tag happens in two stages:</p>
+
+
+<p>&#x2022; Stage 1 (once per tag): Wire a Raspberry Pi Pico (RP2040) SWire programmer bridge with one 1 kOhm resistor to the board&apos;s debug pads, back up the tag&apos;s full 512 KiB stock flash (mandatory&#x2014;keep it safe!), and flash the binary.<br>&#x2022; Stage 2 (everything afterward): Disconnect the wires and forget the programmer. All image uploads, slideshow schedules, mode switches, and future firmware updates happen over Bluetooth straight from the browser at <a href="https://steanlab.github.io/badge437/">https://steanlab.github.io/badge437/</a> (Chrome or Edge on Android or desktop).</p>
+
+
+<h2>Inside the hardware</h2>
+
+
+<p>Display: 4.37-inch e-paper panel, 480&#xD7;176 pixels (176&#xD7;480 portrait scan), native black, white, dark red, and yellow (BWRY), full refresh in ~28 seconds</p>
+
+<p>MCU &amp; Radio: Telink TLSR8258 module (marked HS9118), 24 MHz, 512 KiB internal flash, Bluetooth Low Energy</p>
+
+<p>NFC: Built-in Type 2 NFC chip with an edge-loop antenna around the PCB</p>
+
+<p>Indicator: Dim onboard RGB LED for brief status flashes</p>
+
+<p>Battery: 3.0 V 750 mAh pouch cell (CF332544)&#x2014;treat as a non-rechargeable primary lithium cell and never charge it</p>
+
+<p>Debug access: Six exposed programming pads on the MCU side (NRST, TX, RX, SWS, VCC, GND) plus labeled panel test pads on the connector side</p>
+
+
+<h2>Features (Release 0.9k)</h2>
+
+
+<p>Up to 24 flash slides: Pictures are converted in the browser (fit, crop, rotate, brightness/contrast, Floyd-Steinberg, Atkinson, ordered Bayer, or no dithering) and automatically packed with the smallest format (raw, LZ4, or line-XOR + LZ4). Flat graphics shrink to a few hundred bytes; dithered photos average ~90% of the raw 21 KB frame.</p>
+
+<p>4 or 8 colors: Beyond the 4 native BWRY colors, the web console&apos;s 8-color mode adds orange, ochre, gray, and dark gray for noticeably smoother photographs.</p>
+
+<p>Smart slideshow: Runs from 1 minute to 18 hours in sequential or random order, with optional periodic panel clean-ups (white, or black then white). If the next slide matches the CRC of what is already on screen, the tag skips the redundant refresh.</p>
+
+<p>Two operating modes:<br>&#xA0; &#x2013; Standalone (default): Deep sleep between slides to save battery. Bluetooth opens only for a 120-second window after power-up, a 60-second window after an NFC tap, and automatically disconnects after 5 minutes of inactivity.<br>&#xA0; &#x2013; OpenDisplay: Stays advertising and connectable continuously for direct image writes from Home Assistant or the OpenDisplay Toolbox.</p>
+
+<p>NFC tap &amp; readable status: Tapping the tag with a phone wakes it from deep sleep, advances to the next slide, and opens the BLE window. The tag also updates an NDEF text record readable by any phone with the firmware version, last panel temperature, slide count, and free flash.</p>
+
+<p>Boot splash: Displays BADGE437 PROJECT and the firmware version on power-up or reset (can be toggled off).</p>
+
+<p>Bluetooth OTA with automatic rollback: New firmware uploads into the inactive flash image slot, verifies its header and CRC, and boots into a 5-second trial. If an update fails to confirm itself three starts in a row, the tag automatically restores the previous firmware.</p>
+
+<p>Flash safety: Firmware strictly protects the tag&apos;s factory panel data, factory record, and radio calibration sectors, and restores the chip&apos;s flash block protection after every write.</p>
+
+<p>Installable PWA: The control page supports English and Russian, caches thumbnails locally by slot CRC, includes a 6-step first-start wizard, and works offline after the first load.</p>
+
+
+<h2>Honest limits</h2>
+
+
+<p>&#x2022; Current consumption and battery voltage sensing (v=0) are not yet calibrated/measured on hardware.<br>&#x2022; No BLE or OTA authentication: in standalone mode, anyone nearby can connect during the brief wake window after a tap or power-up.</p>
+
+
+<p>Related projects in the same series: <a href="https://github.com/steanlab/frame970" target="_blank">frame970 (9.7-inch tag)</a> and <a href="https://github.com/steanlab/badge154" target="_blank">badge154 (1.54-inch tag)</a>.</p>
+        </div>
+
+        
+
+
+        
+    
+
+    
+<div class="j-modal-confirmation modal-background"></div>
+<div class="j-modal-confirmation modal-content-holder">
+    <div class="close"><a href="" id="modal-cancel" title="Close"><span class="modal-close">
+        
+
+
+
+
+    <div class="icon icon-close">
+        <svg width="16" height="16" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16"><path d="M8 6.99 4.767 3.76a.714.714 0 1 0-1.01 1.01L6.992 8 3.76 11.233a.714.714 0 1 0 1.01 1.01L8 9.008l3.233 3.232a.714.714 0 1 0 1.01-1.01L9.008 8l3.232-3.233a.714.714 0 1 0-1.01-1.01L8 6.992z" fill-rule="evenodd"/></svg>
+        
+    </div>
+
+
+    </span></a></div>
+    <p class="text-center" id="modal-message"></p>
+    <p class="text-center">
+        <a class="grey-grey-button" id="modal-yes" href="javascript:void(0);" data-projecttype="project" data-projectid="207488" data-pageid="253378" data-pagetype="">Yes, delete it</a>
+        <a class="gold-gold-button" id="modal-cancel" href="">Cancel</a>
+    </p>
+</div>
+
+    
+
+
+    <script>
+        var usersFromComments = '[]';
+    </script>
+
+
+
+    <script>
+  window.geoRegion = "AMER";
+  window.env       = "prod";
+</script>
+
+<div id="footer" class="footer">
+  
+    <a href="#header" class="back-to-top">
+      
+
+
+
+
+    <div class="icon icon-long-arrow-up">
+        <svg width="16" height="16" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16"><path d="M8.023 2.03 4.78 5.26h2.688v1.11h1.11V5.26h2.688L8.023 2.03zm-.555 5.505V8.92h1.11V7.534H7.47zm0 2.56v1.383h1.11v-1.384H7.47zm0 2.55v1.384h1.11v-1.385H7.47z" fill-rule="evenodd"/></svg>
+        
+    </div>
+
+ Going up?
+    </a>
+  
+
+  <p>
+    <a href="https://hackaday.com/about/">About Us</a>
+    <a href="mailto:projects-contact@hackaday.com">Contact Hackaday.io</a>
+    <a href="/project/37">Give Feedback</a>
+    <a href="/tos">Terms of Use</a>
+    <a href="https://supplyframe.com/company/privacy">Privacy Policy</a>
+    <a href="https://dev.hackaday.io/" target="_blank" rel="noopener noreferrer">Hackaday API</a>
+    
+    <a id="do-not-sell-link" href="#">Do not sell or share my personal information</a>
+    
+  </p>
+  
+  <p><a id="footer--home" href="/">&copy; 2026 Hackaday</a></p>
+
+  
+</div>
+
+
+<script type="text/plain" data-usercentrics="Google Analytics">
+    (function(i,s,o,g,r,a,m){i['GoogleAnalyticsObject']=r;i[r]=i[r]||function(){
+    (i[r].q=i[r].q||[]).push(arguments)},i[r].l=1*new Date();a=s.createElement(o),
+    m=s.getElementsByTagName(o)[0];a.async=1;a.src=g;m.parentNode.insertBefore(a,m)
+    })(window,document,'script','//www.google-analytics.com/analytics.js','ga');
+
+    ga('create', 'UA-47229708-1', 'auto');
+
+    var dimensionValue = 'nonregistered';
+    ga('set', 'dimension1', dimensionValue);
+    ga('require', 'displayfeatures');
+
+    ga('send', 'pageview');
+</script>
+
+<!-- Google tag (gtag.js) -->
+<script type="text/plain" data-usercentrics="Google Analytics" async src="https://www.googletagmanager.com/gtag/js?id=G-9XKDJZELWD"></script>
+<script type="text/plain" data-usercentrics="Google Analytics">
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+
+  gtag('config', 'G-9XKDJZELWD');
+</script>
+<script>
+    var csrftoken = 'c5qFZP75-PUpMFj0W_2AhVfP39QVg244HsDw';
+</script>
+
+
+<img
+    src="//analytics.supplyframe.com/trackingservlet/impression?action=pageImpression&amp;zone=HIO_post&amp;extra=logged%3Dfalse%7ChaveAccountCookie%3D0%7C&amp;ab=undefined"
+    alt=""
+    class="sf-impression"
+/>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+    
+    
+    
+    
+    
+    
+    
+    <script src="//cdn.hackaday.io/build/BMYGeAy2cbQWKJq2%2BOUCBAVOetyg1P0mrMh7GwYaeoLfqE9LNsc1HOCGXMHbMX%2B7mrVgUJAq1wVhQbofTVkMkf5zzJMr935mf0bY4fTLnDOPMqP3ob5kuSmfIGRyPoQsuO7G4V9HO57DXFUVFXdu%2FvAlgJyzHJAS094kXQWMM1e0GcF4%2BUWNDySunpU6y76BJybFMdoyl5vbiRc92%2Fy68CDarVhP1lu%2BI70yl9ICk2u3z87F4cq4OBMF8pQkCDt4tFt8fueyF8UUkHqGBMc152ro7WakKgzn92zennDzAy8PnMUDMjg4tFFSm7W9cYvkRwjAPjNhYeUy2wTKoU6hg7LVA2RS94p0RohTMBugohQl%2FPL8aCy6A63g2v4IXThgcyTMT93HI2sGgwPHNTmEDSjQKK1dNkBXzjvJOs2uw9kV2%2FQ9BbsZAv6aXu0IPOkXPJLI4e1WGZ9FGZnHlFAKqR1Q2fc1j8aTtgsss%2BROiNUIpnT28Q0nfINURpi40O2KUJGAvA%2Bec2AaWxVOp1oiC4hmjCeUWkR9A12JsWHWTAGQBQuF3zpOTPb2pjCXYGoswuA78BhFT9IDZZYZzd5l8EH78sNgBpav%2FcdkAYQWhFCP%2Bix5fSVezYwePtc9YbSFFHJbQ1M%2BS6aq3k8ybyr8Kg%3D%3D-1.9.3.js" ></script>
+</body>
+</html>

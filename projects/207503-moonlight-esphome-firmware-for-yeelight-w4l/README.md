@@ -1,7 +1,13 @@
+[← Все проекты](../../index.md)
+
 # Moonlight: ESPHome Firmware for Yeelight W4L
+
+![Moonlight: ESPHome Firmware for Yeelight W4L](./assets/17a3dc8c_5052111796141587571.jpg)
 
 - **Original URL**: https://hackaday.io/project/207503-moonlight-esphome-firmware-for-yeelight-w4l
 - **Summary**: Cloud-free ESPHome firmware for Yeelight W4L (ESP32): factory color matrix, circadian adaptive light, BLE lux, and encrypted UDP sync.
+
+**Разделы**: [Компоненты (BOM)](bom.md) | [Файлы и медиа](files.md)
 
 ## Details
 

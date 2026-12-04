@@ -1,24 +1,44 @@
 {
   "projects": {
     "207483": {
+      "schema_version": 2,
+      "name": "Zbee154",
+      "summary": "ZBee154 turns surplus retail Hanshow Nebular 154 electronic shelf labels (Pro 154Q-N, Plus 154Q-N, and 154R-N) into open, cloud-free Zigbee 3.0 sleepy end devices for Home Assistant. Built on pvvx/ZigbeeTLc for the Telink TLSR8359 SoC and its 1.54\" 200×200 four-color (BWRY) e-paper panel, the firmware supports five built-in layouts (classic, sensor, alert, qr, chart), dark mode, 24 pixel-art icons, multilingual UTF-8 proportional fonts, an on-device QR code generator, and sparkline charts—streamed row by row with no framebuffer in retention RAM. Standard Zigbee clusters handle battery reporting, Identify, Poll Control, OTA updates, and an outgoing On/Off Toggle command when you tap the tag with an NFC phone. Verified on live hardware with Zigbee2MQTT 2.x and Home Assistant, with ready-to-use Blueprints and a ZHA custom quirk included.",
+      "cover_path": "./assets/7344538f_7181191796397025526.jpg",
       "updated": "",
       "slug": "207483-zbee154",
-      "assets_count": 8
+      "assets_count": 2,
+      "logs_count": 0
     },
     "207488": {
-      "updated": "",
+      "schema_version": 2,
+      "name": "badge437",
+      "summary": "Custom BLE firmware & Web Bluetooth PWA for a 4.37\" BWRY e-ink tag Hanshow Nebular Pro 437QN: 24 slides, 8 colors, NFC tap, OpenDisplay, OTA",
+      "cover_path": "./assets/0c8edb3a_7850131796132824154.jpg",
+      "updated": "1796411206",
       "slug": "207488-badge437",
-      "assets_count": 6
+      "assets_count": 1,
+      "logs_count": 0
     },
     "207441": {
-      "updated": "",
+      "schema_version": 2,
+      "name": "pin16",
+      "summary": "Custom Bluetooth firmware for Solum EL016Fxxxx/EL022Fxxxx e-paper tags: PWA, NFC control, optional OpenDisplay mode, BTHome beacon",
+      "cover_path": "./assets/ae740161_7757581795640253505.jpg",
+      "updated": "1796060273",
       "slug": "207441-pin16",
-      "assets_count": 9
+      "assets_count": 2,
+      "logs_count": 0
     },
     "207503": {
+      "schema_version": 2,
+      "name": "Moonlight: ESPHome Firmware for Yeelight W4L",
+      "summary": "Cloud-free ESPHome firmware for Yeelight W4L (ESP32): factory color matrix, circadian adaptive light, BLE lux, and encrypted UDP sync.",
+      "cover_path": "./assets/17a3dc8c_5052111796141587571.jpg",
       "updated": "1796146395",
       "slug": "207503-moonlight-esphome-firmware-for-yeelight-w4l",
-      "assets_count": 13
+      "assets_count": 7,
+      "logs_count": 0
     }
   }
 }

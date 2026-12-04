@@ -1,4 +1,4 @@
-raw
+component
 "1 | × | Hanshow Nebular 154 ESL (Pro 154Q-N, Plus 154Q-N, or 154R-N) Surplus 1.54-inch four-color (BWRY) e-paper shelf label with Telink TLSR8359 SoC and NFC"
 1 | × | USB-to-UART adapter Used once for initial wired flashing via the SWS and NRST pads (later updates use Zigbee OTA)
 1 | × | Zigbee 3.0 Coordinator Any ZHA or Zigbee2MQTT coordinator (tested with an ESP32-C6 running busware firmware)
