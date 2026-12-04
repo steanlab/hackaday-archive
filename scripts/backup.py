@@ -9,7 +9,7 @@ import subprocess
 import time
 from datetime import datetime, timezone
 from pathlib import Path
-from urllib.parse import unquote, urlparse
+from urllib.parse import urlparse
 
 import requests
 from bs4 import BeautifulSoup
@@ -24,7 +24,7 @@ MANUAL_PROJECT_IDS = os.environ.get("HACKADAY_PROJECT_IDS", "").strip()
 FORCE_RESYNC = os.environ.get("FORCE_RESYNC", "false").lower() == "true"
 REPO = os.environ["REPO"]
 
-SCHEMA_VERSION = 4
+SCHEMA_VERSION = 5
 MAX_GIT_FILE_BYTES = 20 * 1024 * 1024
 
 STATE_FILE = Path("state/manifest.json")
@@ -32,23 +32,24 @@ USER_FILE = Path("state/user.json")
 PROJECTS_DIR = Path("projects")
 ARCHIVE_RAW_DIR = Path("archive_raw")
 
-# Внимание: 'download' и 'preview' здесь НЕ удаляем, чтобы не терять ссылки в /files!
 NOISE_SELECTORS = (
-    "header", "footer", "nav", "script", "style", "noscript", "form",
+    "header", "footer", "nav", "script", "style", "noscript", "form", "button",
+    ".footer", "#footer", ".footer-wrapper", "[class*='footer']", "[id*='footer']",
+    "[class*='modal']", "[id*='modal']", ".popup", ".recommend", ".recommendations",
     ".sidebar", "#sidebar", ".left-column", ".project-sidebar",
     ".similar-projects", ".related-projects", ".followers", ".skulls",
     ".user-avatar", ".avatar", ".comment", ".comments", "#comments",
     ".project-owner", ".team-members", ".contributors", ".user-badge",
-    ".likes-list", ".modal", ".popup", ".recommend", ".recommendations",
-    ".share-box", ".join-project", ".follow-project", ".login-box",
+    ".likes-list", ".share-box", ".join-project", ".follow-project", ".login-box",
     "#j-discussions-title", ".section-discussions", ".discussions",
     ".section-similar-projects", ".headline-menu", ".project-menu",
 )
 
 PROSE_UI_LINK_TEXTS = {
-    "read more »", "read more", "view all details", "collapse",
+    "read more »", "read more", "view all details", "collapse", "close",
     "back to overview", "« back to project details", "view gallery",
     "log in/sign up to comment", "become a member", "going up?",
+    "yes, delete it", "cancel", "do not sell or share my personal information",
 }
 
 api_session = requests.Session()
@@ -147,7 +148,7 @@ def upload_to_release(tag: str, file_path: Path) -> str:
 
 def is_small_avatar_url(url: str) -> bool:
     low = url.lower()
-    if "avatar" in low or "/img/" in low:
+    if "avatar" in low or "/img/" in low or "analytics.supplyframe.com" in low:
         return True
     m = re.search(r"/images/resize/(\d+)x(\d+)/", low)
     if m and max(int(m.group(1)), int(m.group(2))) <= 150:
@@ -303,7 +304,12 @@ def clean_soup(html: str, strip_prose_ui: bool = True) -> BeautifulSoup:
         for el in soup.select(sel):
             el.decompose()
 
-    # Удаляем блоки "Similar Projects" / "Become a Hackaday.io Member" по заголовкам, если у них нестандартный класс
+    # Удаляем трекеры и мелкие аватарки 24x24 и т.п.
+    for img in soup.find_all("img"):
+        src = img.get("src") or img.get("data-src") or ""
+        if is_small_avatar_url(src):
+            img.decompose()
+
     for h in soup.find_all(["h1", "h2", "h3"]):
         htxt = h.get_text(" ", strip=True).lower()
         if any(bad in htxt for bad in (
@@ -316,11 +322,14 @@ def clean_soup(html: str, strip_prose_ui: bool = True) -> BeautifulSoup:
 
     if strip_prose_ui:
         for a in soup.find_all("a"):
+            href = (a.get("href") or "").strip().lower()
             txt = a.get_text(" ", strip=True).lower()
-            if txt in PROSE_UI_LINK_TEXTS or re.match(r"^view all \d+ ", txt):
+            if href.startswith("javascript:") or txt in PROSE_UI_LINK_TEXTS or re.match(r"^view all \d+ ", txt):
+                a.decompose()
+            elif any(f_txt == txt for f_txt in ("about us", "contact hackaday.io", "give feedback", "terms of use", "privacy policy", "hackaday api")):
+                # Если внизу остался текстовый футер без класса .footer — подчищаем
                 a.decompose()
 
-    # Переписываем относительные ссылки /... -> https://hackaday.io/...
     for tag, attr in (("a", "href"), ("img", "src")):
         for el in soup.find_all(tag):
             val = el.get(attr, "")
@@ -330,7 +339,7 @@ def clean_soup(html: str, strip_prose_ui: bool = True) -> BeautifulSoup:
 
 
 def extract_sidebar_meta(overview_html: str) -> tuple[list[dict], list[str], dict[str, str]]:
-    """Извлекает внешние ссылки проекта, теги и точные URL вкладок прямо с overview."""
+    """Извлекает внешние ссылки проекта (между Team и тегами), теги и URL вкладок."""
     links: list[dict] = []
     tags: list[str] = []
     tab_urls: dict[str, str] = {}
@@ -339,14 +348,12 @@ def extract_sidebar_meta(overview_html: str) -> tuple[list[dict], list[str], dic
 
     soup = BeautifulSoup(overview_html, "html.parser")
 
-    # 1. Ищем точные ссылки на вкладки (details, files, instructions, components, logs, gallery)
     for a in soup.find_all("a", href=True):
         href = a["href"].split("?")[0].split("#")[0]
         m = re.match(r"^(?:https?://hackaday\.io)?(/project/\d+(?:-[^/]+)?/(details|files|components|logs|instructions|gallery))/?$", href)
         if m:
             tab_urls[m.group(2)] = f"https://hackaday.io{m.group(1)}"
 
-    # 2. Теги (/projects?tag=...)
     seen_tags = set()
     for a in soup.find_all("a", href=True):
         if "/projects?tag=" in a["href"]:
@@ -355,31 +362,35 @@ def extract_sidebar_meta(overview_html: str) -> tuple[list[dict], list[str], dic
                 seen_tags.add(t)
                 tags.append(t)
 
-    # 3. Внешние ссылки проекта (живут в списке <ul> в сайдбаре над тегами)
-    ignore_domains = ("hackaday.io", "hackaday.com/about", "supplyframe.com", "dev.hackaday.io", "tindie.com")
-    seen_hrefs = set()
-    # Ищем блоки списков ссылок рядом с Team / тегами (обычно ul.links-list или ul перед тегами)
-    sidebar_scope = soup.select(".sidebar, #sidebar, .project-links, ul.links-list")
-    if not sidebar_scope:
-        sidebar_scope = [soup]
+    # Внешние ссылки проекта на Hackaday всегда лежат в окне между "Team" и тегами "/projects?tag="
+    slice_html = ""
+    team_m = re.search(r"Team\s*\(\d+\)", overview_html, re.IGNORECASE)
+    tag_m = re.search(r"/projects\?tag=", overview_html, re.IGNORECASE)
+    if team_m and tag_m and tag_m.start() > team_m.start():
+        slice_html = overview_html[team_m.start():tag_m.start()]
+    elif team_m:
+        slice_html = overview_html[team_m.start():team_m.start() + 12000]
 
-    for scope in sidebar_scope:
-        for ul in scope.find_all("ul"):
-            # Пропускаем глобальные меню и списки похожих проектов
-            ul_text = ul.get_text(" ", strip=True).lower()
-            if "courses" in ul_text and "tutorials" in ul_text:
+    ignore_hosts = (
+        "hackaday.io", "supplyframe.com", "dev.hackaday.io", "tindie.com",
+        "twitter.com", "x.com", "facebook.com", "instagram.com", "linkedin.com",
+    )
+    seen_hrefs = set()
+    if slice_html:
+        slice_soup = BeautifulSoup(slice_html, "html.parser")
+        for a in slice_soup.find_all("a", href=True):
+            href = a["href"].strip()
+            txt = a.get_text(" ", strip=True)
+            if not href.startswith("http") or not txt:
                 continue
-            for a in ul.find_all("a", href=True):
-                href = a["href"].strip()
-                txt = a.get_text(" ", strip=True)
-                if not href.startswith("http"):
-                    continue
-                if any(bad in href for bad in ignore_domains) and "/20" not in href:
-                    # Разрешаем статьи на hackaday.com/2026/... но отсекаем hackaday.com/about
-                    continue
-                if href not in seen_hrefs and txt:
-                    seen_hrefs.add(href)
-                    links.append({"title": txt, "url": href})
+            host = urlparse(href).netloc.lower()
+            if any(h in host for h in ignore_hosts):
+                continue
+            if "hackaday.com/about" in href:
+                continue
+            if href not in seen_hrefs:
+                seen_hrefs.add(href)
+                links.append({"title": txt, "url": href})
 
     return links, tags, tab_urls
 
@@ -414,25 +425,21 @@ def extract_cdn_from_fragment(html_fragment: str) -> set[str]:
 
 
 def extract_gallery_images(gallery_html: str, overview_html: str) -> list[str]:
-    """Собирает фото галереи со страницы /gallery (включая встроенный JS/HTML) и обложки."""
     urls: list[str] = []
     seen: set[str] = set()
 
     def add_u(u: str) -> None:
         u = normalize_cdn_url(u)
         if "cdn.hackaday.io/images/" in u and not is_small_avatar_url(u):
-            # Нормализуем к оригиналу для дедупликации
             orig = re.sub(r"/images/resize/\d+x\d+/", "/images/", u)
             if orig not in seen:
                 seen.add(orig)
                 urls.append(u)
 
     if gallery_html:
-        # 1. Из HTML очищенной страницы /gallery
         gsoup = clean_soup(gallery_html)
         for u in extract_cdn_from_fragment(str(gsoup)):
             add_u(u)
-        # 2. Иногда слайдер на /gallery хранит картинки в JS-массиве или data-атрибутах до удаления script
         for m in re.findall(r"https?:\\/\\/cdn\.hackaday\.io\\/images\\/[^\"'\\s<>]+|https?://cdn\.hackaday\.io/images/[^\"'\s<>]+", gallery_html):
             add_u(m.replace("\\/", "/"))
 
@@ -449,67 +456,80 @@ def extract_gallery_images(gallery_html: str, overview_html: str) -> list[str]:
     return urls
 
 
-def parse_files_page(files_html: str) -> list[dict]:
-    """Парсит вкладку /files (с сохранением Download/Preview ссылок и описаний!)."""
+def find_cdn_in_element_tree(node) -> str | None:
+    """Ищет URL cdn.hackaday.io в href, src, data-* атрибутах и inline style внутри карточки файла."""
+    for el in [node] + list(node.find_all(True)):
+        for val in el.attrs.values():
+            candidates = val if isinstance(val, list) else [val]
+            for v in candidates:
+                if not isinstance(v, str):
+                    continue
+                m = re.search(r"https?://cdn\.hackaday\.io/[^\s\"'<>)]+", v)
+                if m:
+                    u = normalize_cdn_url(m.group(0))
+                    if not is_small_avatar_url(u):
+                        return u
+    return None
+
+
+def parse_files_page(files_html: str, pid: int) -> list[dict]:
+    """Парсит все карточки на /files — включая Download-файлы И Preview-картинки."""
     if not files_html:
         return []
-    # strip_prose_ui=False чтобы НЕ удалять <a>Download</a> и <a>Preview</a>!
     soup = clean_soup(files_html, strip_prose_ui=False)
     container = soup.select_one(".section-files, .files-list, #files, .content-left, #content") or soup.body or soup
 
     parsed_files: list[dict] = []
-    seen_urls: set[str] = set()
+    seen_keys: set[str] = set()
 
-    # Ищем любые ссылки/картинки на cdn.hackaday.io внутри контейнера файлов и поднимаемся к карточке-родителю
-    cdn_elements = []
-    for a in container.find_all("a", href=True):
-        if "cdn.hackaday.io/" in a["href"]:
-            cdn_elements.append((a, normalize_cdn_url(a["href"])))
-    for img in container.find_all("img"):
-        src = normalize_cdn_url(img.get("data-src") or img.get("src") or "")
-        if "cdn.hackaday.io/" in src and not is_small_avatar_url(src):
-            cdn_elements.append((img, src))
+    # Ищем карточки файлов: либо по ссылкам Download/Preview/cdn, либо по строке метаданных вида "2.16 kB - 11/30/2026"
+    blocks = []
+    for a in container.find_all("a"):
+        txt = a.get_text(" ", strip=True).lower()
+        href = a.get("href", "")
+        if txt in ("download", "preview") or "cdn.hackaday.io/" in href:
+            card = a.find_parent(["li", "tr", "article"]) or a.find_parent("div")
+            if card and len(card.get_text()) > 3000:
+                card = a.parent
+            if card and card not in blocks:
+                blocks.append(card)
 
-    for el, file_url in cdn_elements:
-        if file_url in seen_urls or is_small_avatar_url(file_url):
+    for block in blocks:
+        file_url = find_cdn_in_element_tree(block)
+        raw_lines = [ln.strip() for ln in block.get_text("\n", strip=True).splitlines() if ln.strip()]
+        skip_words = {"download", "preview", "files", "view all"}
+        clean_lines = [ln for ln in raw_lines if ln.lower() not in skip_words]
+        if not clean_lines:
             continue
-        seen_urls.add(file_url)
 
-        card = el.find_parent(["li", "tr", "article"]) or el.find_parent("div")
-        if card and len(card.get_text()) > 3000:
-            card = el.parent
+        title_el = block.select_one("h3, h4, .file-name, .title, strong, b")
+        filename = title_el.get_text(" ", strip=True) if title_el else ""
+        if not filename or filename.lower() in skip_words:
+            filename = clean_lines[0]
 
-        filename = ""
-        desc = ""
+        desc_parts = []
         meta_line = ""
-        if card:
-            title_el = card.select_one("h3, h4, .file-name, .title, strong, b")
-            raw_lines = [ln.strip() for ln in card.get_text("\n", strip=True).splitlines() if ln.strip()]
-            skip_words = {"download", "preview", "files", "view all"}
-            clean_lines = [ln for ln in raw_lines if ln.lower() not in skip_words]
+        for ln in clean_lines:
+            if ln == filename:
+                continue
+            if re.search(r"\b(kB|MB|bytes|KB)\b.*\d{2}/\d{2}/\d{4}", ln, re.IGNORECASE):
+                meta_line = ln
+            else:
+                desc_parts.append(ln)
 
-            filename = title_el.get_text(" ", strip=True) if title_el else ""
-            if not filename or filename.lower() in skip_words:
-                filename = clean_lines[0] if clean_lines else Path(urlparse(file_url).path).name
+        dedup_key = file_url or f"name:{filename}"
+        if dedup_key in seen_keys:
+            continue
+        seen_keys.add(dedup_key)
 
-            desc_parts = []
-            for ln in clean_lines:
-                if ln == filename:
-                    continue
-                if re.search(r"\b(kB|MB|bytes|KB)\b.*\d{2}/\d{2}/\d{4}", ln, re.IGNORECASE):
-                    meta_line = ln
-                else:
-                    desc_parts.append(ln)
-            desc = " ".join(desc_parts).strip()
-
-        if not filename:
-            filename = Path(urlparse(file_url).path).name
+        if not file_url:
+            print(f"[DEBUG] Project {pid} file '{filename}' has no direct CDN URL in card (Preview?): {str(block)[:220]}")
 
         parsed_files.append({
             "name": filename,
-            "description": desc,
+            "description": " ".join(desc_parts).strip(),
             "meta": meta_line,
-            "url": file_url,
+            "url": file_url or "",
         })
 
     return parsed_files
@@ -572,7 +592,6 @@ def fetch_project_logs(pid: int, proj_web_url: str, pages: dict[str, str]) -> li
 
 
 def extract_main_section_html(page_html: str, preferred_selectors: tuple[str, ...]) -> str:
-    """Находит основной контент на выделенной вкладке (/details, /instructions, /components) без потери данных."""
     if not page_html:
         return ""
     soup = clean_soup(page_html)
@@ -580,7 +599,6 @@ def extract_main_section_html(page_html: str, preferred_selectors: tuple[str, ..
         node = soup.select_one(sel)
         if node and len(node.get_text(strip=True)) > 40:
             return str(node)
-    # Если узкий CSS-селектор не совпал — берём очищенный body целиком!
     body = soup.body or soup
     return str(body)
 
@@ -595,8 +613,7 @@ def parse_components_html(comp_html: str) -> list[dict]:
         txt = row.get_text(" | ", strip=True)
         if not txt or len(txt) < 3:
             continue
-        # Отсекаем случайные элементы навигации
-        if txt.lower().startswith(("description", "details", "files", "components", "logs", "instructions")):
+        if txt.lower().startswith(("description", "details", "files", "components", "logs", "instructions", "© 20")):
             continue
         rows.append({"component": txt})
     return rows
@@ -636,7 +653,7 @@ def parse_html_project(pid: int, pages: dict[str, str], base_url: str) -> dict:
     )
 
     gallery_urls = extract_gallery_images(pages.get("gallery", ""), overview)
-    parsed_files = parse_files_page(pages.get("files", ""))
+    parsed_files = parse_files_page(pages.get("files", ""), pid)
     parsed_components = parse_components_html(pages.get("components", ""))
 
     return {
@@ -752,7 +769,6 @@ def main() -> None:
         else:
             tab_urls = {}
 
-        # Используем точные ссылки с overview, а при их отсутствии пробуем /project/<pid>/<tab> и <proj_web_url>/<tab>
         for tab in ("details", "logs", "components", "instructions", "files", "gallery"):
             candidates = []
             if tab in tab_urls:
@@ -811,7 +827,6 @@ def main() -> None:
             encoding="utf-8",
         )
 
-        # Собираем все CDN-ссылки (обложка + галерея + файлы + детали + инструкции + логи)
         preferred_names: dict[str, str] = {}
         cdn_urls: set[str] = set()
 
@@ -823,9 +838,10 @@ def main() -> None:
             cdn_urls.add(g_url)
 
         for fitem in parsed_files:
-            cdn_urls.add(fitem["url"])
-            if fitem.get("name"):
-                preferred_names[fitem["url"]] = fitem["name"]
+            if fitem.get("url"):
+                cdn_urls.add(fitem["url"])
+                if fitem.get("name"):
+                    preferred_names[fitem["url"]] = fitem["name"]
 
         cdn_urls.update(extract_cdn_from_fragment(proj_data.get("description") or ""))
         cdn_urls.update(extract_cdn_from_fragment(html_parsed["description"]))
@@ -861,12 +877,14 @@ def main() -> None:
             for remote, local in sorted(url_map.items(), key=lambda x: -len(x[0])):
                 target = local.replace("./assets/", f"{prefix}assets/") if local.startswith("./assets/") else local
                 text = re.sub(re.escape(remote) + r"(\?[^\s\"'<>)]*)?", target, text)
-                # Если в тексте ссылка была на /images/resize/WxH/..., а скачали по другому ключу
                 remote_orig = re.sub(r"/images/resize/\d+x\d+/", "/images/", remote)
                 if remote_orig == remote:
                     fname_part = re.escape(Path(urlparse(remote).path).name)
                     text = re.sub(rf"https?://cdn\.hackaday\.io/images/resize/\d+x\d+/{fname_part}(\?[^\s\"'<>)]*)?", target, text)
-            return md(text, heading_style="ATX")
+            out_md = md(text, heading_style="ATX")
+            # Убираем остаток текстового футера, если он попал в конце body
+            out_md = re.split(r"\n©\s*20\d{2}\s+Hackaday", out_md)[0].strip()
+            return out_md
 
         desc_html = proj_data.get("description") or html_parsed["description"] or ""
         summary_text = proj_data.get("summary") or html_parsed["summary"] or ""
@@ -948,15 +966,16 @@ def main() -> None:
                     "|---|---|---|---|",
                 ])
                 for fitem in parsed_files:
-                    m = downloaded_meta.get(fitem["url"])
-                    link = (m["path"] if m["storage"] == "git" else m["release_url"]) if m else fitem["url"]
+                    m = downloaded_meta.get(fitem["url"]) if fitem.get("url") else None
+                    link = (m["path"] if m["storage"] == "git" else m["release_url"]) if m else fitem.get("url", "")
                     size_str = f"{round(m['size'] / 1024, 1)} KB" if m else "—"
                     desc_cell = fitem["description"].replace("|", "\\|").replace("\n", " ") or "—"
                     meta_cell = fitem["meta"].replace("|", "\\|") or "—"
-                    files_lines.append(f"| [{fitem['name']}]({link}) | {desc_cell} | {meta_cell} | {size_str} |")
+                    name_cell = f"[{fitem['name']}]({link})" if link else fitem["name"]
+                    files_lines.append(f"| {name_cell} | {desc_cell} | {meta_cell} | {size_str} |")
                 files_lines.append("")
 
-            file_urls_set = {f["url"] for f in parsed_files}
+            file_urls_set = {f["url"] for f in parsed_files if f.get("url")}
             other_media = [m for u, m in downloaded_meta.items() if u not in file_urls_set]
             if other_media:
                 files_lines.extend([
