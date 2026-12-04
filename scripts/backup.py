@@ -9,7 +9,7 @@ import subprocess
 import time
 from datetime import datetime, timezone
 from pathlib import Path
-from urllib.parse import urlparse
+from urllib.parse import parse_qs, urlparse
 
 import requests
 from bs4 import BeautifulSoup
@@ -24,7 +24,7 @@ MANUAL_PROJECT_IDS = os.environ.get("HACKADAY_PROJECT_IDS", "").strip()
 FORCE_RESYNC = os.environ.get("FORCE_RESYNC", "false").lower() == "true"
 REPO = os.environ["REPO"]
 
-SCHEMA_VERSION = 6
+SCHEMA_VERSION = 7
 MAX_GIT_FILE_BYTES = 20 * 1024 * 1024
 
 STATE_FILE = Path("state/manifest.json")
@@ -168,7 +168,6 @@ def normalize_cdn_url(url: str) -> str:
 def download_asset(url: str, target_dir: Path, project_id: int, preferred_name: str | None = None) -> dict | None:
     try:
         url = normalize_cdn_url(url)
-        # Кодируем пробелы в %20 при запросе, чтобы файлы с пробелами в имени качались без 404
         req_url = url.replace(" ", "%20")
         candidate_urls = [req_url]
         orig_url = re.sub(r"/images/resize/\d+x\d+/", "/images/", req_url)
@@ -257,12 +256,19 @@ def discover_project_urls(username: str, profile_url: str) -> tuple[dict[int, st
         if not html:
             continue
         soup = BeautifulSoup(html, "html.parser")
+        # Убираем глобальную навигацию/футер до поиска ссылок, чтобы не цеплять /project/37 (Feedback)
+        for sel in ("header", "footer", "nav", ".footer", "#footer"):
+            for el in soup.select(sel):
+                el.decompose()
+
         found_on_page = 0
         for a in soup.find_all("a", href=True):
             href = a["href"].split("?")[0].split("#")[0]
             m = re.match(r"^(?:https?://hackaday\.io)?(/project/(\d+)(?:-[^/]+)?)/?$", href)
             if m:
                 pid = int(m.group(2))
+                if pid == 37 and pid not in manual_set:
+                    continue
                 full_url = f"https://hackaday.io{m.group(1)}"
                 if pid not in discovered or len(full_url) > len(discovered[pid]):
                     discovered[pid] = full_url
@@ -281,10 +287,11 @@ def is_owned_by_user(
     overview_html: str | None,
     username: str,
     manual_set: set[int],
-    from_projects_tab: bool,
 ) -> bool:
     if pid in manual_set:
         return True
+    if pid == 37:
+        return False
     if isinstance(project_json, dict) and project_json.get("owner_id") is not None:
         return str(project_json["owner_id"]) == USER_ID
     if overview_html:
@@ -295,9 +302,7 @@ def is_owned_by_user(
             return True
         if f"/hacker/{USER_ID}" in scope:
             return True
-        if not from_projects_tab:
-            return False
-    return from_projects_tab
+    return False
 
 
 def clean_soup(html: str, strip_prose_ui: bool = True) -> BeautifulSoup:
@@ -338,8 +343,47 @@ def clean_soup(html: str, strip_prose_ui: bool = True) -> BeautifulSoup:
     return soup
 
 
+def replace_iframes_with_links(html_text: str) -> str:
+    """Превращает встроенные <iframe> (Vimeo, YouTube и др.) в кликабельные ссылки до вызова markdownify."""
+    if not html_text or "<iframe" not in html_text.lower():
+        return html_text
+    soup = BeautifulSoup(html_text, "html.parser")
+    for iframe in soup.find_all("iframe"):
+        src = (iframe.get("src") or iframe.get("data-src") or "").strip()
+        if not src:
+            iframe.decompose()
+            continue
+        if src.startswith("//"):
+            src = "https:" + src
+
+        target_url = src
+        label = f"🎬 Embedded video ({src})"
+
+        # Vimeo: https://player.vimeo.com/video/12345?h=hash -> https://vimeo.com/12345(/hash)
+        vm = re.search(r"player\.vimeo\.com/video/(\d+)", src)
+        if vm:
+            vid = vm.group(1)
+            qs = parse_qs(urlparse(src).query)
+            h_param = qs.get("h", [None])[0]
+            target_url = f"https://vimeo.com/{vid}/{h_param}" if h_param else f"https://vimeo.com/{vid}"
+            label = f"🎬 Watch video on Vimeo ({target_url})"
+        else:
+            # YouTube: https://www.youtube.com/embed/VIDEO_ID
+            ym = re.search(r"(?:youtube\.com|youtube-nocookie\.com)/embed/([a-zA-Z0-9_-]+)", src)
+            if ym:
+                target_url = f"https://www.youtube.com/watch?v={ym.group(1)}"
+                label = f"🎬 Watch video on YouTube ({target_url})"
+
+        p = soup.new_tag("p")
+        a = soup.new_tag("a", href=target_url)
+        a.string = label
+        p.append(a)
+        iframe.replace_with(p)
+
+    return str(soup)
+
+
 def extract_sidebar_meta(overview_html: str) -> tuple[list[dict], list[str], dict[str, str]]:
-    """Извлекает внешние ссылки проекта (между Team и тегами), теги и URL вкладок."""
     links: list[dict] = []
     tags: list[str] = []
     tab_urls: dict[str, str] = {}
@@ -362,14 +406,12 @@ def extract_sidebar_meta(overview_html: str) -> tuple[list[dict], list[str], dic
                 seen_tags.add(t)
                 tags.append(t)
 
-    # Ищем окно HTML между "Team ... (N)" (допуская HTML-теги между Team и скобкой) и тегами "/projects?tag="
     slice_html = ""
     team_m = re.search(r">\s*Team\b[\s\S]{0,120}?\(\d+\)", overview_html, re.IGNORECASE)
     tag_m = re.search(r"/projects\?tag=", overview_html, re.IGNORECASE)
     if team_m and tag_m and tag_m.start() > team_m.start():
         slice_html = overview_html[team_m.start():tag_m.start()]
     elif tag_m:
-        # Запасной вариант: окно 15 KB прямо перед тегами
         slice_html = overview_html[max(0, tag_m.start() - 15000):tag_m.start()]
     elif team_m:
         slice_html = overview_html[team_m.start():team_m.start() + 12000]
@@ -460,20 +502,17 @@ def extract_gallery_images(gallery_html: str, overview_html: str) -> list[str]:
 
 
 def find_cdn_in_element_tree(node) -> str | None:
-    """Берёт полный URL cdn.hackaday.io из атрибутов (включая имена файлов с пробелами)."""
     for el in [node] + list(node.find_all(True)):
-        for attr_name, val in el.attrs.items():
+        for val in el.attrs.values():
             candidates = val if isinstance(val, list) else [val]
             for v in candidates:
                 if not isinstance(v, str):
                     continue
                 v_clean = v.strip()
-                # Если сам атрибут (href/src/data-*) является прямым URL — берём целиком с пробелами!
                 if v_clean.startswith(("http://cdn.hackaday.io/", "https://cdn.hackaday.io/", "//cdn.hackaday.io/")):
                     u = normalize_cdn_url(v_clean)
                     if not is_small_avatar_url(u):
                         return u
-                # Иначе (например, style="background-image:url('...')") вырезаем до кавычки/скобки
                 m = re.search(r"https?://cdn\.hackaday\.io/[^\"'<>)]+", v_clean)
                 if m:
                     u = normalize_cdn_url(m.group(0))
@@ -482,7 +521,7 @@ def find_cdn_in_element_tree(node) -> str | None:
     return None
 
 
-def parse_files_page(files_html: str, pid: int) -> list[dict]:
+def parse_files_page(files_html: str) -> list[dict]:
     if not files_html:
         return []
     soup = clean_soup(files_html, strip_prose_ui=False)
@@ -658,7 +697,7 @@ def parse_html_project(pid: int, pages: dict[str, str], base_url: str) -> dict:
     )
 
     gallery_urls = extract_gallery_images(pages.get("gallery", ""), overview)
-    parsed_files = parse_files_page(pages.get("files", ""), pid)
+    parsed_files = parse_files_page(pages.get("files", ""))
     parsed_components = parse_components_html(pages.get("components", ""))
 
     return {
@@ -717,6 +756,14 @@ def generate_root_index(manifest: dict, username: str) -> None:
 def main() -> None:
     manifest = load_manifest()
 
+    # Очищаем случайно попавший проект 37 (Feedback - Hackaday.io)
+    if "37" in manifest.get("projects", {}):
+        slug_37 = manifest["projects"].pop("37").get("slug", "")
+        if slug_37 and (PROJECTS_DIR / slug_37).exists():
+            shutil.rmtree(PROJECTS_DIR / slug_37)
+        if (ARCHIVE_RAW_DIR / "37").exists():
+            shutil.rmtree(ARCHIVE_RAW_DIR / "37")
+
     user_info = v1_get(f"/users/{USER_ID}")
     if isinstance(user_info, dict):
         USER_FILE.parent.mkdir(parents=True, exist_ok=True)
@@ -730,7 +777,7 @@ def main() -> None:
     profile_url = user_info.get("url") or (f"https://hackaday.io/{username}" if username else "")
     print(f"[INFO] User: username={username!r}, id={USER_ID}, profile_url={profile_url!r}")
 
-    discovered, manual_set, from_projects_tab = discover_project_urls(username, profile_url)
+    discovered, manual_set, _ = discover_project_urls(username, profile_url)
     print(f"[INFO] Candidate project IDs ({len(discovered)}): {list(discovered.keys())}")
 
     if not discovered:
@@ -744,7 +791,7 @@ def main() -> None:
             print(f"[WARN] Could not fetch project {pid}, skipping.")
             continue
 
-        if not is_owned_by_user(pid, project_json, overview_html, username, manual_set, from_projects_tab):
+        if not is_owned_by_user(pid, project_json, overview_html, username, manual_set):
             print(f"[SKIP] Project {pid} is not owned by {username} ({USER_ID}).")
             continue
 
@@ -878,7 +925,7 @@ def main() -> None:
             (proj_dir / "large_files.json").write_text(json.dumps(large_files, indent=2, ensure_ascii=False), encoding="utf-8")
 
         def localize_and_md(html_text: str, prefix: str = "") -> str:
-            text = html_text or ""
+            text = replace_iframes_with_links(html_text or "")
             for remote, local in sorted(url_map.items(), key=lambda x: -len(x[0])):
                 target = local.replace("./assets/", f"{prefix}assets/") if local.startswith("./assets/") else local
                 text = re.sub(re.escape(remote) + r"(\?[^\s\"'<>)]*)?", target, text)
