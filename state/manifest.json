@@ -3,9 +3,9 @@
     "207483": {
       "schema_version": 6,
       "name": "Zbee154",
-      "summary": "ZBee154 turns surplus retail Hanshow Nebular 154 electronic shelf labels (Pro 154Q-N, Plus 154Q-N, and 154R-N) into open, cloud-free Zigbee 3.0 sleepy end devices for Home Assistant. Built on pvvx/ZigbeeTLc for the Telink TLSR8359 SoC and its 1.54\" 200×200 four-color (BWRY) e-paper panel, the firmware supports five built-in layouts (classic, sensor, alert, qr, chart), dark mode, 24 pixel-art icons, multilingual UTF-8 proportional fonts, an on-device QR code generator, and sparkline charts—streamed row by row with no framebuffer in retention RAM. Standard Zigbee clusters handle battery reporting, Identify, Poll Control, OTA updates, and an outgoing On/Off Toggle command when you tap the tag with an NFC phone. Verified on live hardware with Zigbee2MQTT 2.x and Home Assistant, with ready-to-use Blueprints and a ZHA custom quirk included.",
+      "summary": "Open Zigbee 3.0 firmware for Hanshow Nebular 154 e-paper tags: 5 layouts, on-device QR/charts, NFC toggle, OTA, Z2M & Home Assistant",
       "cover_path": "./assets/7344538f_7181191796397025526.jpg",
-      "updated": "",
+      "updated": "1796411478",
       "slug": "207483-zbee154",
       "files_count": 4,
       "assets_count": 11,
@@ -14,9 +14,9 @@
     "207488": {
       "schema_version": 6,
       "name": "badge437",
-      "summary": "badge437 turns a discarded 4.37-inch four-color electronic shelf label Hanshow Nebular Pro 437Q-N (480×176 pixels, Telink TLSR8258) into a wireless picture frame and e-paper badge controlled straight from Chrome or Edge over Web Bluetooth—no vendor gateway or app store needed. The custom firmware stores up to 24 compressed slides in flash, supports 4-color and 8-color dithering from an installable offline PWA control page, cycles slides on a timer or on an NFC phone tap, supports OpenDisplay direct writes, and handles Bluetooth OTA updates with automatic trial-and-rollback protection. Stage 1 requires a one-time wired flash using an RP2040 programmer bridge (backing up the tag's factory flash first); after that, every picture, setting, and firmware update runs wirelessly over Bluetooth. Released binaries, web console, tools, and documentation are free for personal, non-commercial use (source code for the firmware remains closed).",
+      "summary": "Custom BLE firmware & Web Bluetooth PWA for a 4.37\" BWRY e-ink tag Hanshow Nebular Pro 437QN: 24 slides, 8 colors, NFC tap, OpenDisplay, OTA",
       "cover_path": "./assets/0c8edb3a_7850131796132824154.jpg",
-      "updated": "",
+      "updated": "1796411206",
       "slug": "207488-badge437",
       "files_count": 4,
       "assets_count": 11,
@@ -42,6 +42,17 @@
       "slug": "207503-moonlight-esphome-firmware-for-yeelight-w4l",
       "files_count": 10,
       "assets_count": 14,
+      "logs_count": 0
+    },
+    "37": {
+      "schema_version": 6,
+      "name": "Feedback - Hackaday.io",
+      "summary": "Please leave a comment in this project to give us your feedback about your Hackaday.io experience.",
+      "cover_path": "./assets/3bf509ba_5487511392662156579.png",
+      "updated": "",
+      "slug": "37-feedback---hackaday-io",
+      "files_count": 0,
+      "assets_count": 2,
       "logs_count": 0
     }
   }

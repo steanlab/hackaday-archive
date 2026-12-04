@@ -21,27 +21,5 @@
       "url": "https://github.com/Koenkk/zigbee2mqtt/discussions/33927"
     }
   ],
-  "tags": [
-    "hardware",
-    "ongoing project",
-    "ZIGBEE",
-    "zigbee3",
-    "home-assistant",
-    "zha",
-    "Zigbee2mqtt",
-    "e-paper",
-    "e-ink",
-    "electronic-shelf-label",
-    "Esl",
-    "hanshow",
-    "HS9118",
-    "tlsr8359",
-    "tlsr8258",
-    "telink",
-    "firmware",
-    "nfc",
-    "reverse-engineering",
-    "pvvx",
-    "ZigbeeTLc"
-  ]
+  "tags": null
 }
