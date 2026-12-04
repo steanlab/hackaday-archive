@@ -1,5 +1,14 @@
 {
-  "links": [],
+  "links": [
+    {
+      "title": "Public Repo",
+      "url": "https://github.com/steanlab/moonlight-w4l"
+    },
+    {
+      "title": "Reddit Discussion (r/Esphome)",
+      "url": "https://www.reddit.com/r/Esphome/comments/1yaa0mv/open_esphome_firmware_for_the_yeelight_w4l/"
+    }
+  ],
   "tags": [
     "hardware",
     "ongoing project",

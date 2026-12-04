@@ -1,22 +1,25 @@
 {
-  "links": [],
-  "tags": [
-    "ongoing project",
-    "hardware",
-    "e-paper",
-    "e-ink",
-    "efr32bg22",
-    "silicon-labs",
-    "SOLUM",
-    "electronic-shelf-label",
-    "firmware",
-    "Solum EL016F5W4C",
-    "Solum EL022F5C4C",
-    "Solum EL016F6W4A",
-    "cortex-m33",
-    "bluetooth",
-    "nfc",
-    "OPEN DISPLAY",
-    "BTHOME"
-  ]
+  "links": [
+    {
+      "title": "pin16 main repo",
+      "url": "https://github.com/steanlab/pin16"
+    },
+    {
+      "title": "pin16 demo (video)",
+      "url": "https://vimeo.com/manage/videos/1247684695"
+    },
+    {
+      "title": "Reddit Discussion (r/eink)",
+      "url": "https://www.reddit.com/r/eink/comments/1xylm41/i_got_a_solum_el016_shelf_tag_was_not_happy_with/"
+    },
+    {
+      "title": "Hackaday.io post about pin16",
+      "url": "https://hackaday.com/2026/11/20/e-paper-price-tags-become-picture-frames/"
+    },
+    {
+      "title": "Live Control Console (Chrome / Edge) with PWA",
+      "url": "https://steanlab.github.io/pin16/"
+    }
+  ],
+  "tags": null
 }

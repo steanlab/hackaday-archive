@@ -1,5 +1,26 @@
 {
-  "links": [],
+  "links": [
+    {
+      "title": "Github Public Repo",
+      "url": "https://github.com/steanlab/ZBee154"
+    },
+    {
+      "title": "Sibling BLE Slideshow Project (badge154)",
+      "url": "https://github.com/steanlab/badge154"
+    },
+    {
+      "title": "Upstream SDK Base (ZigbeeTLc)",
+      "url": "https://github.com/pvvx/ZigbeeTLc"
+    },
+    {
+      "title": "Home Assistant Community - Share your Projects",
+      "url": "https://community.home-assistant.io/t/zbee154-turn-hanshow-nebular-154-pro-plus-qn-e-ink-price-tags-into-zigbee-3-0-displays-z2m-zha-blueprints/1037947?u=steanlab"
+    },
+    {
+      "title": "Koenkk/zigbee2mqtt—Discussions—Show and tell",
+      "url": "https://github.com/Koenkk/zigbee2mqtt/discussions/33927"
+    }
+  ],
   "tags": [
     "hardware",
     "ongoing project",

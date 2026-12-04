@@ -7,7 +7,7 @@
 | Файл | Описание | Метаданные | Размер |
 |---|---|---|---|
 | [unlock_wipe.py](assets/0feb2425_unlock_wipe.py) | Optional MicroPython helper script for Raspberry Pi Pico (RP2040). Deterministically halts the TLSR8359 CPU out of reset, clears SPI flash SR1/SR2 write-protection locks, and erases only the three boot slots (0x00000, 0x20000, 0x40000) while preserving upper-flash factory panel calibration so you can flash cleanly via USB-UART. x-python - 2.16 kB - 11/30/2026 at 14:51 | — | 2.2 KB |
-| [Flashing Pads HS9118.jpg](https://cdn.hackaday.io/files/2074838876952672/Flashing) | Exposed PCB test pads (VCC, GND, SWS, and NRST) used for initial wired flashing and unbricking. JPEG Image - 483.53 kB - 11/30/2026 at 14:34 | — | — |
+| [Flashing Pads HS9118.jpg](assets/94d52164_Flashing_Pads_HS9118.jpg) | Exposed PCB test pads (VCC, GND, SWS, and NRST) used for initial wired flashing and unbricking. JPEG Image - 483.53 kB - 11/30/2026 at 14:34 | — | 483.5 KB |
 | [Z2M_Exposes.jpg](assets/6f163332_Z2M_Exposes.jpg) | Zigbee2MQTT Exposes tab showing display layouts, text inputs, RGB LED alerts, battery telemetry, and NFC toggle action. JPEG Image - 323.74 kB - 11/30/2026 at 14:31 | — | 323.7 KB |
 | [Z2M_About.jpg](assets/c9739994_Z2M_About.jpg) | ZBee154 device details on the Zigbee2MQTT About tab, recognized as a Zigbee 3.0 battery-powered EndDevice. JPEG Image - 217.10 kB - 11/30/2026 at 14:29 | — | 217.1 KB |
 

@@ -1,95 +1,47 @@
 {
-  "links": [],
-  "tags": {
-    "total": 21,
-    "per_page": 21,
-    "last_page": 1,
-    "page": 1,
-    "tags": [
-      {
-        "id": 18,
-        "tag": "nfc"
-      },
-      {
-        "id": 23,
-        "tag": "hardware"
-      },
-      {
-        "id": 52,
-        "tag": "firmware"
-      },
-      {
-        "id": 107,
-        "tag": "ble"
-      },
-      {
-        "id": 923,
-        "tag": "e-paper"
-      },
-      {
-        "id": 924,
-        "tag": "e-ink"
-      },
-      {
-        "id": 925,
-        "tag": "badge"
-      },
-      {
-        "id": 8833,
-        "tag": "ongoing project"
-      },
-      {
-        "id": 10640,
-        "tag": "reverse-engineering"
-      },
-      {
-        "id": 21964,
-        "tag": "ota"
-      },
-      {
-        "id": 38256,
-        "tag": "slideshow"
-      },
-      {
-        "id": 48674,
-        "tag": "Pwa"
-      },
-      {
-        "id": 61819,
-        "tag": "Esl"
-      },
-      {
-        "id": 67086,
-        "tag": "web-bluetooth"
-      },
-      {
-        "id": 145167,
-        "tag": "telink"
-      },
-      {
-        "id": 146083,
-        "tag": "electronic-shelf-label"
-      },
-      {
-        "id": 146452,
-        "tag": "HS9118"
-      },
-      {
-        "id": 146453,
-        "tag": "tlsr8258"
-      },
-      {
-        "id": 146454,
-        "tag": "hanshow"
-      },
-      {
-        "id": 146465,
-        "tag": "openepaperlink"
-      },
-      {
-        "id": 146466,
-        "tag": "opendisplay"
-      }
-    ]
-  }
+  "links": [
+    {
+      "title": "GitHub Repository (binaries, guides, tools)",
+      "url": "https://github.com/steanlab/badge437"
+    },
+    {
+      "title": "Live Control Console (Chrome / Edge) with PWA",
+      "url": "https://steanlab.github.io/badge437/"
+    },
+    {
+      "title": "RP2040 SWire Programmer Bridge",
+      "url": "https://github.com/gerard780/hanshow-rp2040-programmer"
+    },
+    {
+      "title": "Sibling 9.7\" Project (frame970)",
+      "url": "https://github.com/steanlab/frame970"
+    },
+    {
+      "title": "Sibling 1.54\" Project (badge154)",
+      "url": "https://github.com/steanlab/badge154"
+    }
+  ],
+  "tags": [
+    "hardware",
+    "ongoing project",
+    "e-paper",
+    "e-ink",
+    "electronic-shelf-label",
+    "Esl",
+    "tlsr8258",
+    "telink",
+    "web-bluetooth",
+    "Pwa",
+    "ble",
+    "nfc",
+    "ota",
+    "slideshow",
+    "badge",
+    "opendisplay",
+    "openepaperlink",
+    "firmware",
+    "hanshow",
+    "reverse-engineering",
+    "HS9118"
+  ]
 }
