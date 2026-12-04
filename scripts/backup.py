@@ -16,12 +16,14 @@ from markdownify import markdownify as md
 
 API_BASE = "https://hackaday.io/v2"
 API_KEY = os.environ["HACKADAY_API_KEY"]
-USER_ID = os.environ["HACKADAY_USER_ID"]
+USER_ID = str(os.environ["HACKADAY_USER_ID"]).strip()
+MANUAL_PROJECT_IDS = os.environ.get("HACKADAY_PROJECT_IDS", "").strip()
 REPO = os.environ["REPO"]
 
 MAX_GIT_FILE_BYTES = 20 * 1024 * 1024  # файлы > 20 MB уходят в GitHub Releases
 
 STATE_FILE = Path("state/manifest.json")
+USER_FILE = Path("state/user.json")
 PROJECTS_DIR = Path("projects")
 
 api_session = requests.Session()
@@ -91,7 +93,7 @@ def fetch_html_fallback(url: str) -> str | None:
         if r.status_code == 200 and "Just a moment..." not in r.text:
             time.sleep(1.0)
             return r.text
-        print(f"[WARN] HTML blocked/status {r.status_code} for {url}")
+        print(f"[WARN] HTML status {r.status_code} for {url}")
     except Exception as exc:
         print(f"[WARN] HTML fetch failed for {url}: {exc}")
     return None
@@ -139,13 +141,11 @@ def download_asset(url: str, target_dir: Path, project_id: int) -> dict | None:
         raw_name = Path(urlparse(url).path).name or "file"
         safe_name = re.sub(r"[^a-zA-Z0-9._-]+", "_", raw_name)
 
-        # Если у имени нет расширения (на CDN так бывает), берём его из Content-Type
         if "." not in safe_name:
             ctype = (r.headers.get("Content-Type") or "").split(";")[0].strip()
             ext = mimetypes.guess_extension(ctype) or ".bin"
             safe_name = f"{safe_name}{ext}"
 
-        # Префикс из хэша URL защищает от перезаписи файлов с одинаковым именем (напр. image.png)
         filename = f"{url_hash}_{safe_name}"
 
         if len(content) <= MAX_GIT_FILE_BYTES:
@@ -177,30 +177,116 @@ def download_asset(url: str, target_dir: Path, project_id: int) -> dict | None:
         return None
 
 
+def discover_project_ids(user_info: dict) -> tuple[list[int], set[int]]:
+    """Возвращает (список найденных ID, множество вручную заданных ID)."""
+    found: list[int] = []
+    seen: set[int] = set()
+    manual_set: set[int] = set()
+
+    def add_pid(val) -> None:
+        try:
+            pid = int(val)
+            if pid > 0 and pid not in seen:
+                seen.add(pid)
+                found.append(pid)
+        except (TypeError, ValueError):
+            pass
+
+    # 1. Если заданы вручную через GitHub Variables (HACKADAY_PROJECT_IDS)
+    if MANUAL_PROJECT_IDS:
+        for part in re.split(r"[,\s]+", MANUAL_PROJECT_IDS):
+            if part.isdigit():
+                add_pid(part)
+                manual_set.add(int(part))
+
+    # 2. Если API /users/:id возвращает проекты внутри объекта пользователя
+    for key in ("projects", "owned_projects", "project_ids"):
+        val = user_info.get(key)
+        if isinstance(val, list):
+            for item in val:
+                if isinstance(item, dict):
+                    add_pid(item.get("id") or item.get("project_id"))
+                else:
+                    add_pid(item)
+
+    # 3. Парсинг вкладки проектов на публичной странице профиля
+    profile_urls = []
+    if user_info.get("url"):
+        base_u = str(user_info["url"]).rstrip("/")
+        profile_urls.extend([f"{base_u}/projects", base_u])
+    if user_info.get("username"):
+        profile_urls.append(f"https://hackaday.io/{user_info['username']}/projects")
+    profile_urls.extend([
+        f"https://hackaday.io/hacker/{USER_ID}/projects",
+        f"https://hackaday.io/hacker/{USER_ID}",
+    ])
+
+    for p_url in dict.fromkeys(profile_urls):
+        html = fetch_html_fallback(p_url)
+        if not html:
+            continue
+        # Ищем ссылки /project/12345 или /project/12345-slug
+        matches = re.findall(r"/project/(\d+)(?:-[a-zA-Z0-9_-]+)?", html)
+        if matches:
+            print(f"[INFO] Discovered {len(set(matches))} project link(s) on {p_url}")
+            for m in matches:
+                add_pid(m)
+            # Если вкладка /projects дала ссылки — этого обычно достаточно
+            if p_url.endswith("/projects"):
+                break
+
+    return found, manual_set
+
+
+def extract_owner_id(project: dict) -> str | None:
+    for key in ("owner_id", "user_id", "author_id", "creator_id"):
+        if project.get(key) is not None:
+            return str(project[key])
+    for nested_key in ("owner", "user", "author"):
+        nested = project.get(nested_key)
+        if isinstance(nested, dict) and nested.get("id") is not None:
+            return str(nested["id"])
+    return None
+
+
 def main() -> None:
     manifest = load_manifest()
-    projects = fetch_paginated(f"/users/{USER_ID}/projects", allow_404=False)
-    print(f"[INFO] Found {len(projects)} projects for user {USER_ID}")
 
-    if projects:
-        print(f"[DEBUG] Summary keys: {list(projects[0].keys())}")
+    # Получаем информацию о пользователе через официальный v2 endpoint
+    user_raw = api_get(f"/users/{USER_ID}")
+    user_info = user_raw.get("data") if isinstance(user_raw, dict) and isinstance(user_raw.get("data"), dict) else user_raw
+    print(f"[DEBUG] User {USER_ID} keys: {list(user_info.keys()) if isinstance(user_info, dict) else type(user_info)}")
 
-    for p_summary in projects:
-        pid = p_summary.get("id") or p_summary.get("project_id")
-        if not pid:
-            print(f"[WARN] Project without id skipped: {p_summary}")
+    USER_FILE.parent.mkdir(parents=True, exist_ok=True)
+    USER_FILE.write_text(json.dumps(user_info, indent=2, ensure_ascii=False), encoding="utf-8")
+
+    project_ids, manual_set = discover_project_ids(user_info if isinstance(user_info, dict) else {})
+    print(f"[INFO] Candidate project IDs ({len(project_ids)}): {project_ids}")
+
+    if not project_ids:
+        raise RuntimeError(
+            "Не удалось автоматически найти проекты. Проверьте логи [WARN] или задайте переменную "
+            "HACKADAY_PROJECT_IDS со списком ID ваших проектов через запятую."
+        )
+
+    for pid in project_ids:
+        project_raw = api_get(f"/projects/{pid}", allow_404=True)
+        if not project_raw:
+            print(f"[WARN] Project {pid} returned 404 from API, skipping.")
             continue
 
-        # Пропускаем приватные проекты, если API их вернул
-        if p_summary.get("is_private") is True or p_summary.get("private") is True:
+        project = project_raw.get("data") if isinstance(project_raw, dict) and isinstance(project_raw.get("data"), dict) else project_raw
+        print(f"[DEBUG] Project {pid} keys: {list(project.keys())}")
+
+        # Фильтр владельца (чтобы не захватить чужие проекты со страницы профиля)
+        owner_id = extract_owner_id(project)
+        if owner_id is not None and owner_id != USER_ID and pid not in manual_set:
+            print(f"[SKIP] Project {pid} belongs to another user ({owner_id} != {USER_ID}).")
+            continue
+
+        if project.get("is_private") is True or project.get("private") is True:
             print(f"[SKIP] Private project {pid}")
             continue
-
-        project = api_get(f"/projects/{pid}")
-        if isinstance(project, dict) and "data" in project and isinstance(project["data"], dict):
-            project = project["data"]
-
-        print(f"[DEBUG] Project {pid} keys: {list(project.keys())}")
 
         updated_marker = str(project.get("updated") or project.get("updated_at") or "")
         proj_name = project.get("name") or project.get("title") or f"project-{pid}"
@@ -233,7 +319,7 @@ def main() -> None:
         (raw_dir / "components.json").write_text(json.dumps(components, indent=2, ensure_ascii=False), encoding="utf-8")
         (raw_dir / "tags.json").write_text(json.dumps(tags, indent=2, ensure_ascii=False), encoding="utf-8")
 
-        # 2. Докачка HTML страниц и сбор ссылок на cdn.hackaday.io
+        # 2. Докачка HTML-страниц и сбор ссылок на cdn.hackaday.io
         cdn_urls: set[str] = set()
         project_web_url = (project.get("url") or f"https://hackaday.io/project/{pid}").rstrip("/")
 
@@ -249,9 +335,8 @@ def main() -> None:
                         if "cdn.hackaday.io/" in link:
                             cdn_urls.add(link.split("?")[0])
 
-        # Собираем CDN-ссылки и из полей самого JSON (описание + логи)
         blobs = [project.get("description", ""), project.get("details", ""), project.get("image_url", "")]
-        blobs.extend((l.get("body") or l.get("content") or "") for l in logs)
+        blobs.extend((l.get("body") or l.get("content") or "") for l in logs if isinstance(l, dict))
         for blob in blobs:
             if not isinstance(blob, str):
                 continue
@@ -277,7 +362,6 @@ def main() -> None:
         def localize_and_md(html_text: str, prefix: str = "") -> str:
             text = html_text or ""
             for remote, local in sorted(url_map.items(), key=lambda x: -len(x[0])):
-                # Для логов в папке logs/ путь на уровень выше (../assets/...)
                 target = local.replace("./assets/", f"{prefix}assets/") if local.startswith("./assets/") else local
                 text = re.sub(re.escape(remote) + r"(\?[^\s\"'<>)]*)?", target, text)
             return md(text, heading_style="ATX")
@@ -290,6 +374,8 @@ def main() -> None:
         (proj_dir / "README.md").write_text(readme, encoding="utf-8")
 
         for idx, log in enumerate(logs, start=1):
+            if not isinstance(log, dict):
+                continue
             l_title = log.get("title") or f"log-{idx}"
             fname = f"{idx:03d}-{slugify(l_title)}.md"
             l_body = log.get("body") or log.get("content") or ""
