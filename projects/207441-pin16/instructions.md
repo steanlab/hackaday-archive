@@ -2,13 +2,11 @@
 
 # pin16 — Build Instructions
 
-[Close](javascript:void(0); "Close")
-
 # [pin16](https://hackaday.io/project/207441-pin16)
 
 Custom Bluetooth firmware for Solum EL016Fxxxx/EL022Fxxxx e-paper tags: PWA, NFC control, optional OpenDisplay mode, BTHome beacon
 
-[![siarhei-besarab](https://cdn.hackaday.io/images/resize/24x24/9917201794737289560.jpg)Siarhei Besarab](https://hackaday.io/steanlab)
+[Siarhei Besarab](https://hackaday.io/steanlab)
 
 * 1
 
@@ -45,25 +43,3 @@ Custom Bluetooth firmware for Solum EL016Fxxxx/EL022Fxxxx e-paper tags: PWA, NFC
   Later updates
 
   Once the tag runs pin16 with a bootloader, update it over Bluetooth from the page's "Firmware update" card using `pin16_vN.ota.bin`. No SWD needed again, unless you're recovering a tag that has a bootloader but needs a fresh `firmware.s37` flashed at address 0x6000.
-
-# Become a Hackaday.io Member
-
-Create an account to leave a comment.
-Already have an account?
-[Log In](https://hackaday.io/signin).
-
-[Sign up with Github](https://hackaday.io/auth/github)
-[Sign up with X](https://hackaday.io/auth/twitter)
-OR
-
-[About Us](https://hackaday.com/about/)
-[Contact Hackaday.io](mailto:projects-contact@hackaday.com)
-[Give Feedback](https://hackaday.io/project/37)
-[Terms of Use](https://hackaday.io/tos)
-[Privacy Policy](https://supplyframe.com/company/privacy)
-[Hackaday API](https://dev.hackaday.io/)
-[Do not sell or share my personal information](#)
-
-[© 2026 Hackaday](https://hackaday.io/)
-
-![](//analytics.supplyframe.com/trackingservlet/impression?action=pageImpression&zone=HIO_instructions&extra=logged%3Dfalse%7ChaveAccountCookie%3D0%7C&ab=undefined)

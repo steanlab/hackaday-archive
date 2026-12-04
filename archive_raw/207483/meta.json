@@ -1,4 +1,26 @@
 {
   "links": [],
-  "tags": null
+  "tags": [
+    "hardware",
+    "ongoing project",
+    "ZIGBEE",
+    "zigbee3",
+    "home-assistant",
+    "zha",
+    "Zigbee2mqtt",
+    "e-paper",
+    "e-ink",
+    "electronic-shelf-label",
+    "Esl",
+    "hanshow",
+    "HS9118",
+    "tlsr8359",
+    "tlsr8258",
+    "telink",
+    "firmware",
+    "nfc",
+    "reverse-engineering",
+    "pvvx",
+    "ZigbeeTLc"
+  ]
 }

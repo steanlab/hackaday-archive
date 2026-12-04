@@ -2,13 +2,11 @@
 
 # Moonlight: ESPHome Firmware for Yeelight W4L — Build Instructions
 
-[Close](javascript:void(0); "Close")
-
 # [Moonlight: ESPHome Firmware for Yeelight W4L](https://hackaday.io/project/207503-moonlight-esphome-firmware-for-yeelight-w4l)
 
 Cloud-free ESPHome firmware for Yeelight W4L (ESP32): factory color matrix, circadian adaptive light, BLE lux, and encrypted UDP sync.
 
-[![siarhei-besarab](https://cdn.hackaday.io/images/resize/24x24/9917201794737289560.jpg)Siarhei Besarab](https://hackaday.io/steanlab)
+[Siarhei Besarab](https://hackaday.io/steanlab)
 
 * 1
 
@@ -106,25 +104,3 @@ Cloud-free ESPHome firmware for Yeelight W4L (ESP32): factory color matrix, circ
   4. For a two-lamp pair, enable Follow partner on yeelight-w4l-2 and test Identify partner from the leader (the follower should flash cyan 5 times).
 
   5. Future firmware updates can be uploaded wirelessly via the web UI OTA Update form using the ota.bin file (not factory.bin), or over ESPHome OTA.
-
-# Become a Hackaday.io Member
-
-Create an account to leave a comment.
-Already have an account?
-[Log In](https://hackaday.io/signin).
-
-[Sign up with Github](https://hackaday.io/auth/github)
-[Sign up with X](https://hackaday.io/auth/twitter)
-OR
-
-[About Us](https://hackaday.com/about/)
-[Contact Hackaday.io](mailto:projects-contact@hackaday.com)
-[Give Feedback](https://hackaday.io/project/37)
-[Terms of Use](https://hackaday.io/tos)
-[Privacy Policy](https://supplyframe.com/company/privacy)
-[Hackaday API](https://dev.hackaday.io/)
-[Do not sell or share my personal information](#)
-
-[© 2026 Hackaday](https://hackaday.io/)
-
-![](//analytics.supplyframe.com/trackingservlet/impression?action=pageImpression&zone=HIO_instructions&extra=logged%3Dfalse%7ChaveAccountCookie%3D0%7C&ab=undefined)

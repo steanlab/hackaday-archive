@@ -2,13 +2,11 @@
 
 # Zbee154 — Build Instructions
 
-[Close](javascript:void(0); "Close")
-
 # [Zbee154](https://hackaday.io/project/207483-zbee154)
 
 Open Zigbee 3.0 firmware for Hanshow Nebular 154 e-paper tags: 5 layouts, on-device QR/charts, NFC toggle, OTA, Z2M & Home Assistant
 
-[![siarhei-besarab](https://cdn.hackaday.io/images/resize/24x24/9917201794737289560.jpg)Siarhei Besarab](https://hackaday.io/steanlab)
+[Siarhei Besarab](https://hackaday.io/steanlab)
 
 * 1
 
@@ -57,25 +55,3 @@ Open Zigbee 3.0 firmware for Hanshow Nebular 154 e-paper tags: 5 layouts, on-dev
   Copy zbee154.mjs from the repository into Zigbee2MQTT's external\_converters folder, enable external JS converters in configuration.yaml (advanced: enable\_external\_js: true), and restart Zigbee2MQTT. (For ZHA, install quirk\_zbee154.py in your custom quirks directory instead.)
 
   Enable Permit Join in Zigbee2MQTT and tap the tag with an NFC-enabled phone—or power-cycle the battery—to pair. Once joined, you can control layouts, text, QR codes, sparkline charts, and RGB LED alerts from the Exposes tab or with the included Home Assistant Blueprints. All future firmware updates can be delivered wirelessly over Zigbee OTA using the .zigbee file.
-
-# Become a Hackaday.io Member
-
-Create an account to leave a comment.
-Already have an account?
-[Log In](https://hackaday.io/signin).
-
-[Sign up with Github](https://hackaday.io/auth/github)
-[Sign up with X](https://hackaday.io/auth/twitter)
-OR
-
-[About Us](https://hackaday.com/about/)
-[Contact Hackaday.io](mailto:projects-contact@hackaday.com)
-[Give Feedback](https://hackaday.io/project/37)
-[Terms of Use](https://hackaday.io/tos)
-[Privacy Policy](https://supplyframe.com/company/privacy)
-[Hackaday API](https://dev.hackaday.io/)
-[Do not sell or share my personal information](#)
-
-[© 2026 Hackaday](https://hackaday.io/)
-
-![](//analytics.supplyframe.com/trackingservlet/impression?action=pageImpression&zone=HIO_instructions&extra=logged%3Dfalse%7ChaveAccountCookie%3D0%7C&ab=undefined)

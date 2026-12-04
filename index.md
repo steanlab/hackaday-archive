@@ -1,7 +1,7 @@
 # Hackaday.io Archive (`steanlab`)
 
 Автоматический архив публичных проектов профиля [hackaday.io/steanlab](https://hackaday.io/steanlab).
-Последняя синхронизация: `2026-12-04 21:56 UTC`.
+Последняя синхронизация: `2026-12-04 22:02 UTC`.
 
 ---
 
@@ -10,21 +10,21 @@
 ### [Zbee154](projects/207483-zbee154/README.md)
 ![Zbee154](projects/207483-zbee154/assets/7344538f_7181191796397025526.jpg)
 
-> Open Zigbee 3.0 firmware for Hanshow Nebular 154 e-paper tags: 5 layouts, on-device QR/charts, NFC toggle, OTA, Z2M & Home Assistant
+> ZBee154 turns surplus retail Hanshow Nebular 154 electronic shelf labels (Pro 154Q-N, Plus 154Q-N, and 154R-N) into open, cloud-free Zigbee 3.0 sleepy end devices for Home Assistant. Built on pvvx/ZigbeeTLc for the Telink TLSR8359 SoC and its 1.54" 200×200 four-color (BWRY) e-paper panel, the firmware supports five built-in layouts (classic, sensor, alert, qr, chart), dark mode, 24 pixel-art icons, multilingual UTF-8 proportional fonts, an on-device QR code generator, and sparkline charts—streamed row by row with no framebuffer in retention RAM. Standard Zigbee clusters handle battery reporting, Identify, Poll Control, OTA updates, and an outgoing On/Off Toggle command when you tap the tag with an NFC phone. Verified on live hardware with Zigbee2MQTT 2.x and Home Assistant, with ready-to-use Blueprints and a ZHA custom quirk included.
 
-- **ID**: `207483` | **Файлов**: 1 | **Медиа/ассетов**: 8 | **Логов**: 0 | [Оригинал на Hackaday.io](https://hackaday.io/project/207483)
+- **ID**: `207483` | **Файлов**: 4 | **Медиа/ассетов**: 10 | **Логов**: 0 | [Оригинал на Hackaday.io](https://hackaday.io/project/207483)
 
 ### [badge437](projects/207488-badge437/README.md)
 ![badge437](projects/207488-badge437/assets/0c8edb3a_7850131796132824154.jpg)
 
 > Custom BLE firmware & Web Bluetooth PWA for a 4.37" BWRY e-ink tag Hanshow Nebular Pro 437QN: 24 slides, 8 colors, NFC tap, OpenDisplay, OTA
 
-- **ID**: `207488` | **Файлов**: 0 | **Медиа/ассетов**: 7 | **Логов**: 1 | [Оригинал на Hackaday.io](https://hackaday.io/project/207488)
+- **ID**: `207488` | **Файлов**: 4 | **Медиа/ассетов**: 9 | **Логов**: 1 | [Оригинал на Hackaday.io](https://hackaday.io/project/207488)
 
 ### [pin16](projects/207441-pin16/README.md)
 ![pin16](projects/207441-pin16/assets/ae740161_7757581795640253505.jpg)
 
-> Custom Bluetooth firmware for Solum EL016Fxxxx/EL022Fxxxx e-paper tags: PWA, NFC control, optional OpenDisplay mode, BTHome beacon
+> Solum Newton e-paper tags (EL016F*,EL022F*) use a SL EFR32BG22 (Cortex-M33) with debug-protected factory firmware, and an SWD unlock wipes it for good. The only way to somewhat revive a dead tag is OpenEPaperLink, with an AP (ESP32-S3+C6) on IEEE 802.15.4 (Thread). I tried that: slow updates, one picture in memory, dropped connections. So I wrote my own firmware. A tag becomes standalone: a picture frame waking on an NFC tap, or a slideshow of about 30 slides, with an optional OpenDisplay mode and an optional BTHome v2 beacon. Everything runs from a web page in Chrome over Web Bluetooth, no app and no account, installable as a PWA. Images sit in flash, raw or LZ4-compressed, with a thumbnail read back, and a built-in converter maps any photo to the panel's four colors, with crop, zoom, rotation, color correction, and a choice of dithering. The first flash needs an SWD programmer, later updates travel over Bluetooth, gated behind a required NFC tap so no one nearby can reflash
 
 - **ID**: `207441` | **Файлов**: 0 | **Медиа/ассетов**: 8 | **Логов**: 0 | [Оригинал на Hackaday.io](https://hackaday.io/project/207441)
 
@@ -33,4 +33,4 @@
 
 > Cloud-free ESPHome firmware for the Yeelight Smart LED Bulb W4L Multicolor (YLQPD-0011, ESP-WROOM-32D, 4 MB flash). Teardown & quirks: Dumping stock flash/eFuses revealed a single-core ESP32 (DISABLE_APP_CPU) with an invalid factory MAC CRC8 in eFuse, requiring unicore mode and MAC CRC bypass in ESP-IDF 5.x. Bottom-side UART pads give wire access without desoldering. Warning: non-isolated mains PSU, flash at 3.3 V only. Features: A custom w4l_light component replicates Yeelight's extracted 14-point CCT curve (2700-6500 K), 3x3 CIE XYZ matrix, PWM floors, and a raw 468 nm blue bypass. Works standalone (web UI) or with Home Assistant: circadian adaptive light (solar + passive BLE Mi Flora lux), wind-down, 3 schedules, sunrise alarm, quick mains power-cycle gestures, encrypted UDP leader/follower sync, and an RTC event log. Drives 5 PWM channels (12-bit, 5 kHz) on GPIO19/21/23/26/27, leaves ~140 KB free heap, and builds factory/OTA images via GitHub Actions.
 
-- **ID**: `207503` | **Файлов**: 6 | **Медиа/ассетов**: 10 | **Логов**: 0 | [Оригинал на Hackaday.io](https://hackaday.io/project/207503)
+- **ID**: `207503` | **Файлов**: 10 | **Медиа/ассетов**: 13 | **Логов**: 0 | [Оригинал на Hackaday.io](https://hackaday.io/project/207503)

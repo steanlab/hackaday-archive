@@ -12,15 +12,13 @@
 
 ## Details
 
-[Close](javascript:void(0); "Close")
-
 # Project Details
 
 For [Moonlight: ESPHome Firmware for Yeelight W4L](https://hackaday.io/project/207503)
 
 Cloud-free ESPHome firmware for Yeelight W4L (ESP32): factory color matrix, circadian adaptive light, BLE lux, and encrypted UDP sync.
 
-[![siarhei-besarab](https://cdn.hackaday.io/images/resize/24x24/9917201794737289560.jpg)Siarhei Besarab](https://hackaday.io/steanlab)
+[Siarhei Besarab](https://hackaday.io/steanlab)
 •3 days ago
 
 ## Overview
@@ -71,23 +69,8 @@ Faults such as lost Wi-Fi, crash/watchdog/brownout resets, unsynced SNTP time, o
 
 Full firmware source, hardware notes, teardown photos, and GitHub Actions CI build workflows are available at <https://github.com/steanlab/moonlight-w4l>
 
-[Yes, delete it](javascript:void(0);)
-Cancel
-
-[About Us](https://hackaday.com/about/)
-[Contact Hackaday.io](mailto:projects-contact@hackaday.com)
-[Give Feedback](https://hackaday.io/project/37)
-[Terms of Use](https://hackaday.io/tos)
-[Privacy Policy](https://supplyframe.com/company/privacy)
-[Hackaday API](https://dev.hackaday.io/)
-[Do not sell or share my personal information](#)
-
-[© 2026 Hackaday](https://hackaday.io/)
-
-![](//analytics.supplyframe.com/trackingservlet/impression?action=pageImpression&zone=HIO_post&extra=logged%3Dfalse%7ChaveAccountCookie%3D0%7C&ab=undefined)
-
 ## Gallery
 
-![](./assets/d046eb82_6498081796138699526.jpg)
 ![](./assets/22e2db22_9717411796139102331.jpg)
 ![](./assets/7b44e2cb_5052111796141587571.jpg)
+![](./assets/d046eb82_6498081796138699526.jpg)
