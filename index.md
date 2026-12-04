@@ -1,7 +1,7 @@
 # Hackaday.io Archive (`steanlab`)
 
 Автоматический архив публичных проектов профиля [hackaday.io/steanlab](https://hackaday.io/steanlab).
-Последняя синхронизация: `2026-12-04 21:30 UTC`.
+Последняя синхронизация: `2026-12-04 21:32 UTC`.
 
 ---
 
@@ -10,7 +10,7 @@
 ### [Zbee154](projects/207483-zbee154/README.md)
 ![Zbee154](projects/207483-zbee154/assets/7344538f_7181191796397025526.jpg)
 
-> Open Zigbee 3.0 firmware for Hanshow Nebular 154 e-paper tags: 5 layouts, on-device QR/charts, NFC toggle, OTA, Z2M & Home Assistant
+> ZBee154 turns surplus retail Hanshow Nebular 154 electronic shelf labels (Pro 154Q-N, Plus 154Q-N, and 154R-N) into open, cloud-free Zigbee 3.0 sleepy end devices for Home Assistant. Built on pvvx/ZigbeeTLc for the Telink TLSR8359 SoC and its 1.54" 200×200 four-color (BWRY) e-paper panel, the firmware supports five built-in layouts (classic, sensor, alert, qr, chart), dark mode, 24 pixel-art icons, multilingual UTF-8 proportional fonts, an on-device QR code generator, and sparkline charts—streamed row by row with no framebuffer in retention RAM. Standard Zigbee clusters handle battery reporting, Identify, Poll Control, OTA updates, and an outgoing On/Off Toggle command when you tap the tag with an NFC phone. Verified on live hardware with Zigbee2MQTT 2.x and Home Assistant, with ready-to-use Blueprints and a ZHA custom quirk included.
 
 - **ID**: `207483` | **Файлов**: 0 | **Медиа/ассетов**: 1 | **Логов**: 0 | [Оригинал на Hackaday.io](https://hackaday.io/project/207483)
 
@@ -24,7 +24,7 @@
 ### [pin16](projects/207441-pin16/README.md)
 ![pin16](projects/207441-pin16/assets/ae740161_7757581795640253505.jpg)
 
-> Solum Newton e-paper tags (EL016F*,EL022F*) use a SL EFR32BG22 (Cortex-M33) with debug-protected factory firmware, and an SWD unlock wipes it for good. The only way to somewhat revive a dead tag is OpenEPaperLink, with an AP (ESP32-S3+C6) on IEEE 802.15.4 (Thread). I tried that: slow updates, one picture in memory, dropped connections. So I wrote my own firmware. A tag becomes standalone: a picture frame waking on an NFC tap, or a slideshow of about 30 slides, with an optional OpenDisplay mode and an optional BTHome v2 beacon. Everything runs from a web page in Chrome over Web Bluetooth, no app and no account, installable as a PWA. Images sit in flash, raw or LZ4-compressed, with a thumbnail read back, and a built-in converter maps any photo to the panel's four colors, with crop, zoom, rotation, color correction, and a choice of dithering. The first flash needs an SWD programmer, later updates travel over Bluetooth, gated behind a required NFC tap so no one nearby can reflash
+> Custom Bluetooth firmware for Solum EL016Fxxxx/EL022Fxxxx e-paper tags: PWA, NFC control, optional OpenDisplay mode, BTHome beacon
 
 - **ID**: `207441` | **Файлов**: 0 | **Медиа/ассетов**: 2 | **Логов**: 0 | [Оригинал на Hackaday.io](https://hackaday.io/project/207441)
 
