@@ -1,0 +1,58 @@
+name: Hackaday.io Backup
+
+on:
+  schedule:
+    # Автозапуск каждое воскресенье в 03:00 UTC
+    - cron: '0 3 * * 0'
+  workflow_dispatch: # Кнопка ручного запуска в браузере
+
+permissions:
+  contents: write
+  issues: write
+
+jobs:
+  backup:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Install dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install requests beautifulsoup4 markdownify curl_cffi
+
+      - name: Run backup script
+        env:
+          HACKADAY_API_KEY: ${{ secrets.HACKADAY_API_KEY }}
+          HACKADAY_USER_ID: ${{ vars.HACKADAY_USER_ID }}
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          REPO: ${{ github.repository }}
+        run: python scripts/backup.py
+
+      - name: Commit and push changes
+        run: |
+          mkdir -p projects state
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A projects state
+          if git diff --staged --quiet; then
+            echo "Изменений нет — коммит не требуется."
+          else
+            git commit -m "chore(backup): sync hackaday.io projects ($(date -u +'%Y-%m-%d'))"
+            git push
+          fi
+
+      - name: Notify via GitHub Issue on failure
+        if: failure()
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          gh issue create \
+            --title "⚠️ Hackaday Backup Failed ($(date -u +'%Y-%m-%d'))" \
+            --body "Сбой автоматического бэкапа. Логи запуска: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}"
