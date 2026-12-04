@@ -17,10 +17,11 @@ from markdownify import markdownify as md
 API_V1_BASE = "https://api.hackaday.io/v1"
 API_KEY = os.environ["HACKADAY_API_KEY"].strip()
 USER_ID = str(os.environ["HACKADAY_USER_ID"]).strip()
+ENV_USERNAME = os.environ.get("HACKADAY_USERNAME", "").strip()
 MANUAL_PROJECT_IDS = os.environ.get("HACKADAY_PROJECT_IDS", "").strip()
 REPO = os.environ["REPO"]
 
-MAX_GIT_FILE_BYTES = 20 * 1024 * 1024  # файлы > 20 MB уходят в GitHub Releases
+MAX_GIT_FILE_BYTES = 20 * 1024 * 1024
 
 STATE_FILE = Path("state/manifest.json")
 USER_FILE = Path("state/user.json")
@@ -40,24 +41,26 @@ def save_manifest(manifest: dict) -> None:
     STATE_FILE.write_text(json.dumps(manifest, indent=2, ensure_ascii=False), encoding="utf-8")
 
 
-def v1_get(path: str, params: dict | None = None, allow_fail: bool = True):
-    """Запрос к api.hackaday.io/v1 с передачей api_key в query-параметрах."""
+def v1_get(path: str, params: dict | None = None):
+    """Мягкий запрос к api.hackaday.io/v1: при ошибке логирует причину и возвращает None."""
     url = f"{API_V1_BASE}{path}"
     req_params = dict(params or {})
     req_params["api_key"] = API_KEY
 
-    for attempt in range(4):
-        resp = api_session.get(url, params=req_params, timeout=30)
-        if resp.status_code == 429 or resp.status_code >= 500:
-            time.sleep(2 ** attempt)
-            continue
-        if resp.status_code == 200:
-            time.sleep(0.4)
-            return resp.json()
-        if allow_fail:
-            print(f"[INFO] v1 {path} -> HTTP {resp.status_code}")
+    for attempt in range(3):
+        try:
+            resp = api_session.get(url, params=req_params, timeout=25)
+            if resp.status_code == 429 or resp.status_code >= 500:
+                time.sleep(2 ** attempt)
+                continue
+            if resp.status_code == 200:
+                time.sleep(0.4)
+                return resp.json()
+            print(f"[INFO] v1 {path} -> HTTP {resp.status_code} | {resp.text[:200]}")
             return None
-        resp.raise_for_status()
+        except Exception as exc:
+            print(f"[WARN] v1 {path} exception: {exc}")
+            time.sleep(1)
     return None
 
 
@@ -65,7 +68,7 @@ def v1_paginated(path: str, list_key: str) -> list:
     items = []
     page = 1
     while True:
-        data = v1_get(path, params={"page": page, "per_page": 50}, allow_fail=True)
+        data = v1_get(path, params={"page": page, "per_page": 50})
         if not data:
             break
         batch = data if isinstance(data, list) else data.get(list_key) or data.get("data") or []
@@ -170,10 +173,11 @@ def download_asset(url: str, target_dir: Path, project_id: int) -> dict | None:
         return None
 
 
-def discover_project_urls(user_info: dict) -> tuple[dict[int, str], set[int]]:
-    """Находит словарь {project_id: project_url} на публичной странице пользователя."""
+def discover_project_urls(username: str, profile_url: str) -> tuple[dict[int, str], set[int], bool]:
+    """Возвращает ({pid: url}, manual_set, from_dedicated_projects_tab)."""
     discovered: dict[int, str] = {}
     manual_set: set[int] = set()
+    from_projects_tab = False
 
     if MANUAL_PROJECT_IDS:
         for part in re.split(r"[,\s]+", MANUAL_PROJECT_IDS):
@@ -182,15 +186,16 @@ def discover_project_urls(user_info: dict) -> tuple[dict[int, str], set[int]]:
                 discovered[pid] = f"https://hackaday.io/project/{pid}"
                 manual_set.add(pid)
 
-    profile_url = (user_info.get("url") or "").rstrip("/")
-    username = user_info.get("username") or ""
     candidate_pages = []
     if profile_url:
-        candidate_pages.extend([f"{profile_url}/projects", profile_url])
-    if username and f"https://hackaday.io/{username}" != profile_url:
-        candidate_pages.extend([f"https://hackaday.io/{username}/projects", f"https://hackaday.io/{username}"])
+        base = profile_url.rstrip("/")
+        candidate_pages.extend([f"{base}/projects", base])
+    if username:
+        base_u = f"https://hackaday.io/{username}"
+        if base_u not in candidate_pages:
+            candidate_pages.extend([f"{base_u}/projects", base_u])
 
-    for page_url in candidate_pages:
+    for page_url in dict.fromkeys(candidate_pages):
         html = fetch_html(page_url)
         if not html:
             continue
@@ -206,32 +211,41 @@ def discover_project_urls(user_info: dict) -> tuple[dict[int, str], set[int]]:
                     discovered[pid] = full_url
                     found_on_page += 1
         print(f"[INFO] Scanned {page_url} -> found {found_on_page} project link(s)")
-        # Если на /<username>/projects уже нашли проекты, достаточно (на основном профиле могут быть и "Followed")
         if page_url.endswith("/projects") and found_on_page > 0:
+            from_projects_tab = True
             break
 
-    return discovered, manual_set
+    return discovered, manual_set, from_projects_tab
 
 
-def is_owned_by_user(pid: int, project_json: dict | None, overview_html: str | None, username: str, manual_set: set[int]) -> bool:
+def is_owned_by_user(
+    pid: int,
+    project_json: dict | None,
+    overview_html: str | None,
+    username: str,
+    manual_set: set[int],
+    from_projects_tab: bool,
+) -> bool:
     if pid in manual_set:
         return True
     if isinstance(project_json, dict) and project_json.get("owner_id") is not None:
         return str(project_json["owner_id"]) == USER_ID
     if overview_html:
         soup = BeautifulSoup(overview_html, "html.parser")
-        # Проверяем, указан ли пользователь как автор/участник проекта в шапке
-        owner_block = soup.select_one(".project-owner, .author, .team-members, .user-badge")
-        text_scope = str(owner_block) if owner_block else overview_html[:15000]
-        if username and f'/{username}"' in text_scope or f"/{username}'" in text_scope:
+        # Ищем упоминание автора в блоке владельца / команды проекта
+        owner_nodes = soup.select(".project-owner, .author, .team-members, .user-badge, .project-header, .sidebar")
+        scope = " ".join(str(n) for n in owner_nodes) if owner_nodes else overview_html[:20000]
+        if username and (f'/{username}"' in scope or f"/{username}'" in scope):
             return True
-        if f"/hacker/{USER_ID}" in text_scope:
+        if f"/hacker/{USER_ID}" in scope:
             return True
-    return True  # если ни одно правило не противоречит (напр., список уже взят со вкладки /projects)
+        # Если мы сканировали главную страницу профиля (где бывают Followed/Skulls) и не нашли владельца — пропускаем
+        if not from_projects_tab:
+            return False
+    return from_projects_tab
 
 
 def parse_html_project(pid: int, pages: dict[str, str], base_url: str) -> dict:
-    """Извлекает структуру проекта из HTML, если v1 JSON API для /projects/:id недоступен."""
     overview = pages.get("overview", "")
     soup = BeautifulSoup(overview, "html.parser")
 
@@ -261,7 +275,6 @@ def parse_html_project(pid: int, pages: dict[str, str], base_url: str) -> dict:
         inode = isoup.select_one(".section-instructions, .instructions-list, #instructions, article, main")
         instructions_html = str(inode) if inode else ""
 
-    # Логи из страницы /logs
     parsed_logs = []
     if "logs" in pages:
         lsoup = BeautifulSoup(pages["logs"], "html.parser")
@@ -272,7 +285,6 @@ def parse_html_project(pid: int, pages: dict[str, str], base_url: str) -> dict:
             body_el = entry.select_one(".log-body, .post-content, .content") or entry
             parsed_logs.append({"title": t, "body": str(body_el)})
 
-    # Компоненты из страницы /components
     parsed_components = []
     if "components" in pages:
         csoup = BeautifulSoup(pages["components"], "html.parser")
@@ -296,29 +308,33 @@ def parse_html_project(pid: int, pages: dict[str, str], base_url: str) -> dict:
 def main() -> None:
     manifest = load_manifest()
 
-    # 1. Получаем профиль через рабочий v1/users/:id
-    user_info = v1_get(f"/users/{USER_ID}", allow_fail=False)
-    USER_FILE.parent.mkdir(parents=True, exist_ok=True)
-    USER_FILE.write_text(json.dumps(user_info, indent=2, ensure_ascii=False), encoding="utf-8")
+    # 1. Пробуем получить профиль через v1 API; если v1 капризничает — берём кэш/переменную окружения
+    user_info = v1_get(f"/users/{USER_ID}")
+    if isinstance(user_info, dict):
+        USER_FILE.parent.mkdir(parents=True, exist_ok=True)
+        USER_FILE.write_text(json.dumps(user_info, indent=2, ensure_ascii=False), encoding="utf-8")
+    elif USER_FILE.exists():
+        user_info = json.loads(USER_FILE.read_text(encoding="utf-8"))
+    else:
+        user_info = {}
 
-    username = user_info.get("username", "")
+    username = ENV_USERNAME or user_info.get("username", "")
+    profile_url = user_info.get("url") or (f"https://hackaday.io/{username}" if username else "")
     expected_count = user_info.get("projects")
-    print(f"[INFO] User: {username} (id={USER_ID}), profile_url={user_info.get('url')}, expected_projects={expected_count}")
 
-    discovered, manual_set = discover_project_urls(user_info)
+    print(f"[INFO] User: username={username!r}, id={USER_ID}, profile_url={profile_url!r}, expected={expected_count}")
+    if not profile_url and not MANUAL_PROJECT_IDS:
+        raise RuntimeError("Не задан HACKADAY_USERNAME и не ответил API. Укажите HACKADAY_USERNAME в GitHub Variables.")
+
+    discovered, manual_set, from_projects_tab = discover_project_urls(username, profile_url)
     print(f"[INFO] Candidate project IDs ({len(discovered)}): {list(discovered.keys())}")
 
     if not discovered:
-        raise RuntimeError(
-            "Не найдено ни одного проекта на странице профиля. Проверьте логи [WARN] "
-            "или задайте переменную HACKADAY_PROJECT_IDS в GitHub Variables."
-        )
+        raise RuntimeError("Не найдено ни одного проекта. Проверьте логи [WARN] выше.")
 
     for pid, proj_web_url in discovered.items():
-        # Пробуем забрать JSON проекта через v1 API (если v1 допускает /projects/:id)
-        project_json = v1_get(f"/projects/{pid}", allow_fail=True)
+        project_json = v1_get(f"/projects/{pid}")
 
-        # Всегда забираем HTML-вкладки (для files, instructions, деталей и как страховка для API)
         pages: dict[str, str] = {}
         for subpage in ("", "/details", "/logs", "/components", "/instructions", "/files"):
             html = fetch_html(f"{proj_web_url}{subpage}")
@@ -327,11 +343,11 @@ def main() -> None:
                 pages[key] = html
 
         if not project_json and not pages:
-            print(f"[WARN] Could not fetch either API JSON or HTML for project {pid}, skipping.")
+            print(f"[WARN] Could not fetch API or HTML for project {pid}, skipping.")
             continue
 
-        if not is_owned_by_user(pid, project_json, pages.get("overview"), username, manual_set):
-            print(f"[SKIP] Project {pid} does not belong to {username} ({USER_ID}).")
+        if not is_owned_by_user(pid, project_json, pages.get("overview"), username, manual_set, from_projects_tab):
+            print(f"[SKIP] Project {pid} is not owned by {username} ({USER_ID}).")
             continue
 
         html_parsed = parse_html_project(pid, pages, proj_web_url)
@@ -346,7 +362,6 @@ def main() -> None:
         proj_slug = f"{pid}-{slugify(proj_name)}"
         proj_dir = PROJECTS_DIR / proj_slug
 
-        # Инкрементальность (если есть updated_marker из API и проект уже выкачан)
         if (
             updated_marker
             and manifest["projects"].get(str(pid), {}).get("updated") == updated_marker
@@ -363,11 +378,9 @@ def main() -> None:
         for d in (raw_dir, raw_pages_dir, assets_dir, logs_dir):
             d.mkdir(parents=True, exist_ok=True)
 
-        # Сохраняем сырые HTML-страницы (Bronze)
         for name, html in pages.items():
             (raw_pages_dir / f"{name}.html").write_text(html, encoding="utf-8")
 
-        # Получаем логи, компоненты, теги через v1 (если доступно), иначе из HTML
         logs = v1_paginated(f"/projects/{pid}/logs", "logs") if project_json else []
         if not logs:
             logs = html_parsed["logs_from_html"]
@@ -376,7 +389,7 @@ def main() -> None:
         if not components:
             components = html_parsed["components_from_html"]
 
-        tags = v1_get(f"/projects/{pid}/tags", allow_fail=True) if project_json else None
+        tags = v1_get(f"/projects/{pid}/tags") if project_json else None
 
         if project_json:
             (raw_dir / "project.json").write_text(json.dumps(project_json, indent=2, ensure_ascii=False), encoding="utf-8")
@@ -385,7 +398,6 @@ def main() -> None:
         if tags is not None:
             (raw_dir / "tags.json").write_text(json.dumps(tags, indent=2, ensure_ascii=False), encoding="utf-8")
 
-        # Собираем все ссылки на cdn.hackaday.io (картинки + файлы)
         cdn_urls: set[str] = set()
         for html in pages.values():
             soup = BeautifulSoup(html, "html.parser")
@@ -402,7 +414,6 @@ def main() -> None:
                 for match in re.findall(r"https?://cdn\.hackaday\.io/[^\s\"'<>)]+", blob):
                     cdn_urls.add(match.split("?")[0])
 
-        # Скачиваем все медиа и файлы
         url_map: dict[str, str] = {}
         large_files: list[dict] = []
         for url in sorted(cdn_urls):
