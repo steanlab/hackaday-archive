@@ -14,23 +14,18 @@ from bs4 import BeautifulSoup
 from curl_cffi import requests as cf_requests
 from markdownify import markdownify as md
 
-API_BASE = "https://hackaday.io/v2"
 API_KEY = os.environ["HACKADAY_API_KEY"]
 USER_ID = str(os.environ["HACKADAY_USER_ID"]).strip()
 MANUAL_PROJECT_IDS = os.environ.get("HACKADAY_PROJECT_IDS", "").strip()
 REPO = os.environ["REPO"]
 
-MAX_GIT_FILE_BYTES = 20 * 1024 * 1024  # файлы > 20 MB уходят в GitHub Releases
+MAX_GIT_FILE_BYTES = 20 * 1024 * 1024
 
 STATE_FILE = Path("state/manifest.json")
 USER_FILE = Path("state/user.json")
 PROJECTS_DIR = Path("projects")
 
 api_session = requests.Session()
-api_session.headers.update({
-    "X-API-Key": API_KEY,
-    "Content-Type": "application/json",
-})
 
 
 def load_manifest() -> dict:
@@ -44,17 +39,71 @@ def save_manifest(manifest: dict) -> None:
     STATE_FILE.write_text(json.dumps(manifest, indent=2, ensure_ascii=False), encoding="utf-8")
 
 
-def api_get(path: str, params: dict | None = None, allow_404: bool = False):
-    url = f"{API_BASE}{path}"
+def probe_endpoint(name: str, url: str, headers: dict | None = None, params: dict | None = None) -> tuple[int, bool, object]:
+    """Безопасно проверяет эндпоинт, не засвечивая ключи в логах."""
+    try:
+        r = api_session.get(url, headers=headers, params=params, timeout=20)
+        ctype = r.headers.get("Content-Type", "")
+        is_json = "application/json" in ctype or r.text.lstrip().startswith(("{", "["))
+        payload = r.json() if is_json and r.text.strip() else r.text[:120].replace("\n", " ")
+        keys_info = list(payload.keys()) if isinstance(payload, dict) else (f"list[{len(payload)}]" if isinstance(payload, list) else str(payload)[:80])
+        print(f"[PROBE] {name}: HTTP {r.status_code} | json={is_json} | {keys_info}")
+        return r.status_code, is_json, payload
+    except Exception as exc:
+        print(f"[PROBE] {name}: ERROR {exc}")
+        return 0, False, None
+
+
+def detect_working_api() -> dict:
+    """Определяет, какой базовый URL и версия API реально работают."""
+    v2_headers = {"X-API-Key": API_KEY, "Content-Type": "application/json"}
+
+    candidates = [
+        ("v2_main_projects", "https://hackaday.io/v2/projects", v2_headers, {"limit": 1}),
+        ("v2_main_user", f"https://hackaday.io/v2/users/{USER_ID}", v2_headers, None),
+        ("v2_api_projects", "https://api.hackaday.io/v2/projects", v2_headers, {"limit": 1}),
+        ("v2_api_user", f"https://api.hackaday.io/v2/users/{USER_ID}", v2_headers, None),
+        ("v1_api_user", f"https://api.hackaday.io/v1/users/{USER_ID}", None, {"api_key": API_KEY}),
+        ("v1_api_user_projects", f"https://api.hackaday.io/v1/users/{USER_ID}/projects", None, {"api_key": API_KEY}),
+    ]
+
+    results = {}
+    for name, url, hdrs, prms in candidates:
+        status, is_json, payload = probe_endpoint(name, url, hdrs, prms)
+        results[name] = (status, is_json, payload)
+        time.sleep(0.3)
+
+    # Выбираем рабочий базовый API для проектов
+    if results["v2_main_projects"][0] == 200 and results["v2_main_projects"][1]:
+        proj_base, proj_mode = "https://hackaday.io/v2", "v2"
+    elif results["v2_api_projects"][0] == 200 and results["v2_api_projects"][1]:
+        proj_base, proj_mode = "https://api.hackaday.io/v2", "v2"
+    elif results["v1_api_user_projects"][0] == 200 and results["v1_api_user_projects"][1]:
+        proj_base, proj_mode = "https://api.hackaday.io/v1", "v1"
+    else:
+        proj_base, proj_mode = None, None
+
+    return {"proj_base": proj_base, "proj_mode": proj_mode, "probes": results}
+
+
+def api_get(base_url: str, mode: str, path: str, params: dict | None = None, allow_404: bool = False):
+    url = f"{base_url}{path}"
+    req_params = dict(params or {})
+    headers = {"Content-Type": "application/json"}
+    if mode == "v2":
+        headers["X-API-Key"] = API_KEY
+    else:
+        req_params["api_key"] = API_KEY
+
     for attempt in range(5):
-        resp = api_session.get(url, params=params, timeout=30)
+        resp = api_session.get(url, headers=headers, params=req_params, timeout=30)
         if allow_404 and resp.status_code == 404:
             return None
         if resp.status_code == 429 or resp.status_code >= 500:
             time.sleep(2 ** attempt)
             continue
         if not resp.ok:
-            print(f"[ERROR] {resp.status_code} for {url}: {resp.text[:300]}")
+            print(f"[ERROR] {resp.status_code} for {url}: {resp.text[:200]}")
         resp.raise_for_status()
         time.sleep(0.5)
         return resp.json()
@@ -72,16 +121,18 @@ def extract_list(data) -> list:
     return []
 
 
-def fetch_paginated(path: str, allow_404: bool = True) -> list:
+def fetch_paginated(base_url: str, mode: str, path: str, allow_404: bool = True) -> list:
     items = []
     page = 1
+    limit = 50 if mode == "v1" else 100
     while True:
-        data = api_get(path, params={"page": page, "limit": 100}, allow_404=allow_404)
+        params = {"page": page, "per_page": limit} if mode == "v1" else {"page": page, "limit": limit}
+        data = api_get(base_url, mode, path, params=params, allow_404=allow_404)
         batch = extract_list(data)
         if not batch:
             break
         items.extend(batch)
-        if len(batch) < 100:
+        if len(batch) < limit:
             break
         page += 1
     return items
@@ -90,10 +141,10 @@ def fetch_paginated(path: str, allow_404: bool = True) -> list:
 def fetch_html_fallback(url: str) -> str | None:
     try:
         r = cf_requests.get(url, impersonate="chrome", timeout=30)
-        if r.status_code == 200 and "Just a moment..." not in r.text:
+        if r.status_code == 200 and "Just a moment..." not in r.text and "Log In | Hackaday.io" not in r.text[:2000]:
             time.sleep(1.0)
             return r.text
-        print(f"[WARN] HTML status {r.status_code} for {url}")
+        print(f"[WARN] HTML status {r.status_code} (or login/challenge wall) for {url}")
     except Exception as exc:
         print(f"[WARN] HTML fetch failed for {url}: {exc}")
     return None
@@ -177,67 +228,6 @@ def download_asset(url: str, target_dir: Path, project_id: int) -> dict | None:
         return None
 
 
-def discover_project_ids(user_info: dict) -> tuple[list[int], set[int]]:
-    """Возвращает (список найденных ID, множество вручную заданных ID)."""
-    found: list[int] = []
-    seen: set[int] = set()
-    manual_set: set[int] = set()
-
-    def add_pid(val) -> None:
-        try:
-            pid = int(val)
-            if pid > 0 and pid not in seen:
-                seen.add(pid)
-                found.append(pid)
-        except (TypeError, ValueError):
-            pass
-
-    # 1. Если заданы вручную через GitHub Variables (HACKADAY_PROJECT_IDS)
-    if MANUAL_PROJECT_IDS:
-        for part in re.split(r"[,\s]+", MANUAL_PROJECT_IDS):
-            if part.isdigit():
-                add_pid(part)
-                manual_set.add(int(part))
-
-    # 2. Если API /users/:id возвращает проекты внутри объекта пользователя
-    for key in ("projects", "owned_projects", "project_ids"):
-        val = user_info.get(key)
-        if isinstance(val, list):
-            for item in val:
-                if isinstance(item, dict):
-                    add_pid(item.get("id") or item.get("project_id"))
-                else:
-                    add_pid(item)
-
-    # 3. Парсинг вкладки проектов на публичной странице профиля
-    profile_urls = []
-    if user_info.get("url"):
-        base_u = str(user_info["url"]).rstrip("/")
-        profile_urls.extend([f"{base_u}/projects", base_u])
-    if user_info.get("username"):
-        profile_urls.append(f"https://hackaday.io/{user_info['username']}/projects")
-    profile_urls.extend([
-        f"https://hackaday.io/hacker/{USER_ID}/projects",
-        f"https://hackaday.io/hacker/{USER_ID}",
-    ])
-
-    for p_url in dict.fromkeys(profile_urls):
-        html = fetch_html_fallback(p_url)
-        if not html:
-            continue
-        # Ищем ссылки /project/12345 или /project/12345-slug
-        matches = re.findall(r"/project/(\d+)(?:-[a-zA-Z0-9_-]+)?", html)
-        if matches:
-            print(f"[INFO] Discovered {len(set(matches))} project link(s) on {p_url}")
-            for m in matches:
-                add_pid(m)
-            # Если вкладка /projects дала ссылки — этого обычно достаточно
-            if p_url.endswith("/projects"):
-                break
-
-    return found, manual_set
-
-
 def extract_owner_id(project: dict) -> str | None:
     for key in ("owner_id", "user_id", "author_id", "creator_id"):
         if project.get(key) is not None:
@@ -251,34 +241,92 @@ def extract_owner_id(project: dict) -> str | None:
 
 def main() -> None:
     manifest = load_manifest()
+    diag = detect_working_api()
+    proj_base = diag["proj_base"]
+    proj_mode = diag["proj_mode"]
+    probes = diag["probes"]
 
-    # Получаем информацию о пользователе через официальный v2 endpoint
-    user_raw = api_get(f"/users/{USER_ID}")
-    user_info = user_raw.get("data") if isinstance(user_raw, dict) and isinstance(user_raw.get("data"), dict) else user_raw
-    print(f"[DEBUG] User {USER_ID} keys: {list(user_info.keys()) if isinstance(user_info, dict) else type(user_info)}")
+    print(f"[INFO] Selected API: base={proj_base}, mode={proj_mode}")
+    if not proj_base:
+        raise RuntimeError("Ни один из эндпоинтов Hackaday API не ответил 200 JSON. Смотрите строки [PROBE] выше.")
 
-    USER_FILE.parent.mkdir(parents=True, exist_ok=True)
-    USER_FILE.write_text(json.dumps(user_info, indent=2, ensure_ascii=False), encoding="utf-8")
+    # Собираем информацию о пользователе из того probe, который сработал
+    user_info = {}
+    for key in ("v2_main_user", "v2_api_user", "v1_api_user"):
+        st, is_j, payload = probes[key]
+        if st == 200 and is_j and isinstance(payload, dict):
+            user_info = payload.get("data") if isinstance(payload.get("data"), dict) else payload
+            break
 
-    project_ids, manual_set = discover_project_ids(user_info if isinstance(user_info, dict) else {})
-    print(f"[INFO] Candidate project IDs ({len(project_ids)}): {project_ids}")
+    if user_info:
+        USER_FILE.parent.mkdir(parents=True, exist_ok=True)
+        USER_FILE.write_text(json.dumps(user_info, indent=2, ensure_ascii=False), encoding="utf-8")
 
+    # Собираем ID проектов из всех доступных источников
+    project_ids: list[int] = []
+    seen: set[int] = set()
+    manual_set: set[int] = set()
+
+    def add_pid(val) -> None:
+        try:
+            pid = int(val)
+            if pid > 0 and pid not in seen:
+                seen.add(pid)
+                project_ids.append(pid)
+        except (TypeError, ValueError):
+            pass
+
+    if MANUAL_PROJECT_IDS:
+        for part in re.split(r"[,\s]+", MANUAL_PROJECT_IDS):
+            if part.isdigit():
+                add_pid(part)
+                manual_set.add(int(part))
+
+    # Если сработал v1 /users/:id/projects — забираем все страницы оттуда
+    if probes["v1_api_user_projects"][0] == 200 and probes["v1_api_user_projects"][1]:
+        v1_projects = fetch_paginated("https://api.hackaday.io/v1", "v1", f"/users/{USER_ID}/projects", allow_404=False)
+        for p in v1_projects:
+            if isinstance(p, dict):
+                add_pid(p.get("id"))
+
+    # Если сработал HTML профиля
+    if not project_ids:
+        profile_urls = []
+        if user_info.get("url"):
+            u = str(user_info["url"]).rstrip("/")
+            profile_urls.extend([f"{u}/projects", u])
+        if user_info.get("username"):
+            profile_urls.append(f"https://hackaday.io/{user_info['username']}/projects")
+        profile_urls.extend([
+            f"https://hackaday.io/hacker/{USER_ID}/projects",
+            f"https://hackaday.io/hacker/{USER_ID}",
+        ])
+        for p_url in dict.fromkeys(profile_urls):
+            html = fetch_html_fallback(p_url)
+            if not html:
+                continue
+            matches = re.findall(r"/project/(\d+)(?:-[a-zA-Z0-9_-]+)?", html)
+            if matches:
+                print(f"[INFO] Discovered {len(set(matches))} project link(s) on {p_url}")
+                for m in matches:
+                    add_pid(m)
+                if p_url.endswith("/projects"):
+                    break
+
+    print(f"[INFO] Project IDs to process ({len(project_ids)}): {project_ids}")
     if not project_ids:
         raise RuntimeError(
-            "Не удалось автоматически найти проекты. Проверьте логи [WARN] или задайте переменную "
-            "HACKADAY_PROJECT_IDS со списком ID ваших проектов через запятую."
+            "API работает, но список ID проектов пуст. Проверьте логи [PROBE]/[WARN] или добавьте "
+            "переменную HACKADAY_PROJECT_IDS в Settings -> Variables -> Actions (ID проектов через запятую)."
         )
 
     for pid in project_ids:
-        project_raw = api_get(f"/projects/{pid}", allow_404=True)
+        project_raw = api_get(proj_base, proj_mode, f"/projects/{pid}", allow_404=True)
         if not project_raw:
-            print(f"[WARN] Project {pid} returned 404 from API, skipping.")
+            print(f"[WARN] Project {pid} returned 404, skipping.")
             continue
 
         project = project_raw.get("data") if isinstance(project_raw, dict) and isinstance(project_raw.get("data"), dict) else project_raw
-        print(f"[DEBUG] Project {pid} keys: {list(project.keys())}")
-
-        # Фильтр владельца (чтобы не захватить чужие проекты со страницы профиля)
         owner_id = extract_owner_id(project)
         if owner_id is not None and owner_id != USER_ID and pid not in manual_set:
             print(f"[SKIP] Project {pid} belongs to another user ({owner_id} != {USER_ID}).")
@@ -309,17 +357,15 @@ def main() -> None:
         for d in (raw_dir, raw_pages_dir, assets_dir, logs_dir):
             d.mkdir(parents=True, exist_ok=True)
 
-        # 1. Bronze layer: сырые данные из API
-        logs = fetch_paginated(f"/projects/{pid}/logs")
-        components = fetch_paginated(f"/projects/{pid}/components")
-        tags = api_get(f"/projects/{pid}/tags", allow_404=True)
+        logs = fetch_paginated(proj_base, proj_mode, f"/projects/{pid}/logs")
+        components = fetch_paginated(proj_base, proj_mode, f"/projects/{pid}/components")
+        tags = api_get(proj_base, proj_mode, f"/projects/{pid}/tags", allow_404=True)
 
         (raw_dir / "project.json").write_text(json.dumps(project, indent=2, ensure_ascii=False), encoding="utf-8")
         (raw_dir / "logs.json").write_text(json.dumps(logs, indent=2, ensure_ascii=False), encoding="utf-8")
         (raw_dir / "components.json").write_text(json.dumps(components, indent=2, ensure_ascii=False), encoding="utf-8")
         (raw_dir / "tags.json").write_text(json.dumps(tags, indent=2, ensure_ascii=False), encoding="utf-8")
 
-        # 2. Докачка HTML-страниц и сбор ссылок на cdn.hackaday.io
         cdn_urls: set[str] = set()
         project_web_url = (project.get("url") or f"https://hackaday.io/project/{pid}").rstrip("/")
 
@@ -343,7 +389,6 @@ def main() -> None:
             for match in re.findall(r"https?://cdn\.hackaday\.io/[^\s\"'<>)]+", blob):
                 cdn_urls.add(match.split("?")[0])
 
-        # 3. Скачивание бинарных ассетов
         url_map: dict[str, str] = {}
         large_files: list[dict] = []
         for url in sorted(cdn_urls):
@@ -358,7 +403,6 @@ def main() -> None:
         if large_files:
             (proj_dir / "large_files.json").write_text(json.dumps(large_files, indent=2, ensure_ascii=False), encoding="utf-8")
 
-        # 4. Gold layer: читаемый Markdown + CSV
         def localize_and_md(html_text: str, prefix: str = "") -> str:
             text = html_text or ""
             for remote, local in sorted(url_map.items(), key=lambda x: -len(x[0])):
