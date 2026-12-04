@@ -24,7 +24,7 @@ MANUAL_PROJECT_IDS = os.environ.get("HACKADAY_PROJECT_IDS", "").strip()
 FORCE_RESYNC = os.environ.get("FORCE_RESYNC", "false").lower() == "true"
 REPO = os.environ["REPO"]
 
-SCHEMA_VERSION = 5
+SCHEMA_VERSION = 6
 MAX_GIT_FILE_BYTES = 20 * 1024 * 1024
 
 STATE_FILE = Path("state/manifest.json")
@@ -168,13 +168,15 @@ def normalize_cdn_url(url: str) -> str:
 def download_asset(url: str, target_dir: Path, project_id: int, preferred_name: str | None = None) -> dict | None:
     try:
         url = normalize_cdn_url(url)
-        candidate_urls = [url]
-        orig_url = re.sub(r"/images/resize/\d+x\d+/", "/images/", url)
-        if orig_url != url:
+        # Кодируем пробелы в %20 при запросе, чтобы файлы с пробелами в имени качались без 404
+        req_url = url.replace(" ", "%20")
+        candidate_urls = [req_url]
+        orig_url = re.sub(r"/images/resize/\d+x\d+/", "/images/", req_url)
+        if orig_url != req_url:
             candidate_urls.insert(0, orig_url)
 
         r = None
-        used_url = url
+        used_url = req_url
         for cand in candidate_urls:
             resp = cf_requests.get(cand, impersonate="chrome", timeout=60)
             if resp.status_code == 200 and len(resp.content) > 0:
@@ -304,7 +306,6 @@ def clean_soup(html: str, strip_prose_ui: bool = True) -> BeautifulSoup:
         for el in soup.select(sel):
             el.decompose()
 
-    # Удаляем трекеры и мелкие аватарки 24x24 и т.п.
     for img in soup.find_all("img"):
         src = img.get("src") or img.get("data-src") or ""
         if is_small_avatar_url(src):
@@ -327,7 +328,6 @@ def clean_soup(html: str, strip_prose_ui: bool = True) -> BeautifulSoup:
             if href.startswith("javascript:") or txt in PROSE_UI_LINK_TEXTS or re.match(r"^view all \d+ ", txt):
                 a.decompose()
             elif any(f_txt == txt for f_txt in ("about us", "contact hackaday.io", "give feedback", "terms of use", "privacy policy", "hackaday api")):
-                # Если внизу остался текстовый футер без класса .footer — подчищаем
                 a.decompose()
 
     for tag, attr in (("a", "href"), ("img", "src")):
@@ -362,12 +362,15 @@ def extract_sidebar_meta(overview_html: str) -> tuple[list[dict], list[str], dic
                 seen_tags.add(t)
                 tags.append(t)
 
-    # Внешние ссылки проекта на Hackaday всегда лежат в окне между "Team" и тегами "/projects?tag="
+    # Ищем окно HTML между "Team ... (N)" (допуская HTML-теги между Team и скобкой) и тегами "/projects?tag="
     slice_html = ""
-    team_m = re.search(r"Team\s*\(\d+\)", overview_html, re.IGNORECASE)
+    team_m = re.search(r">\s*Team\b[\s\S]{0,120}?\(\d+\)", overview_html, re.IGNORECASE)
     tag_m = re.search(r"/projects\?tag=", overview_html, re.IGNORECASE)
     if team_m and tag_m and tag_m.start() > team_m.start():
         slice_html = overview_html[team_m.start():tag_m.start()]
+    elif tag_m:
+        # Запасной вариант: окно 15 KB прямо перед тегами
+        slice_html = overview_html[max(0, tag_m.start() - 15000):tag_m.start()]
     elif team_m:
         slice_html = overview_html[team_m.start():team_m.start() + 12000]
 
@@ -440,8 +443,8 @@ def extract_gallery_images(gallery_html: str, overview_html: str) -> list[str]:
         gsoup = clean_soup(gallery_html)
         for u in extract_cdn_from_fragment(str(gsoup)):
             add_u(u)
-        for m in re.findall(r"https?:\\/\\/cdn\.hackaday\.io\\/images\\/[^\"'\\s<>]+|https?://cdn\.hackaday\.io/images/[^\"'\s<>]+", gallery_html):
-            add_u(m.replace("\\/", "/"))
+        for m in re.findall(r"https?:\\/\\/cdn\.hackaday\.io\\/images\\/[^\"'<>]+|https?://cdn\.hackaday\.io/images/[^\"'<>]+", gallery_html):
+            add_u(m.replace("\\/", "/").split()[0] if " " not in m else m.replace("\\/", "/"))
 
     if overview_html:
         osoup = BeautifulSoup(overview_html, "html.parser")
@@ -457,14 +460,21 @@ def extract_gallery_images(gallery_html: str, overview_html: str) -> list[str]:
 
 
 def find_cdn_in_element_tree(node) -> str | None:
-    """Ищет URL cdn.hackaday.io в href, src, data-* атрибутах и inline style внутри карточки файла."""
+    """Берёт полный URL cdn.hackaday.io из атрибутов (включая имена файлов с пробелами)."""
     for el in [node] + list(node.find_all(True)):
-        for val in el.attrs.values():
+        for attr_name, val in el.attrs.items():
             candidates = val if isinstance(val, list) else [val]
             for v in candidates:
                 if not isinstance(v, str):
                     continue
-                m = re.search(r"https?://cdn\.hackaday\.io/[^\s\"'<>)]+", v)
+                v_clean = v.strip()
+                # Если сам атрибут (href/src/data-*) является прямым URL — берём целиком с пробелами!
+                if v_clean.startswith(("http://cdn.hackaday.io/", "https://cdn.hackaday.io/", "//cdn.hackaday.io/")):
+                    u = normalize_cdn_url(v_clean)
+                    if not is_small_avatar_url(u):
+                        return u
+                # Иначе (например, style="background-image:url('...')") вырезаем до кавычки/скобки
+                m = re.search(r"https?://cdn\.hackaday\.io/[^\"'<>)]+", v_clean)
                 if m:
                     u = normalize_cdn_url(m.group(0))
                     if not is_small_avatar_url(u):
@@ -473,7 +483,6 @@ def find_cdn_in_element_tree(node) -> str | None:
 
 
 def parse_files_page(files_html: str, pid: int) -> list[dict]:
-    """Парсит все карточки на /files — включая Download-файлы И Preview-картинки."""
     if not files_html:
         return []
     soup = clean_soup(files_html, strip_prose_ui=False)
@@ -482,7 +491,6 @@ def parse_files_page(files_html: str, pid: int) -> list[dict]:
     parsed_files: list[dict] = []
     seen_keys: set[str] = set()
 
-    # Ищем карточки файлов: либо по ссылкам Download/Preview/cdn, либо по строке метаданных вида "2.16 kB - 11/30/2026"
     blocks = []
     for a in container.find_all("a"):
         txt = a.get_text(" ", strip=True).lower()
@@ -521,9 +529,6 @@ def parse_files_page(files_html: str, pid: int) -> list[dict]:
         if dedup_key in seen_keys:
             continue
         seen_keys.add(dedup_key)
-
-        if not file_url:
-            print(f"[DEBUG] Project {pid} file '{filename}' has no direct CDN URL in card (Preview?): {str(block)[:220]}")
 
         parsed_files.append({
             "name": filename,
@@ -882,7 +887,6 @@ def main() -> None:
                     fname_part = re.escape(Path(urlparse(remote).path).name)
                     text = re.sub(rf"https?://cdn\.hackaday\.io/images/resize/\d+x\d+/{fname_part}(\?[^\s\"'<>)]*)?", target, text)
             out_md = md(text, heading_style="ATX")
-            # Убираем остаток текстового футера, если он попал в конце body
             out_md = re.split(r"\n©\s*20\d{2}\s+Hackaday", out_md)[0].strip()
             return out_md
 
