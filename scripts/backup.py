@@ -24,7 +24,7 @@ MANUAL_PROJECT_IDS = os.environ.get("HACKADAY_PROJECT_IDS", "").strip()
 FORCE_RESYNC = os.environ.get("FORCE_RESYNC", "false").lower() == "true"
 REPO = os.environ["REPO"]
 
-SCHEMA_VERSION = 2
+SCHEMA_VERSION = 3
 MAX_GIT_FILE_BYTES = 20 * 1024 * 1024
 
 STATE_FILE = Path("state/manifest.json")
@@ -38,7 +38,13 @@ NOISE_SELECTORS = (
     ".user-avatar", ".avatar", ".comment", ".comments", "#comments",
     ".project-owner", ".team-members", ".contributors", ".user-badge",
     ".likes-list", ".modal", ".popup", ".recommend", ".recommendations",
+    ".share-box", ".join-project", ".follow-project",
 )
+
+UI_LINK_TEXTS = {
+    "read more »", "read more", "view all details", "collapse",
+    "download", "preview", "back to overview", "« back to project details",
+}
 
 api_session = requests.Session()
 
@@ -68,10 +74,8 @@ def v1_get(path: str, params: dict | None = None):
             if resp.status_code == 200:
                 time.sleep(0.4)
                 return resp.json()
-            print(f"[INFO] v1 {path} -> HTTP {resp.status_code}")
             return None
-        except Exception as exc:
-            print(f"[WARN] v1 {path} exception: {exc}")
+        except Exception:
             time.sleep(1)
     return None
 
@@ -100,7 +104,7 @@ def fetch_html(url: str) -> str | None:
         if "<title>" in r.text:
             title = r.text.split("<title>")[1].split("</title>")[0].strip()
         if r.status_code == 200 and "Just a moment..." not in r.text and "Log In | Hackaday.io" not in title:
-            time.sleep(0.8)
+            time.sleep(0.7)
             return r.text
         print(f"[WARN] HTML {url} -> HTTP {r.status_code}, title={title!r}")
     except Exception as exc:
@@ -137,17 +141,26 @@ def upload_to_release(tag: str, file_path: Path) -> str:
 
 
 def is_small_avatar_url(url: str) -> bool:
-    if "avatar" in url.lower():
+    low = url.lower()
+    if "avatar" in low or "/img/" in low:
         return True
-    m = re.search(r"/images/resize/(\d+)x(\d+)/", url)
+    m = re.search(r"/images/resize/(\d+)x(\d+)/", low)
     if m and max(int(m.group(1)), int(m.group(2))) <= 150:
         return True
     return False
 
 
-def download_asset(url: str, target_dir: Path, project_id: int) -> dict | None:
+def normalize_cdn_url(url: str) -> str:
+    if not url:
+        return ""
+    if url.startswith("//"):
+        url = "https:" + url
+    return url.split("?")[0].strip()
+
+
+def download_asset(url: str, target_dir: Path, project_id: int, preferred_name: str | None = None) -> dict | None:
     try:
-        # Если URL указывает на сжатую версию /images/resize/WxH/file, пробуем сначала скачать оригинал
+        url = normalize_cdn_url(url)
         candidate_urls = [url]
         orig_url = re.sub(r"/images/resize/\d+x\d+/", "/images/", url)
         if orig_url != url:
@@ -170,7 +183,7 @@ def download_asset(url: str, target_dir: Path, project_id: int) -> dict | None:
         file_hash = sha256_bytes(content)
         url_hash = hashlib.sha1(url.encode("utf-8")).hexdigest()[:8]
 
-        raw_name = Path(urlparse(used_url).path).name or "file"
+        raw_name = preferred_name or Path(urlparse(used_url).path).name or "file"
         safe_name = re.sub(r"[^a-zA-Z0-9._-]+", "_", raw_name)
         if "." not in safe_name:
             ctype = (r.headers.get("Content-Type") or "").split(";")[0].strip()
@@ -189,7 +202,7 @@ def download_asset(url: str, target_dir: Path, project_id: int) -> dict | None:
                 "downloaded_from": used_url,
                 "storage": "git",
                 "path": f"assets/{filename}",
-                "name": safe_name,
+                "name": preferred_name or safe_name,
                 "sha256": file_hash,
                 "size": len(content),
             }
@@ -203,7 +216,7 @@ def download_asset(url: str, target_dir: Path, project_id: int) -> dict | None:
                 "downloaded_from": used_url,
                 "storage": "github_release",
                 "release_url": release_url,
-                "name": safe_name,
+                "name": preferred_name or safe_name,
                 "sha256": file_hash,
                 "size": len(content),
             }
@@ -224,14 +237,11 @@ def discover_project_urls(username: str, profile_url: str) -> tuple[dict[int, st
                 discovered[pid] = f"https://hackaday.io/project/{pid}"
                 manual_set.add(pid)
 
-    candidate_pages = []
+    candidate_pages = [f"https://hackaday.io/projects/hacker/{USER_ID}"]
     if profile_url:
-        base = profile_url.rstrip("/")
-        candidate_pages.extend([f"{base}/projects", base])
+        candidate_pages.append(profile_url.rstrip("/"))
     if username:
-        base_u = f"https://hackaday.io/{username}"
-        if base_u not in candidate_pages:
-            candidate_pages.extend([f"{base_u}/projects", base_u])
+        candidate_pages.append(f"https://hackaday.io/{username}")
 
     for page_url in dict.fromkeys(candidate_pages):
         html = fetch_html(page_url)
@@ -249,7 +259,7 @@ def discover_project_urls(username: str, profile_url: str) -> tuple[dict[int, st
                     discovered[pid] = full_url
                     found_on_page += 1
         print(f"[INFO] Scanned {page_url} -> found {found_on_page} project link(s)")
-        if page_url.endswith("/projects") and found_on_page > 0:
+        if "/projects/hacker/" in page_url and found_on_page > 0:
             from_projects_tab = True
             break
 
@@ -286,31 +296,170 @@ def clean_soup(html: str) -> BeautifulSoup:
     for sel in NOISE_SELECTORS:
         for el in soup.select(sel):
             el.decompose()
+    # Удаляем служебные ссылки интерфейса Hackaday ("View all details", "Read more", etc.)
+    for a in soup.find_all("a"):
+        txt = a.get_text(" ", strip=True).lower()
+        if txt in UI_LINK_TEXTS or re.match(r"^view all \d+ ", txt):
+            a.decompose()
+    # Преобразуем все относительные пути /... в абсолютные https://hackaday.io/...
+    for tag, attr in (("a", "href"), ("img", "src")):
+        for el in soup.find_all(tag):
+            val = el.get(attr, "")
+            if val.startswith("/") and not val.startswith("//"):
+                el[attr] = f"https://hackaday.io{val}"
     return soup
 
 
-def extract_cdn_from_fragment(html_fragment: str, allow_images: bool = True) -> set[str]:
+def extract_cdn_from_fragment(html_fragment: str) -> set[str]:
     urls: set[str] = set()
     if not html_fragment:
         return urls
-    soup = clean_soup(html_fragment)
-    if allow_images:
-        for img in soup.find_all("img"):
-            cls = " ".join(img.get("class") or []).lower()
-            if "avatar" in cls:
-                continue
-            src = (img.get("data-src") or img.get("src") or "").split("?")[0]
+    soup = BeautifulSoup(html_fragment, "html.parser")
+    for img in soup.find_all("img"):
+        cls = " ".join(img.get("class") or []).lower()
+        if "avatar" in cls:
+            continue
+        for attr in ("data-src", "data-full", "data-large", "src"):
+            src = normalize_cdn_url(img.get(attr, ""))
             if "cdn.hackaday.io/" in src and not is_small_avatar_url(src):
                 urls.add(src)
     for a in soup.find_all("a", href=True):
-        href = a["href"].split("?")[0]
-        if "cdn.hackaday.io/files/" in href or (allow_images and "cdn.hackaday.io/images/" in href and not is_small_avatar_url(href)):
+        href = normalize_cdn_url(a["href"])
+        if "cdn.hackaday.io/files/" in href or ("cdn.hackaday.io/images/" in href and not is_small_avatar_url(href)):
             urls.add(href)
+    for el in soup.find_all(style=True):
+        for bg in re.findall(r"url\(['\"]?(https?://cdn\.hackaday\.io/[^)'\"]+)", el["style"]):
+            u = normalize_cdn_url(bg)
+            if not is_small_avatar_url(u):
+                urls.add(u)
     for src_el in soup.find_all("source", src=True):
-        s = src_el["src"].split("?")[0]
+        s = normalize_cdn_url(src_el["src"])
         if "cdn.hackaday.io/" in s:
             urls.add(s)
     return urls
+
+
+def parse_files_page(files_html: str) -> list[dict]:
+    """Парсит вкладку /files: извлекает имя файла, описание, метаданные и URL."""
+    if not files_html:
+        return []
+    soup = clean_soup(files_html)
+    container = soup.select_one(".section-files, .files-list, #files, main, article") or soup
+
+    parsed_files: list[dict] = []
+    seen_urls: set[str] = set()
+
+    # Ищем карточки файлов (обычно li или div, содержащий ссылку на cdn.hackaday.io)
+    candidate_blocks = container.select("li, .file-item, .file-row, tr, .content-list > div")
+    if not candidate_blocks:
+        candidate_blocks = [container]
+
+    for block in candidate_blocks:
+        links = [
+            normalize_cdn_url(a["href"])
+            for a in block.find_all("a", href=True)
+            if "cdn.hackaday.io/" in a["href"]
+        ]
+        imgs = [
+            normalize_cdn_url(img.get("data-src") or img.get("src") or "")
+            for img in block.find_all("img")
+            if "cdn.hackaday.io/" in (img.get("data-src") or img.get("src") or "")
+        ]
+        all_urls = [u for u in (links + imgs) if u and not is_small_avatar_url(u)]
+        if not all_urls:
+            continue
+
+        file_url = all_urls[0]
+        if file_url in seen_urls:
+            continue
+        seen_urls.add(file_url)
+
+        # Извлекаем заголовок/имя файла, описание и строку метаданных
+        title_el = block.select_one("h3, h4, .file-name, .title, strong, b, a")
+        raw_lines = [ln.strip() for ln in block.get_text("\n", strip=True).splitlines() if ln.strip()]
+        # Убираем служебные слова из текста карточки
+        clean_lines = [ln for ln in raw_lines if ln.lower() not in UI_LINK_TEXTS]
+
+        filename = title_el.get_text(strip=True) if title_el else ""
+        if not filename or filename.lower() in UI_LINK_TEXTS:
+            filename = clean_lines[0] if clean_lines else Path(urlparse(file_url).path).name
+
+        desc_parts = []
+        meta_line = ""
+        for ln in clean_lines:
+            if ln == filename:
+                continue
+            if re.search(r"\b(kB|MB|bytes|KB)\b.*\d{2}/\d{2}/\d{4}", ln, re.IGNORECASE):
+                meta_line = ln
+            else:
+                desc_parts.append(ln)
+
+        parsed_files.append({
+            "name": filename,
+            "description": " ".join(desc_parts).strip(),
+            "meta": meta_line,
+            "url": file_url,
+        })
+
+    return parsed_files
+
+
+def fetch_project_logs(pid: int, proj_web_url: str, pages: dict[str, str]) -> list[dict]:
+    """Ищет ссылки на индивидуальные логи /project/<id>/log/<log_id> и выкачивает каждый целиком."""
+    logs_html = pages.get("logs", "")
+    if not logs_html:
+        return []
+
+    soup = clean_soup(logs_html)
+    log_links: list[str] = []
+    seen_ids: set[str] = set()
+
+    for a in soup.find_all("a", href=True):
+        href = a["href"].split("?")[0].split("#")[0]
+        m = re.search(rf"https?://hackaday\.io/project/{pid}(?:-[^/]+)?/log/(\d+)(?:-[^/]+)?", href)
+        if m:
+            lid = m.group(1)
+            if lid not in seen_ids:
+                seen_ids.add(lid)
+                log_links.append(href)
+
+    parsed_logs: list[dict] = []
+    if log_links:
+        print(f"[INFO] Project {pid}: found {len(log_links)} individual log link(s)")
+        for idx, l_url in enumerate(log_links, start=1):
+            l_html = fetch_html(l_url)
+            if not l_html:
+                continue
+            lsoup = clean_soup(l_html)
+            h1 = lsoup.select_one("h1, h2, .log-title")
+            title = h1.get_text(" ", strip=True) if h1 else f"Log {idx}"
+            date_el = lsoup.select_one(".post-date, .log-date, time, .meta")
+            date_str = date_el.get_text(" ", strip=True) if date_el else ""
+            body_el = (
+                lsoup.select_one(".post-content, .log-body, .section-log, .entry-content, article, main")
+                or lsoup.body
+            )
+            parsed_logs.append({
+                "title": title,
+                "date": date_str,
+                "url": l_url,
+                "body": str(body_el) if body_el else "",
+            })
+        return parsed_logs
+
+    # Резервный вариант: если логи встроены прямо на /logs без отдельных URL
+    lsoup = clean_soup(logs_html)
+    entries = lsoup.select(".log-entry, .project-log, article.post, li.log-item, .section-logs li")
+    for idx, entry in enumerate(entries, start=1):
+        txt = entry.get_text(" ", strip=True)
+        if len(txt) < 20 or "no logs" in txt.lower():
+            continue
+        h = entry.select_one("h2, h3, .log-title")
+        t = h.get_text(" ", strip=True) if h else f"Log {idx}"
+        body_el = entry.select_one(".log-body, .post-content, .content") or entry
+        parsed_logs.append({"title": t, "date": "", "url": f"{proj_web_url}/logs", "body": str(body_el)})
+
+    return parsed_logs
 
 
 def parse_html_project(pid: int, pages: dict[str, str], base_url: str) -> dict:
@@ -328,11 +477,11 @@ def parse_html_project(pid: int, pages: dict[str, str], base_url: str) -> dict:
         else (summary_el.get_text(strip=True) if summary_el else "")
     )
     og_img_el = raw_soup.select_one("meta[property='og:image']")
-    cover_url = og_img_el.get("content", "").split("?")[0] if og_img_el else ""
+    cover_url = normalize_cdn_url(og_img_el.get("content", "")) if og_img_el else ""
 
-    # Галерея на странице overview (до очистки)
+    # Галерея на overview (до удаления noise, но берем только галерейные блоки и background-image)
     gallery_html = ""
-    for gsel in (".project-gallery", ".gallery", "#gallery", ".image-slider", ".carousel", ".project-hero"):
+    for gsel in (".project-gallery", ".gallery", "#gallery", ".image-slider", ".carousel", ".project-hero", ".slider", ".media-container"):
         gnodes = raw_soup.select(gsel)
         if gnodes:
             gallery_html += "\n".join(str(g) for g in gnodes)
@@ -340,7 +489,7 @@ def parse_html_project(pid: int, pages: dict[str, str], base_url: str) -> dict:
     details_html = ""
     if "details" in pages:
         dsoup = clean_soup(pages["details"])
-        dnode = dsoup.select_one(".section-details, .project-details, #details, article, main")
+        dnode = dsoup.select_one(".section-details, .project-details, #details, .content-body, article, main")
         details_html = str(dnode) if dnode else ""
     if not details_html and overview:
         osoup = clean_soup(overview)
@@ -353,16 +502,6 @@ def parse_html_project(pid: int, pages: dict[str, str], base_url: str) -> dict:
         inode = isoup.select_one(".section-instructions, .instructions-list, #instructions, article, main")
         instructions_html = str(inode) if inode else ""
 
-    parsed_logs = []
-    if "logs" in pages:
-        lsoup = clean_soup(pages["logs"])
-        entries = lsoup.select(".log-entry, .project-log, article.post, li.log-item")
-        for idx, entry in enumerate(entries, start=1):
-            h = entry.select_one("h2, h3, .log-title")
-            t = h.get_text(strip=True) if h else f"log-{idx}"
-            body_el = entry.select_one(".log-body, .post-content, .content") or entry
-            parsed_logs.append({"title": t, "body": str(body_el)})
-
     parsed_components = []
     if "components" in pages:
         csoup = clean_soup(pages["components"])
@@ -371,11 +510,7 @@ def parse_html_project(pid: int, pages: dict[str, str], base_url: str) -> dict:
             if cols:
                 parsed_components.append({"component": " | ".join(cols)})
 
-    files_page_html = ""
-    if "files" in pages:
-        fsoup = clean_soup(pages["files"])
-        fnode = fsoup.select_one(".section-files, .files-list, #files, article, main") or fsoup
-        files_page_html = str(fnode)
+    parsed_files = parse_files_page(pages.get("files", ""))
 
     return {
         "id": pid,
@@ -385,9 +520,8 @@ def parse_html_project(pid: int, pages: dict[str, str], base_url: str) -> dict:
         "gallery_html": gallery_html,
         "description": details_html,
         "instructions_html": instructions_html,
-        "files_html": files_page_html,
+        "parsed_files": parsed_files,
         "url": base_url,
-        "logs_from_html": parsed_logs,
         "components_from_html": parsed_components,
     }
 
@@ -411,6 +545,7 @@ def generate_root_index(manifest: dict, username: str) -> None:
         cover = info.get("cover_path", "")
         logs_cnt = info.get("logs_count", 0)
         assets_cnt = info.get("assets_count", 0)
+        files_cnt = info.get("files_count", 0)
 
         lines.append(f"### [{title}](projects/{slug}/README.md)")
         if cover:
@@ -419,7 +554,10 @@ def generate_root_index(manifest: dict, username: str) -> None:
         if summary:
             lines.append(f"> {summary}")
             lines.append("")
-        lines.append(f"- **ID**: `{pid}` | **Медиа/файлов**: {assets_cnt} | **Логов**: {logs_cnt} | [Оригинал на Hackaday.io](https://hackaday.io/project/{pid})")
+        lines.append(
+            f"- **ID**: `{pid}` | **Файлов**: {files_cnt} | **Медиа/ассетов**: {assets_cnt} | **Логов**: {logs_cnt} "
+            f"| [Оригинал на Hackaday.io](https://hackaday.io/project/{pid})"
+        )
         lines.append("")
 
     Path("index.md").write_text("\n".join(lines), encoding="utf-8")
@@ -455,7 +593,6 @@ def main() -> None:
             print(f"[WARN] Could not fetch project {pid}, skipping.")
             continue
 
-        # Проверяем владельца ДО скачивания остальных вкладок (экономим время и запросы)
         if not is_owned_by_user(pid, project_json, overview_html, username, manual_set, from_projects_tab):
             print(f"[SKIP] Project {pid} is not owned by {username} ({USER_ID}).")
             continue
@@ -479,7 +616,6 @@ def main() -> None:
             print(f"[SKIP] Project {pid} unchanged.")
             continue
 
-        # Докачиваем остальные вкладки только для своих проектов
         pages: dict[str, str] = {}
         if overview_html:
             pages["overview"] = overview_html
@@ -496,7 +632,6 @@ def main() -> None:
 
         print(f"[SYNC] Backing up project {pid}: {proj_name}")
 
-        # Вычищаем старые assets и старую raw внутри projects/, чтобы убрать мусор из v1
         assets_dir = proj_dir / "assets"
         if assets_dir.exists():
             shutil.rmtree(assets_dir)
@@ -515,45 +650,53 @@ def main() -> None:
 
         logs = v1_paginated(f"/projects/{pid}/logs", "logs") if project_json else []
         if not logs:
-            logs = html_parsed["logs_from_html"]
+            logs = fetch_project_logs(pid, proj_web_url, pages)
 
         components = v1_paginated(f"/projects/{pid}/components", "components") if project_json else []
         if not components:
             components = html_parsed["components_from_html"]
 
         tags = v1_get(f"/projects/{pid}/tags") if project_json else None
+        parsed_files = html_parsed["parsed_files"]
 
         if project_json:
             (raw_dir / "project.json").write_text(json.dumps(project_json, indent=2, ensure_ascii=False), encoding="utf-8")
         (raw_dir / "logs.json").write_text(json.dumps(logs, indent=2, ensure_ascii=False), encoding="utf-8")
         (raw_dir / "components.json").write_text(json.dumps(components, indent=2, ensure_ascii=False), encoding="utf-8")
+        (raw_dir / "files.json").write_text(json.dumps(parsed_files, indent=2, ensure_ascii=False), encoding="utf-8")
         if tags is not None:
             (raw_dir / "tags.json").write_text(json.dumps(tags, indent=2, ensure_ascii=False), encoding="utf-8")
 
-        # Строгий сбор CDN-ссылок ТОЛЬКО из контента проекта (без сайдбара/чужих аватарок)
+        # Собираем медиа + файлы (включая Preview-картинки из /files!)
+        preferred_names: dict[str, str] = {}
         cdn_urls: set[str] = set()
-        cover_url = html_parsed.get("cover_url") or (proj_data.get("image_url") or "").split("?")[0]
+
+        cover_url = html_parsed.get("cover_url") or normalize_cdn_url(proj_data.get("image_url") or "")
         if "cdn.hackaday.io/" in cover_url and not is_small_avatar_url(cover_url):
             cdn_urls.add(cover_url)
 
-        cdn_urls.update(extract_cdn_from_fragment(html_parsed["gallery_html"], allow_images=True))
-        cdn_urls.update(extract_cdn_from_fragment(proj_data.get("description") or "", allow_images=True))
-        cdn_urls.update(extract_cdn_from_fragment(html_parsed["description"], allow_images=True))
-        cdn_urls.update(extract_cdn_from_fragment(html_parsed["instructions_html"], allow_images=True))
-        cdn_urls.update(extract_cdn_from_fragment(html_parsed["files_html"], allow_images=False))
+        for fitem in parsed_files:
+            cdn_urls.add(fitem["url"])
+            if fitem.get("name"):
+                preferred_names[fitem["url"]] = fitem["name"]
+
+        cdn_urls.update(extract_cdn_from_fragment(html_parsed["gallery_html"]))
+        cdn_urls.update(extract_cdn_from_fragment(proj_data.get("description") or ""))
+        cdn_urls.update(extract_cdn_from_fragment(html_parsed["description"]))
+        cdn_urls.update(extract_cdn_from_fragment(html_parsed["instructions_html"]))
         for l in logs:
             if isinstance(l, dict):
-                cdn_urls.update(extract_cdn_from_fragment(l.get("body") or "", allow_images=True))
+                cdn_urls.update(extract_cdn_from_fragment(l.get("body") or ""))
 
-        print(f"[INFO] Project {pid} clean CDN assets found: {len(cdn_urls)}")
+        print(f"[INFO] Project {pid}: files={len(parsed_files)}, logs={len(logs)}, total_cdn_assets={len(cdn_urls)}")
 
         url_map: dict[str, str] = {}
-        downloaded_meta: list[dict] = []
+        downloaded_meta: dict[str, dict] = {}
         large_files: list[dict] = []
         for url in sorted(cdn_urls):
-            meta = download_asset(url, assets_dir, pid)
+            meta = download_asset(url, assets_dir, pid, preferred_name=preferred_names.get(url))
             if meta:
-                downloaded_meta.append(meta)
+                downloaded_meta[url] = meta
                 if meta["storage"] == "git":
                     url_map[url] = f"./{meta['path']}"
                 else:
@@ -575,7 +718,7 @@ def main() -> None:
         cover_local = url_map.get(cover_url, "")
 
         readme_lines = [
-            f"[← Все проекты](../../index.md)",
+            "[← Все проекты](../../index.md)",
             "",
             f"# {proj_name}",
             "",
@@ -593,7 +736,7 @@ def main() -> None:
             nav_links.append("[Инструкции по сборке](instructions.md)")
         if components:
             nav_links.append("[Компоненты (BOM)](bom.md)")
-        if downloaded_meta:
+        if downloaded_meta or parsed_files:
             nav_links.append("[Файлы и медиа](files.md)")
         if nav_links:
             readme_lines.extend(["**Разделы**: " + " | ".join(nav_links), ""])
@@ -608,7 +751,9 @@ def main() -> None:
                 l_title = log.get("title") or f"log-{idx}"
                 fname = f"{idx:03d}-{slugify(l_title)}.md"
                 readme_lines.append(f"- [{l_title}](logs/{fname})")
-                body_md = f"[← К проекту](../README.md)\n\n# {l_title}\n\n" + localize_and_md(log.get("body") or "", prefix="../")
+                l_date = log.get("date", "")
+                header_meta = f"*Дата*: `{l_date}`\n\n" if l_date else ""
+                body_md = f"[← К проекту](../README.md)\n\n# {l_title}\n\n{header_meta}" + localize_and_md(log.get("body") or "", prefix="../")
                 (logs_dir / fname).write_text(body_md, encoding="utf-8")
 
         (proj_dir / "README.md").write_text("\n".join(readme_lines), encoding="utf-8")
@@ -617,12 +762,43 @@ def main() -> None:
             instr_md = f"[← К проекту](README.md)\n\n# {proj_name} — Build Instructions\n\n" + localize_and_md(html_parsed["instructions_html"], prefix="./")
             (proj_dir / "instructions.md").write_text(instr_md, encoding="utf-8")
 
-        if downloaded_meta:
-            files_lines = [f"[← К проекту](README.md)", "", f"# Файлы и медиа — {proj_name}", "", "| Файл | Размер | Хранилище |", "|---|---|---|"]
-            for m in downloaded_meta:
-                link = m["path"] if m["storage"] == "git" else m["release_url"]
-                size_kb = round(m["size"] / 1024, 1)
-                files_lines.append(f"| [{m['name']}]({link}) | {size_kb} KB | `{m['storage']}` |")
+        if downloaded_meta or parsed_files:
+            files_lines = [
+                "[← К проекту](README.md)",
+                "",
+                f"# Файлы и медиа — {proj_name}",
+                "",
+            ]
+            if parsed_files:
+                files_lines.extend([
+                    "## Файлы проекта (раздел Files)",
+                    "",
+                    "| Файл | Описание | Метаданные | Размер |",
+                    "|---|---|---|---|",
+                ])
+                for fitem in parsed_files:
+                    m = downloaded_meta.get(fitem["url"])
+                    link = (m["path"] if m["storage"] == "git" else m["release_url"]) if m else fitem["url"]
+                    size_str = f"{round(m['size'] / 1024, 1)} KB" if m else "—"
+                    desc_cell = fitem["description"].replace("|", "\\|").replace("\n", " ") or "—"
+                    meta_cell = fitem["meta"].replace("|", "\\|") or "—"
+                    files_lines.append(f"| [{fitem['name']}]({link}) | {desc_cell} | {meta_cell} | {size_str} |")
+                files_lines.append("")
+
+            file_urls_set = {f["url"] for f in parsed_files}
+            other_media = [m for u, m in downloaded_meta.items() if u not in file_urls_set]
+            if other_media:
+                files_lines.extend([
+                    "## Изображения из описания, галереи и логов",
+                    "",
+                    "| Файл | Размер | Хранилище |",
+                    "|---|---|---|",
+                ])
+                for m in other_media:
+                    link = m["path"] if m["storage"] == "git" else m["release_url"]
+                    size_kb = round(m["size"] / 1024, 1)
+                    files_lines.append(f"| [{m['name']}]({link}) | {size_kb} KB | `{m['storage']}` |")
+
             (proj_dir / "files.md").write_text("\n".join(files_lines), encoding="utf-8")
 
         if components:
@@ -633,7 +809,7 @@ def main() -> None:
                     writer = csv.DictWriter(f, fieldnames=keys)
                     writer.writeheader()
                     writer.writerows(dict_rows)
-                bom_lines = [f"[← К проекту](README.md)", "", f"# BOM — {proj_name}", "", "| " + " | ".join(keys) + " |", "|" + "|".join(["---"] * len(keys)) + "|"]
+                bom_lines = ["[← К проекту](README.md)", "", f"# BOM — {proj_name}", "", "| " + " | ".join(keys) + " |", "|" + "|".join(["---"] * len(keys)) + "|"]
                 for row in dict_rows:
                     vals = [str(row.get(k, "")).replace("|", "\\|").replace("\n", " ") for k in keys]
                     bom_lines.append("| " + " | ".join(vals) + " |")
@@ -646,6 +822,7 @@ def main() -> None:
             "cover_path": cover_local,
             "updated": updated_marker,
             "slug": proj_slug,
+            "files_count": len(parsed_files),
             "assets_count": len(url_map),
             "logs_count": len(logs),
         }
