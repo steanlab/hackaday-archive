@@ -1,0 +1,471 @@
+<!doctype html>
+<!--[if lt IE 7]> <html class="no-js lt-ie9 lt-ie8 lt-ie7" lang="en"> <![endif]-->
+<!--[if IE 7]>    <html class="no-js lt-ie9 lt-ie8" lang="en"> <![endif]-->
+<!--[if IE 8]>    <html class="no-js lt-ie9" lang="en"> <![endif]-->
+<!--[if IE 9]>    <html class="no-js ie9" lang="en"> <![endif]-->
+<!--[if gt IE 9]><!--> <html class="no-js" lang="en"> <!--<![endif]-->
+
+<head>
+    
+    
+
+<title>pin16 | Details | Hackaday.io</title>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#333333">
+<link rel="apple-touch-icon-precomposed" href="/apple-touch-icon.png">
+<link rel="stylesheet" href="//cdn.hackaday.io/css/style.css?version=1.9.3" />
+<script type="text/plain" data-usercentrics="Adobe Fonts" src="//use.typekit.net/ymb0lgk.js"></script>
+<script type="text/plain" data-usercentrics="Adobe Fonts">try{Typekit.load({ async: true });}catch(e){}</script>
+        <script type="text/javascript">
+        function getCommentIdFromUrl() {
+            if(window.location.hash) {
+                var hash = window.location.hash.substring(1);
+                var commentId = parseInt(hash.replace('j-discussion-', ''));
+                if (commentId) {
+                    return commentId;
+                }
+            }
+            return null;
+        }
+
+        var commentId = getCommentIdFromUrl();
+        if (commentId) {
+            var url = window.location.href;
+            if (url.indexOf('?') > -1) {
+                url = url.substring(0, url.indexOf('?'));
+            }
+            if (url.indexOf('#') > -1) {
+                url = url.substring(0, url.indexOf('#'));
+            }
+            url += '/discussion-' + commentId;
+            window.location.href = url;
+        }
+    </script>
+    
+
+
+
+<!-- Twitter Card data -->
+<meta name="twitter:site" content="@hackadayio">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content=" | Details | Hackaday.io">
+<meta name="twitter:description" content="&lt;p&gt;I turned a Solum 1.6-inch e-paper price tag into a Bluetooth photo badge with firmware of my own: slides upload from a web page, a coin cell keeps it alive, and the original radio protocol is gone.&lt;/p&gt;
+
+&lt;p&gt;&lt;strong&gt;Why e-paper, and why price tags&lt;/strong&gt;&lt;/p&gt;
+
+
+&lt;p&gt;I like cheap, low-energy things, they fit my ecological view of technology. E-ink is wonderful in that sense. Because it is bistable, it needs power only to change the picture, so a display becomes a small glass photograph that you can swap whenever you want.&amp;#xA0;The best platform for that idea is the electronic shelf label. These tags are built to run for as long as possible on a small battery and to waste nothing. So whenever I see new ones at an auction, I buy a few and study them.&lt;/p&gt;
+
+&lt;p&gt;Though to be fair, sometimes you can even find these awesome little gadgets just lying around on the street, in the trash...&lt;/p&gt;
+
+&lt;figure&gt;&lt;img class=&#34;lazy&#34; data-src=&#34;https://cdn.hackaday.io/images/2714871796044603616.jpg&#34;&gt;&lt;/figure&gt;
+
+&lt;hr&gt;
+
+&lt;p&gt;This one is a miniature 200x200 pixel tag with a four-colour panel (black, white, yellow, red).&lt;strong&gt;&lt;br&gt;&lt;br&gt;&lt;/strong&gt;&lt;/p&gt;
+
+
+&lt;p&gt;&lt;strong&gt;The tag&lt;/strong&gt;&lt;/p&gt;
+
+
+&lt;p&gt;The tag is a Solum EL016 (variants EL016F5W4C and EL016F6W4A) with a 1.6-inch, 200x200 pixel BWRY panel.&amp;#xA0;A second tag from the same family, the EL022F5C4C with a 2.2-inch panel of 160x296">
+<meta name="twitter:image" content="https://cdn.hackaday.io/images/7757581795640253505.jpg">
+
+<!-- Open Graph data -->
+<meta property="og:type" content="website" />
+
+
+    <meta property="og:url" content="https://hackaday.io/project/project/207441-pin16/log/undefined-">
+
+<meta property="og:title" content=" | Details | Hackaday.io">
+<meta property="og:description" content="&lt;p&gt;I turned a Solum 1.6-inch e-paper price tag into a Bluetooth photo badge with firmware of my own: slides upload from a web page, a coin cell keeps it alive, and the original radio protocol is gone.&lt;/p&gt;
+
+&lt;p&gt;&lt;strong&gt;Why e-paper, and why price tags&lt;/strong&gt;&lt;/p&gt;
+
+
+&lt;p&gt;I like cheap, low-energy things, they fit my ecological view of technology. E-ink is wonderful in that sense. Because it is bistable, it needs power only to change the picture, so a display becomes a small glass photograph that you can swap whenever you want.&amp;#xA0;The best platform for that idea is the electronic shelf label. These tags are built to run for as long as possible on a small battery and to waste nothing. So whenever I see new ones at an auction, I buy a few and study them.&lt;/p&gt;
+
+&lt;p&gt;Though to be fair, sometimes you can even find these awesome little gadgets just lying around on the street, in the trash...&lt;/p&gt;
+
+&lt;figure&gt;&lt;img class=&#34;lazy&#34; data-src=&#34;https://cdn.hackaday.io/images/2714871796044603616.jpg&#34;&gt;&lt;/figure&gt;
+
+&lt;hr&gt;
+
+&lt;p&gt;This one is a miniature 200x200 pixel tag with a four-colour panel (black, white, yellow, red).&lt;strong&gt;&lt;br&gt;&lt;br&gt;&lt;/strong&gt;&lt;/p&gt;
+
+
+&lt;p&gt;&lt;strong&gt;The tag&lt;/strong&gt;&lt;/p&gt;
+
+
+&lt;p&gt;The tag is a Solum EL016 (variants EL016F5W4C and EL016F6W4A) with a 1.6-inch, 200x200 pixel BWRY panel.&amp;#xA0;A second tag from the same family, the EL022F5C4C with a 2.2-inch panel of 160x296">
+<meta property="og:image" content="https://cdn.hackaday.io/images/7757581795640253505.jpg">
+
+</head>
+<body>
+    
+
+<div class="header hfr-has-background-black" id="header">
+    
+    <div class="hfr-container hfr-is-max-widescreen">
+        <nav class="hfr-navbar" role="navigation" aria-label="main navigation">
+            <div class="hfr-navbar-brand">
+                <a href="/" title="Hackaday.io" class="hfr-navbar-item logo">
+                    <img src="/img/logo-squares.png" width="33px" height="23px" alt="Hackaday.io" class="hfr-is-hidden-touch hfr-is-hidden-widescreen">
+                    <img src="/img/hackaday-logo.svg" width="138px" height="17px" alt="Hackaday.io" class="hfr-is-hidden-desktop-only">
+                </a>
+                <a role="button" class="hfr-navbar-burger hfr-burger" aria-label="menu" aria-expanded="false" data-target="navbarBasicExample">
+                    <span aria-hidden="true"></span>
+                    <span aria-hidden="true"></span>
+                    <span aria-hidden="true"></span>
+                </a>
+            </div>
+
+            <div class="hfr-navbar-menu">
+                <div class="hfr-navbar-start">
+                    <div class="hfr-navbar-item hfr-has-dropdown hfr-is-hoverable">
+                        
+                            <a href="/projects" class="hfr-navbar-item hfr-is-family-secondary ">Projects</a>
+                        
+                    </div>
+                    <a href="/discover" class="hfr-navbar-item hfr-is-family-secondary ">Discover</a>
+                    <a href="/contests" class="hfr-navbar-item hfr-is-family-secondary ">Contests</a>
+                    <a href="/courses" class="hfr-navbar-item hfr-is-family-secondary hfr-is-hidden-desktop-only ">Courses</a>
+                    <a href="/stack" class="hfr-navbar-item hfr-is-family-secondary ">Stack</a>
+                    <div class="hfr-navbar-item hfr-has-dropdown hfr-is-hoverable">
+                        <a class="hfr-navbar-link hfr-is-arrowless hfr-is-family-secondary">More 
+
+
+
+
+    <div class="icon hfr-icon hfr-ml-3 hfr-has-text-grey hfr-is-hidden-touch">
+        <svg width="16" height="16" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16"><path d="m8 9.702 4.79-4.79a.707.707 0 1 1 1 .999l-5.14 5.14a.705.705 0 0 1-.652.197.712.712 0 0 1-.646-.196l-5.14-5.14a.703.703 0 0 1-.004-1.002.708.708 0 0 1 1.003.004L8 9.702z" fill-rule="evenodd"/></svg>
+        
+    </div>
+
+</a>
+                        <div class="hfr-navbar-dropdown">
+                            <a href="/courses" class="hfr-navbar-item hfr-is-hidden-touch hfr-is-hidden-widescreen">Courses</a>
+                            <a href="/list/159729" class="hfr-navbar-item">Tutorials</a>
+                            <a href="/events" class="hfr-navbar-item">Events</a>
+                            <a href="/hackerspaces" class="hfr-navbar-item">Hackerspaces</a>
+                            
+                            <a href="https://hackaday.com/" target="_blank" rel="noopener noreferrer" class="hfr-navbar-item">Hackaday.com</a>
+                            <a href="https://www.tindie.com/" target="_blank" rel="noopener noreferrer" class="hfr-navbar-item j-store-tracking">Tindie Marketplace</a>
+                        </div>
+                    </div>
+                    <div class="hfr-navbar-item nav search-holder" style="border-left: 1px solid #272727;">
+                        
+<form id="search-form" class="hfr-field hfr-has-addons" action="/search" onsubmit="return submitSearch();" method="GET">
+    <div class="hfr-control">
+        <input type="text" placeholder="Find projects and more" name="term" class="hfr-input hfr-is-static j-add-search t-input-search" id="add-search" value="" autocomplete="off" pattern=".{2,}" required title="Two characters minimum"  />
+    </div>
+    <div class="control">
+        <button type="submit" class="hfr-button button-search" title="Search">
+            
+
+
+
+
+    <div class="icon hfr-icon hfr-is-medium">
+        <svg width="16" height="16" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16"><path d="M10.542 9.368a4.547 4.547 0 1 0-1.015 1.079c.04.086.094.166.165.237l2.727 2.727a.8.8 0 0 0 1.137.006.801.801 0 0 0-.006-1.136l-2.726-2.727a.812.812 0 0 0-.282-.185zm-1.72-.473a2.91 2.91 0 1 0-4.114-4.116 2.91 2.91 0 0 0 4.114 4.117z" fill-rule="evenodd"/></svg>
+        
+    </div>
+
+
+        </button>
+    </div>
+</form>
+
+                    </div>
+                </div>
+
+                
+                    <div class="hfr-navbar-end">
+                        <div class="hfr-navbar-item">
+                            <div class="hfr-buttons">
+                                <a href="/signup" class="hfr-button hfr-is-primary hfr-is-outlined">Sign up</a>
+                                <a href="/signin?returnUrl=%2Fproject%2F207441-pin16%2Fdetails" class="hfr-button hfr-is-text">Log in</a>
+                            </div>
+                        </div>
+                    </div>
+                
+            </div>
+        </nav>
+    </div>
+</div>
+
+<div id="topMessage" class="alert small hide">
+    <span class="j-top-content"></span>
+    <a
+        href="javascript:void(0);"
+        class="alert-close j-top-message-close"
+        title="Close"
+    >
+        
+
+
+
+
+    <div class="icon icon-close-circle">
+        <svg width="16" height="16" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16"><path d="M10.047 10.658a.562.562 0 0 1-.398-.165L7.984 8.828 6.32 10.493a.562.562 0 0 1-.961-.398.56.56 0 0 1 .164-.398L7.19 8.033 5.523 6.368a.561.561 0 1 1 .795-.796l1.665 1.665L9.65 5.572a.563.563 0 0 1 .795.796L8.78 8.033l1.665 1.664a.562.562 0 0 1-.398.961zm-2.062-7.5a4.875 4.875 0 1 0 .002 9.75 4.875 4.875 0 0 0-.004-9.75zm0 10.875a6 6 0 1 1 0-12 6 6 0 0 1 0 12z" fill-rule="evenodd"/></svg>
+        
+    </div>
+
+ Close
+    </a>
+</div>
+
+
+
+
+<script>
+    var HIO = HIO || {};
+</script>
+
+    
+
+    
+        <div class="headline">
+    <div class="container">
+        
+            
+
+            <h1>Project Details</h1>
+            <p class="description-title">
+                For <a href="/project/207441">pin16</a>
+            </p>
+            <p class="description-summary">Custom Bluetooth firmware for Solum EL016Fxxxx/EL022Fxxxx e-paper tags: PWA, NFC control, optional OpenDisplay mode, BTHome beacon</p>
+            <div class="description-metainfo">
+                <span class="identity-card" data-id="1917002"><a href="/steanlab"><img     src="https://cdn.hackaday.io/images/resize/24x24/9917201794737289560.jpg"     alt="siarhei-besarab" />Siarhei Besarab</a></span>
+                <span class="bull">&bull;</span><span class='time-card' style='margin: 0' title='9 days ago'>11/25/2026 at 21:25</span>
+            </div>
+
+        
+
+    </div>
+</div>
+
+
+        <div class="container post-content ">
+            <p>I turned a Solum 1.6-inch e-paper price tag into a Bluetooth photo badge with firmware of my own: slides upload from a web page, a coin cell keeps it alive, and the original radio protocol is gone.</p>
+
+<p><strong>Why e-paper, and why price tags</strong></p>
+
+
+<p>I like cheap, low-energy things, they fit my ecological view of technology. E-ink is wonderful in that sense. Because it is bistable, it needs power only to change the picture, so a display becomes a small glass photograph that you can swap whenever you want.&#xA0;The best platform for that idea is the electronic shelf label. These tags are built to run for as long as possible on a small battery and to waste nothing. So whenever I see new ones at an auction, I buy a few and study them.</p>
+
+<p>Though to be fair, sometimes you can even find these awesome little gadgets just lying around on the street, in the trash...</p>
+
+<figure><img class="lazy" data-src="https://cdn.hackaday.io/images/2714871796044603616.jpg"></figure>
+
+<hr>
+
+<p>This one is a miniature 200x200 pixel tag with a four-colour panel (black, white, yellow, red).<strong><br><br></strong></p>
+
+
+<p><strong>The tag</strong></p>
+
+
+<p>The tag is a Solum EL016 (variants EL016F5W4C and EL016F6W4A) with a 1.6-inch, 200x200 pixel BWRY panel.&#xA0;A second tag from the same family, the EL022F5C4C with a 2.2-inch panel of 160x296 pixels, uses the same processor and the same pins, and the firmware supports it too. Inside:</p>
+
+
+<ul><li>Processor: Silicon Labs EFR32BG22C224F512IM40, an Arm Cortex-M33, 512 KB flash and 32 KB RAM.</li><li>External flash: Fudan Micro, 512 KB (4 Mbit, JEDEC ID A1 28 13), on its own SPI bus. This is where the slides live</li><li>Clock: a single 38.4 MHz crystal</li><li>NFC: a 3ALogics TNB132M chip, an NFC Type 3 tag with an I2C side and a field-detect pin, so the processor knows when a phone touches the tag</li><li>Power: one CR2450 coin cell</li><li>Other: an RGB LED, and two buttons on some variants. The tag exposes an SWD interface, so it can be programmed with a probe</li></ul>
+
+
+<div><br><strong>A locked chip and a detour through OpenEPaperLink</strong></div>
+
+
+<div>The BG22 is debug-locked from the factory. Unlocking it is possible over SWD, but it erases the original flash. Only the user-data page survives, and that is enough: it still holds the panel type and resolution, so my firmware reads it at start-up and picks the right panel profile. So the stock firmware is gone, and the first thing I tried was OpenEPaperLink (OEPL). To talk to the tag I even built an access point from an ESP32-S3 and an ESP32-C6, because the tag uses Thread (802.15.4) by default.</div>
+
+
+<div>I did not like it. The response time was never the same and depended on the weather. And OEPL could do only what it was designed for: send one picture, plus small things such as the date or the access-point data. I wanted a tag that holds many pictures and changes them by itself, without a base station. So I decided to write my own firmware, and I had the developer tools for it.</div>
+
+
+<p><strong>Tools</strong></p>
+
+
+<ul><li>Silicon Labs Gecko SDK 4.4.1 with the SLC command-line configurator and the Arm GNU toolchain (arm-none-eabi-gcc).</li><li>Simplicity Commander to build the firmware images (S37 files and the GBL files used for over-the-air updates).</li><li>GitHub Actions with a Docker build image. I work only through the GitHub web interface, so every build runs in CI and I read the logs there.</li><li>An SWD probe, pyOCD and gdb-multiarch on a ThinkPad x220 for flashing. After the first install the firmware updates itself over Bluetooth.</li><li>An ESP32-S3 and an ESP32-C6 as the OEPL access point in the first experiment.</li><li>gcc with AddressSanitizer and UndefinedBehaviorSanitizer for host tests of the firmware modules: slot storage, compression, settings, the panel driver, update logic.&#xA0;</li></ul>
+
+
+<p><strong>The first firmware: a standalone slideshow</strong></p>
+
+
+<p>My first version was deliberately simple. It was a fork of the OEPL tag firmware, branch slideshow, with the radio and everything not needed removed. The tag worked alone, with no base station:</p>
+
+
+<ul><li>The slides were converted on the PC and went into the firmware image, so every new set of pictures meant flashing the tag over SWD.</li><li>The slide changed on a timer (120 minutes in my final settings). A title slide stayed for 15 seconds after power-up.</li><li>The LED blinked a different colour at each change. A tap of the phone on the NFC chip showed the next slide, which matters because some tags have no buttons.</li><li>A low battery was signalled only at the critical level: a series of red flashes every 10 minutes, and the last slide stayed on the screen.</li><li>The first pictures were black and white. Serpentine Floyd-Steinberg dithering gave the best result on my test engravings and photos; ordered dithering was second and a hard threshold was too contrasty.</li><li>The OEPL drawing engine produced white screens between slides, so I bypassed it and wrote the panel drawing directly. The measured panel palette also made colours too red, so I went back to the nominal palette.</li></ul>
+
+
+<p>It worked, but changing a picture meant a probe, a laptop and a rebuild. That led to the next step. What the firmware does now...</p>
+
+
+<p>The current firmware (pin16) is entirely my own code, none of the OEPL code is left. You open a web page in Chrome on a phone or a computer, connect to the tag over Bluetooth LE, and manage it from there.</p>
+
+
+<ul><li><strong>Many slides, no cable.</strong> Pictures are uploaded over Bluetooth into 32 slots in the external flash, stored raw or LZ4-compressed. The page shows a thumbnail of each slot, read back from the tag.</li><li><strong>A picture converter in the browser.</strong> Any image becomes four panel colours, with fit, crop or stretch, rotation, drag and zoom, brightness, contrast, saturation, sharpening, and Floyd-Steinberg, Atkinson or ordered dithering with a palette matched to the panel.</li><li><strong>Slideshow on the tag.</strong> The interval runs from 1 minute to 18 hours, in order or random, with a choice of which slots take part. A periodic full clean of the panel against ghost images can be set.</li><li><strong>NFC.</strong> A tap of the phone opens the Bluetooth connection window and can also show the next slide. The tag stays connectable only for a short window after power-up or a tap, which saves the battery. The page can read and rewrite the link stored in the tag&apos;s NFC chip.</li><li><strong>Firmware updates over Bluetooth.</strong> An update file is checked by the tag and installed through the Gecko bootloader. A touch of the phone on the tag is required first, so a stranger in radio range cannot reflash it.</li><li><strong>LED signals and a locator.</strong> Status colours, and scenario patterns to find the tag in the dark (locator, heartbeat, SOS, rainbow, breathing) with time limits per pattern.</li><li><strong>Optional BTHome beacon.</strong> Battery, temperature and other values for Home Assistant, off by default.</li><li><strong>Housekeeping.</strong> Boot splash with the firmware version, battery percentage and a low-battery warning, the lowest voltage seen under load, watchdog, a unique chip ID, firmware test pictures and a panel clean cycle.</li><li><strong>Two panels.</strong> The 200x200 EL016 and the 160x296 EL022 are detected from the factory data.</li><li><strong>OpenDisplay subset.</strong> A part of the OpenDisplay protocol is implemented for direct picture writes.</li></ul>
+
+
+<h2>Hardware notes</h2>
+
+
+<p>The pin map below is the same on the three tags I opened, found with the diagnostic build.</p>
+
+
+<table><tbody><tr><th colspan="1"><p>Function</p></th><th colspan="1"><p>Pins</p></th></tr><tr><td colspan="1"><p>Panel SPI (USART1)</p></td><td colspan="1"><p>SCK PA4, MOSI PA3</p></td></tr><tr><td colspan="1"><p>Panel control</p></td><td colspan="1"><p>CS PB0, DC PA6, RST PA7, BUSY PA8 (low = busy), EN PA0</p></td></tr><tr><td colspan="1"><p>External flash SPI (USART0)</p></td><td colspan="1"><p>SCK PC2, MOSI PC1, MISO PC0, CS PC3</p></td></tr><tr><td colspan="1"><p>NFC chip (I2C0)</p></td><td colspan="1"><p>SDA PD3, SCL PD1, power PD0, field detect PD2</p></td></tr><tr><td colspan="1"><p>Buttons (active low)</p></td><td colspan="1"><p>PB1, PA5</p></td></tr><tr><td colspan="1"><p>RGB LED (active low)</p></td><td colspan="1"><p>red PC5, green PC6, blue PC7</p></td></tr><tr><td colspan="1"><p>Debug UART</p></td><td colspan="1"><p>TX PB2, RX PB3</p></td></tr></tbody></table>
+
+
+<p>The panel data pin PA3 is also the SWO pin. The user-data page that survives the unlock holds the controller type, the resolution and the tag type; for the EL016 the controller byte is 0x1D and the resolution is 200x200.</p>
+
+
+<p><strong>Status and links</strong><br></p>
+
+
+<p>The firmware runs on my EL016 tags and on the EL022, the control page, over-the-air updates and NFC link rewriting are tested on real tags. A factory tag needs a one-time SWD unlock first, and that erases the original firmware for good, so there is no way back to stock.</p>
+
+
+<p>If you have a similar tag with a different panel, flash the diagnostic build and send me its hardware card, it is exactly how the second panel was added.</p>
+        </div>
+
+        
+
+
+        
+    
+
+    
+<div class="j-modal-confirmation modal-background"></div>
+<div class="j-modal-confirmation modal-content-holder">
+    <div class="close"><a href="" id="modal-cancel" title="Close"><span class="modal-close">
+        
+
+
+
+
+    <div class="icon icon-close">
+        <svg width="16" height="16" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16"><path d="M8 6.99 4.767 3.76a.714.714 0 1 0-1.01 1.01L6.992 8 3.76 11.233a.714.714 0 1 0 1.01 1.01L8 9.008l3.233 3.232a.714.714 0 1 0 1.01-1.01L9.008 8l3.232-3.233a.714.714 0 1 0-1.01-1.01L8 6.992z" fill-rule="evenodd"/></svg>
+        
+    </div>
+
+
+    </span></a></div>
+    <p class="text-center" id="modal-message"></p>
+    <p class="text-center">
+        <a class="grey-grey-button" id="modal-yes" href="javascript:void(0);" data-projecttype="project" data-projectid="207441" data-pageid="253183" data-pagetype="">Yes, delete it</a>
+        <a class="gold-gold-button" id="modal-cancel" href="">Cancel</a>
+    </p>
+</div>
+
+    
+
+
+    <script>
+        var usersFromComments = '[]';
+    </script>
+
+
+
+    <script>
+  window.geoRegion = "AMER";
+  window.env       = "prod";
+</script>
+
+<div id="footer" class="footer">
+  
+    <a href="#header" class="back-to-top">
+      
+
+
+
+
+    <div class="icon icon-long-arrow-up">
+        <svg width="16" height="16" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16"><path d="M8.023 2.03 4.78 5.26h2.688v1.11h1.11V5.26h2.688L8.023 2.03zm-.555 5.505V8.92h1.11V7.534H7.47zm0 2.56v1.383h1.11v-1.384H7.47zm0 2.55v1.384h1.11v-1.385H7.47z" fill-rule="evenodd"/></svg>
+        
+    </div>
+
+ Going up?
+    </a>
+  
+
+  <p>
+    <a href="https://hackaday.com/about/">About Us</a>
+    <a href="mailto:projects-contact@hackaday.com">Contact Hackaday.io</a>
+    <a href="/project/37">Give Feedback</a>
+    <a href="/tos">Terms of Use</a>
+    <a href="https://supplyframe.com/company/privacy">Privacy Policy</a>
+    <a href="https://dev.hackaday.io/" target="_blank" rel="noopener noreferrer">Hackaday API</a>
+    
+    <a id="do-not-sell-link" href="#">Do not sell or share my personal information</a>
+    
+  </p>
+  
+  <p><a id="footer--home" href="/">&copy; 2026 Hackaday</a></p>
+
+  
+</div>
+
+
+<script type="text/plain" data-usercentrics="Google Analytics">
+    (function(i,s,o,g,r,a,m){i['GoogleAnalyticsObject']=r;i[r]=i[r]||function(){
+    (i[r].q=i[r].q||[]).push(arguments)},i[r].l=1*new Date();a=s.createElement(o),
+    m=s.getElementsByTagName(o)[0];a.async=1;a.src=g;m.parentNode.insertBefore(a,m)
+    })(window,document,'script','//www.google-analytics.com/analytics.js','ga');
+
+    ga('create', 'UA-47229708-1', 'auto');
+
+    var dimensionValue = 'nonregistered';
+    ga('set', 'dimension1', dimensionValue);
+    ga('require', 'displayfeatures');
+
+    ga('send', 'pageview');
+</script>
+
+<!-- Google tag (gtag.js) -->
+<script type="text/plain" data-usercentrics="Google Analytics" async src="https://www.googletagmanager.com/gtag/js?id=G-9XKDJZELWD"></script>
+<script type="text/plain" data-usercentrics="Google Analytics">
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+
+  gtag('config', 'G-9XKDJZELWD');
+</script>
+<script>
+    var csrftoken = 'UM6hBaJT-AUWAtoEKxO8jzS-0wI6E-PSkwMM';
+</script>
+
+
+<img
+    src="//analytics.supplyframe.com/trackingservlet/impression?action=pageImpression&amp;zone=HIO_post&amp;extra=logged%3Dfalse%7ChaveAccountCookie%3D0%7C&amp;ab=undefined"
+    alt=""
+    class="sf-impression"
+/>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+    
+    
+    
+    
+    
+    
+    
+    <script src="//cdn.hackaday.io/build/BMYGeAy2cbQWKJq2%2BOUCBAVOetyg1P0mrMh7GwYaeoLfqE9LNsc1HOCGXMHbMX%2B7mrVgUJAq1wVhQbofTVkMkf5zzJMr935mf0bY4fTLnDOPMqP3ob5kuSmfIGRyPoQsuO7G4V9HO57DXFUVFXdu%2FvAlgJyzHJAS094kXQWMM1e0GcF4%2BUWNDySunpU6y76BJybFMdoyl5vbiRc92%2Fy68CDarVhP1lu%2BI70yl9ICk2u3z87F4cq4OBMF8pQkCDt4tFt8fueyF8UUkHqGBMc152ro7WakKgzn92zennDzAy8PnMUDMjg4tFFSm7W9cYvkRwjAPjNhYeUy2wTKoU6hg7LVA2RS94p0RohTMBugohQl%2FPL8aCy6A63g2v4IXThgcyTMT93HI2sGgwPHNTmEDSjQKK1dNkBXzjvJOs2uw9kV2%2FQ9BbsZAv6aXu0IPOkXPJLI4e1WGZ9FGZnHlFAKqR1Q2fc1j8aTtgsss%2BROiNUIpnT28Q0nfINURpi40O2KUJGAvA%2Bec2AaWxVOp1oiC4hmjCeUWkR9A12JsWHWTAGQBQuF3zpOTPb2pjCXYGoswuA78BhFT9IDZZYZzd5l8EH78sNgBpav%2FcdkAYQWhFCP%2Bix5fSVezYwePtc9YbSFFHJbQ1M%2BS6aq3k8ybyr8Kg%3D%3D-1.9.3.js" ></script>
+</body>
+</html>
