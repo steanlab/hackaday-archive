@@ -2,6 +2,8 @@
 
 # Background & Story (from Reddit)
 
+[🎬 Watch video on Vimeo (https://vimeo.com/1252669506)](https://vimeo.com/1252669506)
+
 This story was originally [shared](https://www.reddit.com/r/eink/comments/1yclaa9/couldnt_get_bad_apple_running_on_a_hanshow/) by me on Reddit (r/eink) and is archived here for completeness.
 
 # --- Couldn't get Bad Apple running on a Hanshow Nebular Pro 437 shelf tag, so I used its slow 4-color refresh to animate optical illusions

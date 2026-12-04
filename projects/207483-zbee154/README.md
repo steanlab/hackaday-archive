@@ -27,8 +27,8 @@ Standard Zigbee clusters handle battery reporting, Identify, Poll Control, OTA u
 ## Gallery
 
 ![](./assets/6be74d19_2426391796048001101.jpg)
-![](./assets/459be369_7181191796397025526.jpg)
-![](./assets/2007f405_431631796047992867.jpg)
 ![](./assets/6033525d_7105181796047982603.jpg)
 ![](./assets/c1bb4d34_598331796398574063.jpg)
 ![](./assets/ac09da77_3116071796048025672.jpg)
+![](./assets/459be369_7181191796397025526.jpg)
+![](./assets/2007f405_431631796047992867.jpg)

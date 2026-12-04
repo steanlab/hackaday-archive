@@ -26,12 +26,12 @@ Stage 1 requires a one-time wired flash using an RP2040 programmer bridge (backi
 
 ## Gallery
 
+![](./assets/46f072e1_7850131796132824154.jpg)
+![](./assets/503c904d_6131881796133206910.jpg)
 ![](./assets/bfb46b5e_7359441796133034713.jpg)
 ![](./assets/07dcb5a0_275721796133251812.jpg)
 ![](./assets/b2ed10c6_412501796132998806.jpg)
-![](./assets/46f072e1_7850131796132824154.jpg)
 ![](./assets/08b71a13_5384161796133087957.jpg)
-![](./assets/503c904d_6131881796133206910.jpg)
 
 
 ## Project Logs

@@ -1,7 +1,7 @@
 {
   "projects": {
     "207483": {
-      "schema_version": 6,
+      "schema_version": 7,
       "name": "Zbee154",
       "summary": "Open Zigbee 3.0 firmware for Hanshow Nebular 154 e-paper tags: 5 layouts, on-device QR/charts, NFC toggle, OTA, Z2M & Home Assistant",
       "cover_path": "./assets/7344538f_7181191796397025526.jpg",
@@ -12,7 +12,7 @@
       "logs_count": 0
     },
     "207488": {
-      "schema_version": 6,
+      "schema_version": 7,
       "name": "badge437",
       "summary": "Custom BLE firmware & Web Bluetooth PWA for a 4.37\" BWRY e-ink tag Hanshow Nebular Pro 437QN: 24 slides, 8 colors, NFC tap, OpenDisplay, OTA",
       "cover_path": "./assets/0c8edb3a_7850131796132824154.jpg",
@@ -23,7 +23,7 @@
       "logs_count": 1
     },
     "207441": {
-      "schema_version": 6,
+      "schema_version": 7,
       "name": "pin16",
       "summary": "Custom Bluetooth firmware for Solum EL016Fxxxx/EL022Fxxxx e-paper tags: PWA, NFC control, optional OpenDisplay mode, BTHome beacon",
       "cover_path": "./assets/ae740161_7757581795640253505.jpg",
@@ -34,7 +34,7 @@
       "logs_count": 0
     },
     "207503": {
-      "schema_version": 6,
+      "schema_version": 7,
       "name": "Moonlight: ESPHome Firmware for Yeelight W4L",
       "summary": "Cloud-free ESPHome firmware for the Yeelight Smart LED Bulb W4L Multicolor (YLQPD-0011, ESP-WROOM-32D, 4 MB flash). Teardown & quirks: Dumping stock flash/eFuses revealed a single-core ESP32 (DISABLE_APP_CPU) with an invalid factory MAC CRC8 in eFuse, requiring unicore mode and MAC CRC bypass in ESP-IDF 5.x. Bottom-side UART pads give wire access without desoldering. Warning: non-isolated mains PSU, flash at 3.3 V only. Features: A custom w4l_light component replicates Yeelight's extracted 14-point CCT curve (2700-6500 K), 3x3 CIE XYZ matrix, PWM floors, and a raw 468 nm blue bypass. Works standalone (web UI) or with Home Assistant: circadian adaptive light (solar + passive BLE Mi Flora lux), wind-down, 3 schedules, sunrise alarm, quick mains power-cycle gestures, encrypted UDP leader/follower sync, and an RTC event log. Drives 5 PWM channels (12-bit, 5 kHz) on GPIO19/21/23/26/27, leaves ~140 KB free heap, and builds factory/OTA images via GitHub Actions.",
       "cover_path": "./assets/17a3dc8c_5052111796141587571.jpg",
@@ -42,17 +42,6 @@
       "slug": "207503-moonlight-esphome-firmware-for-yeelight-w4l",
       "files_count": 10,
       "assets_count": 14,
-      "logs_count": 0
-    },
-    "37": {
-      "schema_version": 6,
-      "name": "Feedback - Hackaday.io",
-      "summary": "Please leave a comment in this project to give us your feedback about your Hackaday.io experience.",
-      "cover_path": "./assets/3bf509ba_5487511392662156579.png",
-      "updated": "",
-      "slug": "37-feedback---hackaday-io",
-      "files_count": 0,
-      "assets_count": 2,
       "logs_count": 0
     }
   }
