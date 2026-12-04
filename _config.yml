@@ -1,0 +1,8 @@
+title: Hackaday.io Archive (steanlab)
+description: Automated backup of public hardware projects from Hackaday.io
+theme: jekyll-theme-primer
+exclude:
+  - archive_raw
+  - scripts
+  - state
+  - README.md
