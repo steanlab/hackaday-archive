@@ -1,0 +1,37 @@
+{
+  "title": "Hackaday.io Public Projects Archive (steanlab)",
+  "upload_type": "dataset",
+  "license": "mit",
+  "description": "Automated archival snapshot and static mirror of public open-hardware and embedded systems projects by Siarhei Besarab (@steanlab) from Hackaday.io, including full project details, build instructions, bills of materials (BOM), development logs, firmware/helper files, and raw HTML/JSON preservation layers.",
+  "creators": [
+    {
+      "name": "Besarab, Siarhei",
+      "affiliation": "Independent Researcher / LAB-66",
+      "orcid": "0000-0002-7474-9044"
+    }
+  ],
+  "keywords": [
+    "open-hardware",
+    "embedded-systems",
+    "hackaday-io",
+    "zigbee",
+    "esphome",
+    "bluetooth-low-energy",
+    "e-paper",
+    "reverse-engineering",
+    "archive"
+  ],
+  "related_identifiers": [
+    {
+      "identifier": "https://hackaday.io/steanlab",
+      "relation": "isDerivedFrom",
+      "scheme": "url"
+    },
+    {
+      "identifier": "https://steanlab.github.io/hackaday-archive/",
+      "relation": "isIdenticalTo",
+      "scheme": "url"
+    }
+  ],
+  "access_right": "open"
+}
