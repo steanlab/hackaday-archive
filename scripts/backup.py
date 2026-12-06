@@ -106,7 +106,12 @@ def v1_paginated(path: str, list_key: str) -> list:
 
 def fetch_html(url: str) -> str | None:
     try:
-        r = cf_requests.get(url, impersonate="chrome", timeout=30)
+        r = cf_requests.get(
+            url,
+            impersonate="chrome",
+            headers={"Accept-Language": "en-US,en;q=0.9"},
+            timeout=30,
+        )
         title = ""
         if "<title>" in r.text:
             title = r.text.split("<title>")[1].split("</title>")[0].strip()
