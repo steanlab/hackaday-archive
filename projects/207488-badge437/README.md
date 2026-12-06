@@ -85,12 +85,12 @@ Related projects in the same series: [frame970 (9.7-inch tag)](https://github.co
 
 ## Gallery
 
+![](./assets/bfb46b5e_7359441796133034713.jpg)
 ![](./assets/b2ed10c6_412501796132998806.jpg)
-![](./assets/07dcb5a0_275721796133251812.jpg)
 ![](./assets/503c904d_6131881796133206910.jpg)
+![](./assets/07dcb5a0_275721796133251812.jpg)
 ![](./assets/08b71a13_5384161796133087957.jpg)
 ![](./assets/46f072e1_7850131796132824154.jpg)
-![](./assets/bfb46b5e_7359441796133034713.jpg)
 
 
 ## Project Logs
