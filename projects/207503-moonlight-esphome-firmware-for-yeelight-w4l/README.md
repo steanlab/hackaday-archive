@@ -76,6 +76,6 @@ Full firmware source, hardware notes, teardown photos, and GitHub Actions CI bui
 
 ## Gallery
 
-![](./assets/7b44e2cb_5052111796141587571.jpg)
-![](./assets/d046eb82_6498081796138699526.jpg)
 ![](./assets/22e2db22_9717411796139102331.jpg)
+![](./assets/d046eb82_6498081796138699526.jpg)
+![](./assets/7b44e2cb_5052111796141587571.jpg)
