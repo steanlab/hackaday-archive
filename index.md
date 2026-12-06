@@ -1,7 +1,7 @@
 # Hackaday.io Archive (`steanlab`)
 
 Автоматический архив публичных проектов профиля [hackaday.io/steanlab](https://hackaday.io/steanlab).
-Последняя синхронизация: `2026-12-04 23:41 UTC`.
+Последняя синхронизация: `2026-12-06 11:30 UTC`.
 
 ---
 
@@ -17,14 +17,14 @@
 ### [badge437](projects/207488-badge437/README.md)
 ![badge437](projects/207488-badge437/assets/0c8edb3a_7850131796132824154.jpg)
 
-> Custom BLE firmware & Web Bluetooth PWA for a 4.37" BWRY e-ink tag Hanshow Nebular Pro 437QN: 24 slides, 8 colors, NFC tap, OpenDisplay, OTA
+> badge437 turns a discarded 4.37-inch four-color electronic shelf label Hanshow Nebular Pro 437Q-N (480×176 pixels, Telink TLSR8258) into a wireless picture frame and e-paper badge controlled straight from Chrome or Edge over Web Bluetooth—no vendor gateway or app store needed. The custom firmware stores up to 24 compressed slides in flash, supports 4-color and 8-color dithering from an installable offline PWA control page, cycles slides on a timer or on an NFC phone tap, supports OpenDisplay direct writes, and handles Bluetooth OTA updates with automatic trial-and-rollback protection. Stage 1 requires a one-time wired flash using an RP2040 programmer bridge (backing up the tag's factory flash first); after that, every picture, setting, and firmware update runs wirelessly over Bluetooth. Released binaries, web console, tools, and documentation are free for personal, non-commercial use (source code for the firmware remains closed).
 
 - **ID**: `207488` | **Файлов**: 4 | **Медиа/ассетов**: 11 | **Логов**: 1 | [Оригинал на Hackaday.io](https://hackaday.io/project/207488)
 
 ### [pin16](projects/207441-pin16/README.md)
 ![pin16](projects/207441-pin16/assets/ae740161_7757581795640253505.jpg)
 
-> Custom Bluetooth firmware for Solum EL016Fxxxx/EL022Fxxxx e-paper tags: PWA, NFC control, optional OpenDisplay mode, BTHome beacon
+> Solum Newton e-paper tags (EL016F*,EL022F*) use a SL EFR32BG22 (Cortex-M33) with debug-protected factory firmware, and an SWD unlock wipes it for good. The only way to somewhat revive a dead tag is OpenEPaperLink, with an AP (ESP32-S3+C6) on IEEE 802.15.4 (Thread). I tried that: slow updates, one picture in memory, dropped connections. So I wrote my own firmware. A tag becomes standalone: a picture frame waking on an NFC tap, or a slideshow of about 30 slides, with an optional OpenDisplay mode and an optional BTHome v2 beacon. Everything runs from a web page in Chrome over Web Bluetooth, no app and no account, installable as a PWA. Images sit in flash, raw or LZ4-compressed, with a thumbnail read back, and a built-in converter maps any photo to the panel's four colors, with crop, zoom, rotation, color correction, and a choice of dithering. The first flash needs an SWD programmer, later updates travel over Bluetooth, gated behind a required NFC tap so no one nearby can reflash
 
 - **ID**: `207441` | **Файлов**: 0 | **Медиа/ассетов**: 8 | **Логов**: 0 | [Оригинал на Hackaday.io](https://hackaday.io/project/207441)
 

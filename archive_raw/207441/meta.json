@@ -21,80 +21,23 @@
       "url": "https://steanlab.github.io/pin16/"
     }
   ],
-  "tags": {
-    "total": 17,
-    "per_page": 17,
-    "last_page": 1,
-    "page": 1,
-    "tags": [
-      {
-        "id": 18,
-        "tag": "nfc"
-      },
-      {
-        "id": 23,
-        "tag": "hardware"
-      },
-      {
-        "id": 52,
-        "tag": "firmware"
-      },
-      {
-        "id": 106,
-        "tag": "bluetooth"
-      },
-      {
-        "id": 923,
-        "tag": "e-paper"
-      },
-      {
-        "id": 924,
-        "tag": "e-ink"
-      },
-      {
-        "id": 8833,
-        "tag": "ongoing project"
-      },
-      {
-        "id": 123847,
-        "tag": "cortex-m33"
-      },
-      {
-        "id": 146077,
-        "tag": "silicon-labs"
-      },
-      {
-        "id": 146078,
-        "tag": "efr32bg22"
-      },
-      {
-        "id": 146079,
-        "tag": "Solum EL016F5W4C"
-      },
-      {
-        "id": 146080,
-        "tag": "Solum EL022F5C4C"
-      },
-      {
-        "id": 146081,
-        "tag": "SOLUM"
-      },
-      {
-        "id": 146082,
-        "tag": "BTHOME"
-      },
-      {
-        "id": 146083,
-        "tag": "electronic-shelf-label"
-      },
-      {
-        "id": 146084,
-        "tag": "OPEN DISPLAY"
-      },
-      {
-        "id": 146085,
-        "tag": "Solum EL016F6W4A"
-      }
-    ]
-  }
+  "tags": [
+    "ongoing project",
+    "hardware",
+    "e-paper",
+    "e-ink",
+    "efr32bg22",
+    "silicon-labs",
+    "SOLUM",
+    "electronic-shelf-label",
+    "firmware",
+    "Solum EL016F5W4C",
+    "Solum EL022F5C4C",
+    "Solum EL016F6W4A",
+    "cortex-m33",
+    "bluetooth",
+    "nfc",
+    "OPEN DISPLAY",
+    "BTHOME"
+  ]
 }
