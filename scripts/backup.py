@@ -22,7 +22,7 @@ ENV_USERNAME = os.environ.get("HACKADAY_USERNAME", "").strip()
 MANUAL_PROJECT_IDS = os.environ.get("HACKADAY_PROJECT_IDS", "").strip()
 REPO = os.environ["REPO"]
 
-SCHEMA_VERSION = 8
+SCHEMA_VERSION = 9
 MAX_GIT_FILE_BYTES = 20 * 1024 * 1024
 
 STATE_FILE = Path("state/manifest.json")
@@ -41,6 +41,7 @@ NOISE_SELECTORS = (
     ".likes-list", ".share-box", ".join-project", ".follow-project", ".login-box",
     "#j-discussions-title", ".section-discussions", ".discussions",
     ".section-similar-projects", ".headline-menu", ".project-menu",
+    ".post-date", ".log-date", ".time-ago",
 )
 
 PROSE_UI_LINK_TEXTS = {
@@ -49,6 +50,8 @@ PROSE_UI_LINK_TEXTS = {
     "log in/sign up to comment", "become a member", "going up?",
     "yes, delete it", "cancel", "do not sell or share my personal information",
 }
+
+REL_TIME_RE = re.compile(r"^[•\s]*\d+\s+(?:second|minute|hour|day|week|month|year)s?\s+ago$", re.IGNORECASE)
 
 api_session = requests.Session()
 
@@ -310,6 +313,11 @@ def clean_soup(html: str, strip_prose_ui: bool = True) -> BeautifulSoup:
         src = img.get("src") or img.get("data-src") or ""
         if is_small_avatar_url(src):
             img.decompose()
+
+    # Убираем относительные метки времени ("• 4 days ago"), чтобы не вызывать ежедневных диффов
+    for el in soup.find_all(["span", "time", "small", "p", "div"]):
+        if not el.find(True) and REL_TIME_RE.match(el.get_text(" ", strip=True)):
+            el.decompose()
 
     for h in soup.find_all(["h1", "h2", "h3"]):
         htxt = h.get_text(" ", strip=True).lower()
@@ -576,7 +584,6 @@ def fetch_project_logs(pid: int, proj_web_url: str, pages: dict[str, str]) -> li
     if not logs_html:
         return []
 
-    # Собираем ссылки на логи со всех страниц пагинации /logs
     all_logs_pages = [logs_html]
     seen_page_nums = {"1"}
     soup_p1 = clean_soup(logs_html, strip_prose_ui=False)
@@ -611,15 +618,12 @@ def fetch_project_logs(pid: int, proj_web_url: str, pages: dict[str, str]) -> li
             lsoup = clean_soup(l_html)
             h1 = lsoup.select_one("h1, h2, .log-title")
             title = h1.get_text(" ", strip=True) if h1 else f"Log {idx}"
-            date_el = lsoup.select_one(".post-date, .log-date, time, .meta")
-            date_str = date_el.get_text(" ", strip=True) if date_el else ""
             body_el = (
                 lsoup.select_one(".post-content, .log-body, .section-log, .entry-content, .content-left, #content")
                 or lsoup.body
             )
             parsed_logs.append({
                 "title": title,
-                "date": date_str,
                 "url": l_url,
                 "body": str(body_el) if body_el else "",
             })
@@ -634,7 +638,7 @@ def fetch_project_logs(pid: int, proj_web_url: str, pages: dict[str, str]) -> li
         h = entry.select_one("h2, h3, .log-title")
         t = h.get_text(" ", strip=True) if h else f"Log {idx}"
         body_el = entry.select_one(".log-body, .post-content, .content") or entry
-        parsed_logs.append({"title": t, "date": "", "url": f"{proj_web_url}/logs", "body": str(body_el)})
+        parsed_logs.append({"title": t, "url": f"{proj_web_url}/logs", "body": str(body_el)})
 
     return parsed_logs
 
@@ -803,7 +807,6 @@ def main() -> None:
             print(f"[SKIP] Private project {pid}")
             continue
 
-        # Всегда проверяем живые вкладки проекта (v1 updated ненадёжен при добавлении файлов/логов)
         pages: dict[str, str] = {}
         if overview_html:
             pages["overview"] = overview_html
@@ -830,7 +833,6 @@ def main() -> None:
         proj_slug = f"{pid}-{slugify(proj_name)}"
         proj_dir = PROJECTS_DIR / proj_slug
 
-        # Если проект переименовали — убираем старую папку с прежним слагом
         prev_slug = manifest.get("projects", {}).get(str(pid), {}).get("slug")
         if prev_slug and prev_slug != proj_slug and (PROJECTS_DIR / prev_slug).exists():
             shutil.rmtree(PROJECTS_DIR / prev_slug)
@@ -855,15 +857,10 @@ def main() -> None:
         for name, html in pages.items():
             (raw_pages_dir / f"{name}.html").write_text(html, encoding="utf-8")
 
-        logs = v1_paginated(f"/projects/{pid}/logs", "logs") if project_json else []
-        if not logs:
-            logs = fetch_project_logs(pid, proj_web_url, pages)
-
-        components = v1_paginated(f"/projects/{pid}/components", "components") if project_json else []
-        if not components:
-            components = html_parsed["components_from_html"]
-
-        tags = v1_get(f"/projects/{pid}/tags") if project_json else html_parsed["tags"]
+        # Используем стабильный HTML-слой в приоритете, чтобы мигание v1 API не меняло формат файлов
+        logs = fetch_project_logs(pid, proj_web_url, pages)
+        components = html_parsed["components_from_html"]
+        tags = html_parsed["tags"]
         parsed_files = html_parsed["parsed_files"]
 
         if project_json:
@@ -892,7 +889,6 @@ def main() -> None:
                 if fitem.get("name"):
                     preferred_names[fitem["url"]] = fitem["name"]
 
-        cdn_urls.update(extract_cdn_from_fragment(proj_data.get("description") or ""))
         cdn_urls.update(extract_cdn_from_fragment(html_parsed["description"]))
         cdn_urls.update(extract_cdn_from_fragment(html_parsed["instructions_html"]))
         for l in logs:
@@ -937,8 +933,8 @@ def main() -> None:
             out_md = re.split(r"\n©\s*20\d{2}\s+Hackaday", out_md)[0].strip()
             return out_md
 
-        desc_html = proj_data.get("description") or html_parsed["description"] or ""
-        summary_text = proj_data.get("summary") or html_parsed["summary"] or ""
+        desc_html = html_parsed["description"] or proj_data.get("description") or ""
+        summary_text = html_parsed["summary"] or proj_data.get("summary") or ""
         cover_local = url_map.get(cover_url, "")
 
         readme_lines = [
@@ -991,9 +987,7 @@ def main() -> None:
                 l_title = log.get("title") or f"log-{idx}"
                 fname = f"{idx:03d}-{slugify(l_title)}.md"
                 readme_lines.append(f"- [{l_title}](logs/{fname})")
-                l_date = log.get("date", "")
-                header_meta = f"*Дата*: `{l_date}`\n\n" if l_date else ""
-                body_md = f"[← К проекту](../README.md)\n\n# {l_title}\n\n{header_meta}" + localize_and_md(log.get("body") or "", prefix="../")
+                body_md = f"[← К проекту](../README.md)\n\n# {l_title}\n\n" + localize_and_md(log.get("body") or "", prefix="../")
                 (logs_dir / fname).write_text(body_md, encoding="utf-8")
 
         (proj_dir / "README.md").write_text("\n".join(readme_lines), encoding="utf-8")
