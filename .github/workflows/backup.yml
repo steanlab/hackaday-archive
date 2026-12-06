@@ -53,6 +53,8 @@ jobs:
           if git diff --staged --quiet; then
             echo "Контент проектов не изменился — коммит не требуется."
           else
+            echo "=== Изменились файлы в projects/ / index.md ==="
+            git diff --staged --stat
             git add -A archive_raw state
             git commit -m "chore(backup): sync hackaday.io projects ($(date -u +'%Y-%m-%d'))"
             git push
