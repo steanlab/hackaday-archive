@@ -49,10 +49,11 @@ jobs:
           mkdir -p projects state archive_raw
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add -A projects state archive_raw index.md
+          git add -A projects index.md
           if git diff --staged --quiet; then
-            echo "Изменений нет — коммит не требуется."
+            echo "Контент проектов не изменился — коммит не требуется."
           else
+            git add -A archive_raw state
             git commit -m "chore(backup): sync hackaday.io projects ($(date -u +'%Y-%m-%d'))"
             git push
           fi
