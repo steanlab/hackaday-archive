@@ -55,6 +55,7 @@ jobs:
           else
             echo "=== Изменились файлы в projects/ / index.md ==="
             git diff --staged --stat
+            git diff --staged -- "*.md"
             git add -A archive_raw state
             git commit -m "chore(backup): sync hackaday.io projects ($(date -u +'%Y-%m-%d'))"
             git push
