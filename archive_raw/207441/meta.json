@@ -21,5 +21,23 @@
       "url": "https://steanlab.github.io/pin16/"
     }
   ],
-  "tags": null
+  "tags": [
+    "ongoing project",
+    "hardware",
+    "e-paper",
+    "e-ink",
+    "efr32bg22",
+    "silicon-labs",
+    "SOLUM",
+    "electronic-shelf-label",
+    "firmware",
+    "Solum EL016F5W4C",
+    "Solum EL022F5C4C",
+    "Solum EL016F6W4A",
+    "cortex-m33",
+    "bluetooth",
+    "nfc",
+    "OPEN DISPLAY",
+    "BTHOME"
+  ]
 }

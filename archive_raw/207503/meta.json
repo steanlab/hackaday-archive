@@ -9,5 +9,19 @@
       "url": "https://www.reddit.com/r/Esphome/comments/1yaa0mv/open_esphome_firmware_for_the_yeelight_w4l/"
     }
   ],
-  "tags": null
+  "tags": [
+    "hardware",
+    "ongoing project",
+    "ESP32",
+    "ESPHOME",
+    "Yeelight",
+    "smart bulb",
+    "home assistant",
+    "reverse engineering",
+    "firmware",
+    "circadian lighting",
+    "led",
+    "ble",
+    "wifi"
+  ]
 }
