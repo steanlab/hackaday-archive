@@ -27,7 +27,6 @@ For [pin16](https://hackaday.io/project/207441)
 Custom Bluetooth firmware for Solum EL016Fxxxx/EL022Fxxxx e-paper tags: PWA, NFC control, optional OpenDisplay mode, BTHome beacon
 
 [Siarhei Besarab](https://hackaday.io/steanlab)
-•11/25/2026 at 21:25
 
 I turned a Solum 1.6-inch e-paper price tag into a Bluetooth photo badge with firmware of my own: slides upload from a web page, a coin cell keeps it alive, and the original radio protocol is gone.
 
@@ -120,10 +119,10 @@ If you have a similar tag with a different panel, flash the diagnostic build and
 
 ## Gallery
 
-![](./assets/d3fc37cf_7757581795640253505.jpg)
-![](./assets/bfcdcf87_4423291795640365587.jpg)
-![](./assets/72228d6f_6171761795640533734.jpg)
-![](./assets/37cd3416_5601781795640317682.jpg)
-![](./assets/95d81a97_8921241795640474160.jpg)
-![](./assets/5ed6e6f0_7945531795640260548.jpg)
 ![](./assets/c5b9c4c6_2714871796044603616.jpg)
+![](./assets/bfcdcf87_4423291795640365587.jpg)
+![](./assets/37cd3416_5601781795640317682.jpg)
+![](./assets/72228d6f_6171761795640533734.jpg)
+![](./assets/d3fc37cf_7757581795640253505.jpg)
+![](./assets/5ed6e6f0_7945531795640260548.jpg)
+![](./assets/95d81a97_8921241795640474160.jpg)

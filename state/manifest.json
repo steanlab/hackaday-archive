@@ -1,7 +1,7 @@
 {
   "projects": {
     "207483": {
-      "schema_version": 10,
+      "schema_version": 11,
       "name": "Zbee154",
       "summary": "ZBee154 turns surplus retail Hanshow Nebular 154 electronic shelf labels (Pro 154Q-N, Plus 154Q-N, and 154R-N) into open, cloud-free Zigbee 3.0 sleepy end devices for Home Assistant. Built on pvvx/ZigbeeTLc for the Telink TLSR8359 SoC and its 1.54\" 200×200 four-color (BWRY) e-paper panel, the firmware supports five built-in layouts (classic, sensor, alert, qr, chart), dark mode, 24 pixel-art icons, multilingual UTF-8 proportional fonts, an on-device QR code generator, and sparkline charts—streamed row by row with no framebuffer in retention RAM. Standard Zigbee clusters handle battery reporting, Identify, Poll Control, OTA updates, and an outgoing On/Off Toggle command when you tap the tag with an NFC phone. Verified on live hardware with Zigbee2MQTT 2.x and Home Assistant, with ready-to-use Blueprints and a ZHA custom quirk included.",
       "cover_path": "./assets/459be369_7181191796397025526.jpg",
@@ -12,7 +12,7 @@
       "logs_count": 0
     },
     "207488": {
-      "schema_version": 10,
+      "schema_version": 11,
       "name": "badge437",
       "summary": "badge437 turns a discarded 4.37-inch four-color electronic shelf label Hanshow Nebular Pro 437Q-N (480×176 pixels, Telink TLSR8258) into a wireless picture frame and e-paper badge controlled straight from Chrome or Edge over Web Bluetooth—no vendor gateway or app store needed. The custom firmware stores up to 24 compressed slides in flash, supports 4-color and 8-color dithering from an installable offline PWA control page, cycles slides on a timer or on an NFC phone tap, supports OpenDisplay direct writes, and handles Bluetooth OTA updates with automatic trial-and-rollback protection. Stage 1 requires a one-time wired flash using an RP2040 programmer bridge (backing up the tag's factory flash first); after that, every picture, setting, and firmware update runs wirelessly over Bluetooth. Released binaries, web console, tools, and documentation are free for personal, non-commercial use (source code for the firmware remains closed).",
       "cover_path": "./assets/46f072e1_7850131796132824154.jpg",
@@ -23,22 +23,22 @@
       "logs_count": 1
     },
     "207441": {
-      "schema_version": 10,
+      "schema_version": 11,
       "name": "pin16",
       "summary": "Solum Newton e-paper tags (EL016F*,EL022F*) use a SL EFR32BG22 (Cortex-M33) with debug-protected factory firmware, and an SWD unlock wipes it for good. The only way to somewhat revive a dead tag is OpenEPaperLink, with an AP (ESP32-S3+C6) on IEEE 802.15.4 (Thread). I tried that: slow updates, one picture in memory, dropped connections. So I wrote my own firmware. A tag becomes standalone: a picture frame waking on an NFC tap, or a slideshow of about 30 slides, with an optional OpenDisplay mode and an optional BTHome v2 beacon. Everything runs from a web page in Chrome over Web Bluetooth, no app and no account, installable as a PWA. Images sit in flash, raw or LZ4-compressed, with a thumbnail read back, and a built-in converter maps any photo to the panel's four colors, with crop, zoom, rotation, color correction, and a choice of dithering. The first flash needs an SWD programmer, later updates travel over Bluetooth, gated behind a required NFC tap so no one nearby can reflash",
       "cover_path": "./assets/d3fc37cf_7757581795640253505.jpg",
-      "updated": "",
+      "updated": "1796060273",
       "slug": "207441-pin16",
       "files_count": 0,
       "assets_count": 7,
       "logs_count": 0
     },
     "207503": {
-      "schema_version": 10,
+      "schema_version": 11,
       "name": "Moonlight: ESPHome Firmware for Yeelight W4L",
       "summary": "Cloud-free ESPHome firmware for the Yeelight Smart LED Bulb W4L Multicolor (YLQPD-0011, ESP-WROOM-32D, 4 MB flash). Teardown & quirks: Dumping stock flash/eFuses revealed a single-core ESP32 (DISABLE_APP_CPU) with an invalid factory MAC CRC8 in eFuse, requiring unicore mode and MAC CRC bypass in ESP-IDF 5.x. Bottom-side UART pads give wire access without desoldering. Warning: non-isolated mains PSU, flash at 3.3 V only. Features: A custom w4l_light component replicates Yeelight's extracted 14-point CCT curve (2700-6500 K), 3x3 CIE XYZ matrix, PWM floors, and a raw 468 nm blue bypass. Works standalone (web UI) or with Home Assistant: circadian adaptive light (solar + passive BLE Mi Flora lux), wind-down, 3 schedules, sunrise alarm, quick mains power-cycle gestures, encrypted UDP leader/follower sync, and an RTC event log. Drives 5 PWM channels (12-bit, 5 kHz) on GPIO19/21/23/26/27, leaves ~140 KB free heap, and builds factory/OTA images via GitHub Actions.",
       "cover_path": "./assets/7b44e2cb_5052111796141587571.jpg",
-      "updated": "1796420771",
+      "updated": "",
       "slug": "207503-moonlight-esphome-firmware-for-yeelight-w4l",
       "files_count": 10,
       "assets_count": 13,

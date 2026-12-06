@@ -27,7 +27,6 @@ For [Zbee154](https://hackaday.io/project/207483)
 Open Zigbee 3.0 firmware for Hanshow Nebular 154 e-paper tags: 5 layouts, on-device QR/charts, NFC toggle, OTA, Z2M & Home Assistant
 
 [Siarhei Besarab](https://hackaday.io/steanlab)
-•
 
 I turned discarded 1.54-inch Hanshow Nebular retail price tags into open, cloud-free Zigbee 3.0 smart-home displays for Home Assistant—complete with five built-in layouts, on-device QR codes and sparkline charts, multilingual UTF-8 fonts, RGB LED alerts, OTA updates, and phone-tap NFC triggers.
 
@@ -91,9 +90,9 @@ Tested live against Home Assistant and Zigbee2MQTT 2.x using an ESP32-C6 coordin
 
 ## Gallery
 
+![](./assets/6be74d19_2426391796048001101.jpg)
+![](./assets/ac09da77_3116071796048025672.jpg)
 ![](./assets/2007f405_431631796047992867.jpg)
+![](./assets/c1bb4d34_598331796398574063.jpg)
 ![](./assets/6033525d_7105181796047982603.jpg)
 ![](./assets/459be369_7181191796397025526.jpg)
-![](./assets/ac09da77_3116071796048025672.jpg)
-![](./assets/6be74d19_2426391796048001101.jpg)
-![](./assets/c1bb4d34_598331796398574063.jpg)
