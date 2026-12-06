@@ -22,7 +22,7 @@ ENV_USERNAME = os.environ.get("HACKADAY_USERNAME", "").strip()
 MANUAL_PROJECT_IDS = os.environ.get("HACKADAY_PROJECT_IDS", "").strip()
 REPO = os.environ["REPO"]
 
-SCHEMA_VERSION = 10
+SCHEMA_VERSION = 11
 MAX_GIT_FILE_BYTES = 20 * 1024 * 1024
 
 STATE_FILE = Path("state/manifest.json")
@@ -41,7 +41,7 @@ NOISE_SELECTORS = (
     ".likes-list", ".share-box", ".join-project", ".follow-project", ".login-box",
     "#j-discussions-title", ".section-discussions", ".discussions",
     ".section-similar-projects", ".headline-menu", ".project-menu",
-    ".post-date", ".log-date", ".time-ago",
+    ".post-date", ".log-date", ".time-ago", ".time-card", ".bull",
 )
 
 PROSE_UI_LINK_TEXTS = {
@@ -51,7 +51,12 @@ PROSE_UI_LINK_TEXTS = {
     "yes, delete it", "cancel", "do not sell or share my personal information",
 }
 
-REL_TIME_RE = re.compile(r"^[•\s]*\d+\s+(?:second|minute|hour|day|week|month|year)s?\s+ago$", re.IGNORECASE)
+REL_TIME_RE = re.compile(
+    r"^[•\s]*(?:\d+\s+(?:second|minute|hour|day|week|month|year)s?\s+ago"
+    r"|\d+\s*(?:秒|分钟|小时|天|周|个月|年)前"
+    r"|\d+\s*(?:秒|分|時間|日|週間|か月|年)前)?$",
+    re.IGNORECASE,
+)
 
 api_session = requests.Session()
 
@@ -158,7 +163,6 @@ def normalize_cdn_url(url: str) -> str:
 
 
 def canonical_cdn_url(url: str) -> str:
-    """Схлопывает /images/resize/WxH/<file> в /images/<file> для защиты от дублей."""
     u = normalize_cdn_url(url)
     return re.sub(r"/images/resize/\d+x\d+/", "/images/", u)
 
@@ -168,7 +172,6 @@ def download_asset(url: str, proj_dir: Path, project_id: int, assets_cache: dict
     cache_key = f"{project_id}:{url}"
     cached = assets_cache.get(cache_key)
 
-    # Если этот URL уже скачан и файл лежит на месте — НЕ перекачиваем (защита от пережатия Cloudflare!)
     if cached:
         if cached.get("storage") == "github_release":
             if preferred_name and cached.get("name") != preferred_name:
@@ -491,16 +494,12 @@ def extract_cdn_from_fragment(html_fragment: str) -> set[str]:
 
 
 def extract_gallery_images(gallery_html: str, overview_html: str) -> list[str]:
-    urls: list[str] = []
-    seen: set[str] = set()
+    urls: set[str] = set()
 
     def add_u(u: str) -> None:
         u = normalize_cdn_url(u)
         if "cdn.hackaday.io/images/" in u and not is_small_avatar_url(u):
-            orig = canonical_cdn_url(u)
-            if orig not in seen:
-                seen.add(orig)
-                urls.append(orig)
+            urls.add(canonical_cdn_url(u))
 
     if gallery_html:
         gsoup = clean_soup(gallery_html)
@@ -519,7 +518,8 @@ def extract_gallery_images(gallery_html: str, overview_html: str) -> list[str]:
                 for u in extract_cdn_from_fragment(str(g)):
                     add_u(u)
 
-    return urls
+    # Строгая сортировка чтобы порядок в ## Gallery никогда не прыгал между запусками!
+    return sorted(urls)
 
 
 def find_cdn_in_element_tree(node) -> str | None:
@@ -936,7 +936,6 @@ def main() -> None:
                     url_map[url] = meta["release_url"]
                     large_files.append(meta)
 
-        # Удаляем из assets/ только те файлы, которых больше нет на Hackaday (включая старые дубли)
         if assets_dir.exists():
             for existing_f in assets_dir.iterdir():
                 if existing_f.is_file() and existing_f.name not in active_asset_paths:
