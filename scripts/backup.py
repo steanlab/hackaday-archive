@@ -22,7 +22,7 @@ ENV_USERNAME = os.environ.get("HACKADAY_USERNAME", "").strip()
 MANUAL_PROJECT_IDS = os.environ.get("HACKADAY_PROJECT_IDS", "").strip()
 REPO = os.environ["REPO"]
 
-SCHEMA_VERSION = 9
+SCHEMA_VERSION = 10
 MAX_GIT_FILE_BYTES = 20 * 1024 * 1024
 
 STATE_FILE = Path("state/manifest.json")
@@ -58,8 +58,11 @@ api_session = requests.Session()
 
 def load_manifest() -> dict:
     if STATE_FILE.exists():
-        return json.loads(STATE_FILE.read_text(encoding="utf-8"))
-    return {"projects": {}}
+        data = json.loads(STATE_FILE.read_text(encoding="utf-8"))
+        data.setdefault("projects", {})
+        data.setdefault("assets_cache", {})
+        return data
+    return {"projects": {}, "assets_cache": {}}
 
 
 def save_manifest(manifest: dict) -> None:
@@ -85,23 +88,6 @@ def v1_get(path: str, params: dict | None = None):
         except Exception:
             time.sleep(1)
     return None
-
-
-def v1_paginated(path: str, list_key: str) -> list:
-    items = []
-    page = 1
-    while True:
-        data = v1_get(path, params={"page": page, "per_page": 50})
-        if not data:
-            break
-        batch = data if isinstance(data, list) else data.get(list_key) or data.get("data") or []
-        if not batch:
-            break
-        items.extend(batch)
-        if len(batch) < 50:
-            break
-        page += 1
-    return items
 
 
 def fetch_html(url: str) -> str | None:
@@ -171,9 +157,29 @@ def normalize_cdn_url(url: str) -> str:
     return url.split("?")[0].strip()
 
 
-def download_asset(url: str, target_dir: Path, project_id: int, preferred_name: str | None = None) -> dict | None:
+def canonical_cdn_url(url: str) -> str:
+    """Схлопывает /images/resize/WxH/<file> в /images/<file> для защиты от дублей."""
+    u = normalize_cdn_url(url)
+    return re.sub(r"/images/resize/\d+x\d+/", "/images/", u)
+
+
+def download_asset(url: str, proj_dir: Path, project_id: int, assets_cache: dict, preferred_name: str | None = None) -> dict | None:
+    url = normalize_cdn_url(url)
+    cache_key = f"{project_id}:{url}"
+    cached = assets_cache.get(cache_key)
+
+    # Если этот URL уже скачан и файл лежит на месте — НЕ перекачиваем (защита от пережатия Cloudflare!)
+    if cached:
+        if cached.get("storage") == "github_release":
+            if preferred_name and cached.get("name") != preferred_name:
+                cached["name"] = preferred_name
+            return cached
+        if cached.get("storage") == "git" and (proj_dir / cached["path"]).exists():
+            if preferred_name and cached.get("name") != preferred_name:
+                cached["name"] = preferred_name
+            return cached
+
     try:
-        url = normalize_cdn_url(url)
         req_url = url.replace(" ", "%20")
         candidate_urls = [req_url]
         orig_url = re.sub(r"/images/resize/\d+x\d+/", "/images/", req_url)
@@ -183,7 +189,12 @@ def download_asset(url: str, target_dir: Path, project_id: int, preferred_name: 
         r = None
         used_url = req_url
         for cand in candidate_urls:
-            resp = cf_requests.get(cand, impersonate="chrome", timeout=60)
+            resp = cf_requests.get(
+                cand,
+                impersonate="chrome",
+                headers={"Accept-Language": "en-US,en;q=0.9"},
+                timeout=60,
+            )
             if resp.status_code == 200 and len(resp.content) > 0:
                 r = resp
                 used_url = cand
@@ -205,13 +216,14 @@ def download_asset(url: str, target_dir: Path, project_id: int, preferred_name: 
             safe_name = f"{safe_name}{ext}"
 
         filename = f"{url_hash}_{safe_name}"
+        assets_dir = proj_dir / "assets"
 
         if len(content) <= MAX_GIT_FILE_BYTES:
-            target_dir.mkdir(parents=True, exist_ok=True)
-            out = target_dir / filename
+            assets_dir.mkdir(parents=True, exist_ok=True)
+            out = assets_dir / filename
             if not out.exists() or sha256_bytes(out.read_bytes()) != file_hash:
                 out.write_bytes(content)
-            return {
+            meta = {
                 "url": url,
                 "downloaded_from": used_url,
                 "storage": "git",
@@ -225,7 +237,7 @@ def download_asset(url: str, target_dir: Path, project_id: int, preferred_name: 
             tmp.write_bytes(content)
             release_url = upload_to_release(f"assets-project-{project_id}", tmp)
             tmp.unlink(missing_ok=True)
-            return {
+            meta = {
                 "url": url,
                 "downloaded_from": used_url,
                 "storage": "github_release",
@@ -234,6 +246,9 @@ def download_asset(url: str, target_dir: Path, project_id: int, preferred_name: 
                 "sha256": file_hash,
                 "size": len(content),
             }
+
+        assets_cache[cache_key] = meta
+        return meta
     except Exception as exc:
         print(f"[WARN] Asset download failed {url}: {exc}")
         return None
@@ -319,7 +334,6 @@ def clean_soup(html: str, strip_prose_ui: bool = True) -> BeautifulSoup:
         if is_small_avatar_url(src):
             img.decompose()
 
-    # Убираем относительные метки времени ("• 4 days ago"), чтобы не вызывать ежедневных диффов
     for el in soup.find_all(["span", "time", "small", "p", "div"]):
         if not el.find(True) and REL_TIME_RE.match(el.get_text(" ", strip=True)):
             el.decompose()
@@ -457,16 +471,18 @@ def extract_cdn_from_fragment(html_fragment: str) -> set[str]:
         for attr in ("data-src", "data-full", "data-large", "src"):
             src = normalize_cdn_url(img.get(attr, ""))
             if "cdn.hackaday.io/" in src and not is_small_avatar_url(src):
-                urls.add(src)
+                urls.add(canonical_cdn_url(src))
     for a in soup.find_all("a", href=True):
         href = normalize_cdn_url(a["href"])
-        if "cdn.hackaday.io/files/" in href or ("cdn.hackaday.io/images/" in href and not is_small_avatar_url(href)):
+        if "cdn.hackaday.io/files/" in href:
             urls.add(href)
+        elif "cdn.hackaday.io/images/" in href and not is_small_avatar_url(href):
+            urls.add(canonical_cdn_url(href))
     for el in soup.find_all(style=True):
         for bg in re.findall(r"url\(['\"]?(https?://cdn\.hackaday\.io/[^)'\"]+)", el["style"]):
             u = normalize_cdn_url(bg)
             if not is_small_avatar_url(u):
-                urls.add(u)
+                urls.add(canonical_cdn_url(u))
     for src_el in soup.find_all("source", src=True):
         s = normalize_cdn_url(src_el["src"])
         if "cdn.hackaday.io/" in s:
@@ -481,10 +497,10 @@ def extract_gallery_images(gallery_html: str, overview_html: str) -> list[str]:
     def add_u(u: str) -> None:
         u = normalize_cdn_url(u)
         if "cdn.hackaday.io/images/" in u and not is_small_avatar_url(u):
-            orig = re.sub(r"/images/resize/\d+x\d+/", "/images/", u)
+            orig = canonical_cdn_url(u)
             if orig not in seen:
                 seen.add(orig)
-                urls.append(u)
+                urls.append(orig)
 
     if gallery_html:
         gsoup = clean_soup(gallery_html)
@@ -517,12 +533,12 @@ def find_cdn_in_element_tree(node) -> str | None:
                 if v_clean.startswith(("http://cdn.hackaday.io/", "https://cdn.hackaday.io/", "//cdn.hackaday.io/")):
                     u = normalize_cdn_url(v_clean)
                     if not is_small_avatar_url(u):
-                        return u
+                        return canonical_cdn_url(u) if "/images/" in u else u
                 m = re.search(r"https?://cdn\.hackaday\.io/[^\"'<>)]+", v_clean)
                 if m:
                     u = normalize_cdn_url(m.group(0))
                     if not is_small_avatar_url(u):
-                        return u
+                        return canonical_cdn_url(u) if "/images/" in u else u
     return None
 
 
@@ -691,7 +707,7 @@ def parse_html_project(pid: int, pages: dict[str, str], base_url: str) -> dict:
         else (summary_el.get_text(strip=True) if summary_el else "")
     )
     og_img_el = raw_soup.select_one("meta[property='og:image']")
-    cover_url = normalize_cdn_url(og_img_el.get("content", "")) if og_img_el else ""
+    cover_url = canonical_cdn_url(og_img_el.get("content", "")) if og_img_el else ""
 
     sidebar_links, tags, _ = extract_sidebar_meta(overview)
 
@@ -768,6 +784,7 @@ def generate_root_index(manifest: dict, username: str) -> None:
 
 def main() -> None:
     manifest = load_manifest()
+    assets_cache = manifest.setdefault("assets_cache", {})
 
     if "37" in manifest.get("projects", {}):
         slug_37 = manifest["projects"].pop("37").get("slug", "")
@@ -845,8 +862,6 @@ def main() -> None:
         print(f"[SYNC] Checking project {pid}: {proj_name}")
 
         assets_dir = proj_dir / "assets"
-        if assets_dir.exists():
-            shutil.rmtree(assets_dir)
         logs_dir = proj_dir / "logs"
         if logs_dir.exists():
             shutil.rmtree(logs_dir)
@@ -862,7 +877,6 @@ def main() -> None:
         for name, html in pages.items():
             (raw_pages_dir / f"{name}.html").write_text(html, encoding="utf-8")
 
-        # Используем стабильный HTML-слой в приоритете, чтобы мигание v1 API не меняло формат файлов
         logs = fetch_project_logs(pid, proj_web_url, pages)
         components = html_parsed["components_from_html"]
         tags = html_parsed["tags"]
@@ -881,7 +895,7 @@ def main() -> None:
         preferred_names: dict[str, str] = {}
         cdn_urls: set[str] = set()
 
-        cover_url = html_parsed.get("cover_url") or normalize_cdn_url(proj_data.get("image_url") or "")
+        cover_url = html_parsed.get("cover_url") or canonical_cdn_url(proj_data.get("image_url") or "")
         if "cdn.hackaday.io/" in cover_url and not is_small_avatar_url(cover_url):
             cdn_urls.add(cover_url)
 
@@ -909,15 +923,24 @@ def main() -> None:
         url_map: dict[str, str] = {}
         downloaded_meta: dict[str, dict] = {}
         large_files: list[dict] = []
+        active_asset_paths: set[str] = set()
+
         for url in sorted(cdn_urls):
-            meta = download_asset(url, assets_dir, pid, preferred_name=preferred_names.get(url))
+            meta = download_asset(url, proj_dir, pid, assets_cache, preferred_name=preferred_names.get(url))
             if meta:
                 downloaded_meta[url] = meta
                 if meta["storage"] == "git":
                     url_map[url] = f"./{meta['path']}"
+                    active_asset_paths.add(Path(meta["path"]).name)
                 else:
                     url_map[url] = meta["release_url"]
                     large_files.append(meta)
+
+        # Удаляем из assets/ только те файлы, которых больше нет на Hackaday (включая старые дубли)
+        if assets_dir.exists():
+            for existing_f in assets_dir.iterdir():
+                if existing_f.is_file() and existing_f.name not in active_asset_paths:
+                    existing_f.unlink()
 
         large_json_path = proj_dir / "large_files.json"
         if large_files:
