@@ -7,7 +7,6 @@ import re
 import shutil
 import subprocess
 import time
-from datetime import datetime, timezone
 from pathlib import Path
 from urllib.parse import parse_qs, urlparse
 
@@ -21,10 +20,9 @@ API_KEY = os.environ["HACKADAY_API_KEY"].strip()
 USER_ID = str(os.environ["HACKADAY_USER_ID"]).strip()
 ENV_USERNAME = os.environ.get("HACKADAY_USERNAME", "").strip()
 MANUAL_PROJECT_IDS = os.environ.get("HACKADAY_PROJECT_IDS", "").strip()
-FORCE_RESYNC = os.environ.get("FORCE_RESYNC", "false").lower() == "true"
 REPO = os.environ["REPO"]
 
-SCHEMA_VERSION = 7
+SCHEMA_VERSION = 8
 MAX_GIT_FILE_BYTES = 20 * 1024 * 1024
 
 STATE_FILE = Path("state/manifest.json")
@@ -110,7 +108,7 @@ def fetch_html(url: str) -> str | None:
         if "<title>" in r.text:
             title = r.text.split("<title>")[1].split("</title>")[0].strip()
         if r.status_code == 200 and "Just a moment..." not in r.text and "Log In | Hackaday.io" not in title:
-            time.sleep(0.6)
+            time.sleep(0.5)
             return r.text
         print(f"[WARN] HTML {url} -> HTTP {r.status_code}, title={title!r}")
     except Exception as exc:
@@ -233,10 +231,9 @@ def download_asset(url: str, target_dir: Path, project_id: int, preferred_name: 
         return None
 
 
-def discover_project_urls(username: str, profile_url: str) -> tuple[dict[int, str], set[int], bool]:
+def discover_project_urls(username: str, profile_url: str) -> tuple[dict[int, str], set[int]]:
     discovered: dict[int, str] = {}
     manual_set: set[int] = set()
-    from_projects_tab = False
 
     if MANUAL_PROJECT_IDS:
         for part in re.split(r"[,\s]+", MANUAL_PROJECT_IDS):
@@ -256,7 +253,6 @@ def discover_project_urls(username: str, profile_url: str) -> tuple[dict[int, st
         if not html:
             continue
         soup = BeautifulSoup(html, "html.parser")
-        # Убираем глобальную навигацию/футер до поиска ссылок, чтобы не цеплять /project/37 (Feedback)
         for sel in ("header", "footer", "nav", ".footer", "#footer"):
             for el in soup.select(sel):
                 el.decompose()
@@ -275,10 +271,9 @@ def discover_project_urls(username: str, profile_url: str) -> tuple[dict[int, st
                     found_on_page += 1
         print(f"[INFO] Scanned {page_url} -> found {found_on_page} project link(s)")
         if "/projects/hacker/" in page_url and found_on_page > 0:
-            from_projects_tab = True
             break
 
-    return discovered, manual_set, from_projects_tab
+    return discovered, manual_set
 
 
 def is_owned_by_user(
@@ -344,7 +339,6 @@ def clean_soup(html: str, strip_prose_ui: bool = True) -> BeautifulSoup:
 
 
 def replace_iframes_with_links(html_text: str) -> str:
-    """Превращает встроенные <iframe> (Vimeo, YouTube и др.) в кликабельные ссылки до вызова markdownify."""
     if not html_text or "<iframe" not in html_text.lower():
         return html_text
     soup = BeautifulSoup(html_text, "html.parser")
@@ -359,7 +353,6 @@ def replace_iframes_with_links(html_text: str) -> str:
         target_url = src
         label = f"🎬 Embedded video ({src})"
 
-        # Vimeo: https://player.vimeo.com/video/12345?h=hash -> https://vimeo.com/12345(/hash)
         vm = re.search(r"player\.vimeo\.com/video/(\d+)", src)
         if vm:
             vid = vm.group(1)
@@ -368,7 +361,6 @@ def replace_iframes_with_links(html_text: str) -> str:
             target_url = f"https://vimeo.com/{vid}/{h_param}" if h_param else f"https://vimeo.com/{vid}"
             label = f"🎬 Watch video on Vimeo ({target_url})"
         else:
-            # YouTube: https://www.youtube.com/embed/VIDEO_ID
             ym = re.search(r"(?:youtube\.com|youtube-nocookie\.com)/embed/([a-zA-Z0-9_-]+)", src)
             if ym:
                 target_url = f"https://www.youtube.com/watch?v={ym.group(1)}"
@@ -584,18 +576,30 @@ def fetch_project_logs(pid: int, proj_web_url: str, pages: dict[str, str]) -> li
     if not logs_html:
         return []
 
-    soup = clean_soup(logs_html)
+    # Собираем ссылки на логи со всех страниц пагинации /logs
+    all_logs_pages = [logs_html]
+    seen_page_nums = {"1"}
+    soup_p1 = clean_soup(logs_html, strip_prose_ui=False)
+    for a in soup_p1.find_all("a", href=True):
+        m_p = re.search(rf"/project/{pid}(?:-[^/]+)?/logs(?:/page/|\?page=)(\d+)", a["href"])
+        if m_p and m_p.group(1) not in seen_page_nums and int(m_p.group(1)) <= 20:
+            seen_page_nums.add(m_p.group(1))
+            extra_html = fetch_html(a["href"])
+            if extra_html:
+                all_logs_pages.append(extra_html)
+
     log_links: list[str] = []
     seen_ids: set[str] = set()
-
-    for a in soup.find_all("a", href=True):
-        href = a["href"].split("?")[0].split("#")[0]
-        m = re.search(rf"https?://hackaday\.io/project/{pid}(?:-[^/]+)?/log/(\d+)(?:-[^/]+)?", href)
-        if m:
-            lid = m.group(1)
-            if lid not in seen_ids:
-                seen_ids.add(lid)
-                log_links.append(href)
+    for p_html in all_logs_pages:
+        soup = clean_soup(p_html)
+        for a in soup.find_all("a", href=True):
+            href = a["href"].split("?")[0].split("#")[0]
+            m = re.search(rf"https?://hackaday\.io/project/{pid}(?:-[^/]+)?/log/(\d+)(?:-[^/]+)?", href)
+            if m:
+                lid = m.group(1)
+                if lid not in seen_ids:
+                    seen_ids.add(lid)
+                    log_links.append(href)
 
     parsed_logs: list[dict] = []
     if log_links:
@@ -721,7 +725,7 @@ def generate_root_index(manifest: dict, username: str) -> None:
         f"# Hackaday.io Archive (`{username}`)",
         "",
         f"Автоматический архив публичных проектов профиля [hackaday.io/{username}](https://hackaday.io/{username}).",
-        f"Последняя синхронизация: `{datetime.now(timezone.utc).strftime('%Y-%m-%d %H:%M UTC')}`.",
+        "Синхронизируется автоматически раз в сутки через GitHub Actions.",
         "",
         "---",
         "",
@@ -756,7 +760,6 @@ def generate_root_index(manifest: dict, username: str) -> None:
 def main() -> None:
     manifest = load_manifest()
 
-    # Очищаем случайно попавший проект 37 (Feedback - Hackaday.io)
     if "37" in manifest.get("projects", {}):
         slug_37 = manifest["projects"].pop("37").get("slug", "")
         if slug_37 and (PROJECTS_DIR / slug_37).exists():
@@ -777,7 +780,7 @@ def main() -> None:
     profile_url = user_info.get("url") or (f"https://hackaday.io/{username}" if username else "")
     print(f"[INFO] User: username={username!r}, id={USER_ID}, profile_url={profile_url!r}")
 
-    discovered, manual_set, _ = discover_project_urls(username, profile_url)
+    discovered, manual_set = discover_project_urls(username, profile_url)
     print(f"[INFO] Candidate project IDs ({len(discovered)}): {list(discovered.keys())}")
 
     if not discovered:
@@ -800,20 +803,7 @@ def main() -> None:
             print(f"[SKIP] Private project {pid}")
             continue
 
-        updated_marker = str(proj_data_tmp.get("updated") or "")
-        prev_entry = manifest["projects"].get(str(pid), {})
-        proj_slug_prev = prev_entry.get("slug")
-        if (
-            not FORCE_RESYNC
-            and prev_entry.get("schema_version") == SCHEMA_VERSION
-            and updated_marker
-            and prev_entry.get("updated") == updated_marker
-            and proj_slug_prev
-            and (PROJECTS_DIR / proj_slug_prev).exists()
-        ):
-            print(f"[SKIP] Project {pid} unchanged.")
-            continue
-
+        # Всегда проверяем живые вкладки проекта (v1 updated ненадёжен при добавлении файлов/логов)
         pages: dict[str, str] = {}
         if overview_html:
             pages["overview"] = overview_html
@@ -840,18 +830,25 @@ def main() -> None:
         proj_slug = f"{pid}-{slugify(proj_name)}"
         proj_dir = PROJECTS_DIR / proj_slug
 
-        print(f"[SYNC] Backing up project {pid}: {proj_name}")
+        # Если проект переименовали — убираем старую папку с прежним слагом
+        prev_slug = manifest.get("projects", {}).get(str(pid), {}).get("slug")
+        if prev_slug and prev_slug != proj_slug and (PROJECTS_DIR / prev_slug).exists():
+            shutil.rmtree(PROJECTS_DIR / prev_slug)
+
+        print(f"[SYNC] Checking project {pid}: {proj_name}")
 
         assets_dir = proj_dir / "assets"
         if assets_dir.exists():
             shutil.rmtree(assets_dir)
+        logs_dir = proj_dir / "logs"
+        if logs_dir.exists():
+            shutil.rmtree(logs_dir)
         old_raw = proj_dir / "raw"
         if old_raw.exists():
             shutil.rmtree(old_raw)
 
         raw_dir = ARCHIVE_RAW_DIR / str(pid)
         raw_pages_dir = raw_dir / "pages"
-        logs_dir = proj_dir / "logs"
         for d in (raw_dir, raw_pages_dir, assets_dir, logs_dir):
             d.mkdir(parents=True, exist_ok=True)
 
@@ -921,8 +918,11 @@ def main() -> None:
                     url_map[url] = meta["release_url"]
                     large_files.append(meta)
 
+        large_json_path = proj_dir / "large_files.json"
         if large_files:
-            (proj_dir / "large_files.json").write_text(json.dumps(large_files, indent=2, ensure_ascii=False), encoding="utf-8")
+            large_json_path.write_text(json.dumps(large_files, indent=2, ensure_ascii=False), encoding="utf-8")
+        else:
+            large_json_path.unlink(missing_ok=True)
 
         def localize_and_md(html_text: str, prefix: str = "") -> str:
             text = replace_iframes_with_links(html_text or "")
@@ -998,10 +998,14 @@ def main() -> None:
 
         (proj_dir / "README.md").write_text("\n".join(readme_lines), encoding="utf-8")
 
+        instr_path = proj_dir / "instructions.md"
         if html_parsed["instructions_html"]:
             instr_md = f"[← К проекту](README.md)\n\n# {proj_name} — Build Instructions\n\n" + localize_and_md(html_parsed["instructions_html"], prefix="./")
-            (proj_dir / "instructions.md").write_text(instr_md, encoding="utf-8")
+            instr_path.write_text(instr_md, encoding="utf-8")
+        else:
+            instr_path.unlink(missing_ok=True)
 
+        files_md_path = proj_dir / "files.md"
         if downloaded_meta or parsed_files:
             files_lines = [
                 "[← К проекту](README.md)",
@@ -1040,13 +1044,17 @@ def main() -> None:
                     size_kb = round(m["size"] / 1024, 1)
                     files_lines.append(f"| [{m['name']}]({link}) | {size_kb} KB | `{m['storage']}` |")
 
-            (proj_dir / "files.md").write_text("\n".join(files_lines), encoding="utf-8")
+            files_md_path.write_text("\n".join(files_lines), encoding="utf-8")
+        else:
+            files_md_path.unlink(missing_ok=True)
 
+        bom_csv_path = proj_dir / "bom.csv"
+        bom_md_path = proj_dir / "bom.md"
         if components:
             dict_rows = [c for c in components if isinstance(c, dict)]
             keys = sorted({k for c in dict_rows for k in c.keys()})
             if keys:
-                with (proj_dir / "bom.csv").open("w", newline="", encoding="utf-8") as f:
+                with bom_csv_path.open("w", newline="", encoding="utf-8") as f:
                     writer = csv.DictWriter(f, fieldnames=keys)
                     writer.writeheader()
                     writer.writerows(dict_rows)
@@ -1054,14 +1062,17 @@ def main() -> None:
                 for row in dict_rows:
                     vals = [str(row.get(k, "")).replace("|", "\\|").replace("\n", " ") for k in keys]
                     bom_lines.append("| " + " | ".join(vals) + " |")
-                (proj_dir / "bom.md").write_text("\n".join(bom_lines), encoding="utf-8")
+                bom_md_path.write_text("\n".join(bom_lines), encoding="utf-8")
+        else:
+            bom_csv_path.unlink(missing_ok=True)
+            bom_md_path.unlink(missing_ok=True)
 
         manifest["projects"][str(pid)] = {
             "schema_version": SCHEMA_VERSION,
             "name": proj_name,
             "summary": summary_text,
             "cover_path": cover_local,
-            "updated": updated_marker,
+            "updated": str(proj_data_tmp.get("updated") or ""),
             "slug": proj_slug,
             "files_count": len(parsed_files),
             "assets_count": len(url_map),
