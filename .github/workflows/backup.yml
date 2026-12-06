@@ -2,7 +2,8 @@ name: Hackaday.io Backup
 
 on:
   schedule:
-    - cron: '0 3 * * 0'
+    # Каждый день в 02:00 UTC (03:00 CET / 04:00 CEST)
+    - cron: '0 2 * * *'
   workflow_dispatch:
     inputs:
       force_resync:
