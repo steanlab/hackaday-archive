@@ -3,6 +3,7 @@ import hashlib
 import json
 import mimetypes
 import os
+import random
 import re
 import shutil
 import subprocess
@@ -22,7 +23,7 @@ ENV_USERNAME = os.environ.get("HACKADAY_USERNAME", "").strip()
 MANUAL_PROJECT_IDS = os.environ.get("HACKADAY_PROJECT_IDS", "").strip()
 REPO = os.environ["REPO"]
 
-SCHEMA_VERSION = 12
+SCHEMA_VERSION = 13
 MAX_GIT_FILE_BYTES = 20 * 1024 * 1024
 
 STATE_FILE = Path("state/manifest.json")
@@ -59,6 +60,16 @@ REL_TIME_RE = re.compile(
 )
 
 api_session = requests.Session()
+cf_session = cf_requests.Session()
+
+
+def reset_cf_session() -> None:
+    global cf_session
+    try:
+        cf_session.close()
+    except Exception:
+        pass
+    cf_session = cf_requests.Session()
 
 
 def load_manifest() -> dict:
@@ -95,24 +106,40 @@ def v1_get(path: str, params: dict | None = None):
     return None
 
 
+def fetch_html_status(url: str) -> tuple[str | None, int]:
+    """Возвращает (html, status_code). При 403/429 делает вежливый backoff и меняет TLS-профиль."""
+    profiles = ("chrome", "chrome120", "safari15_5")
+    for attempt in range(3):
+        prof = profiles[attempt % len(profiles)]
+        try:
+            r = cf_session.get(
+                url,
+                impersonate=prof,
+                headers={"Accept-Language": "en-US,en;q=0.9"},
+                timeout=30,
+            )
+            title = ""
+            if "<title>" in r.text:
+                title = r.text.split("<title>")[1].split("</title>")[0].strip()
+            if r.status_code == 200 and "Just a moment..." not in r.text and "Log In | Hackaday.io" not in title:
+                time.sleep(random.uniform(1.8, 2.8))
+                return r.text, 200
+            if r.status_code == 404:
+                time.sleep(random.uniform(1.0, 1.6))
+                return None, 404
+            wait = 15 * (attempt + 1)
+            print(f"[WARN] HTML {url} -> HTTP {r.status_code}, title={title!r} (backoff {wait}s)")
+            time.sleep(wait)
+            reset_cf_session()
+        except Exception as exc:
+            print(f"[WARN] HTML failed {url}: {exc}")
+            time.sleep(5)
+    return None, 403
+
+
 def fetch_html(url: str) -> str | None:
-    try:
-        r = cf_requests.get(
-            url,
-            impersonate="chrome",
-            headers={"Accept-Language": "en-US,en;q=0.9"},
-            timeout=30,
-        )
-        title = ""
-        if "<title>" in r.text:
-            title = r.text.split("<title>")[1].split("</title>")[0].strip()
-        if r.status_code == 200 and "Just a moment..." not in r.text and "Log In | Hackaday.io" not in title:
-            time.sleep(0.5)
-            return r.text
-        print(f"[WARN] HTML {url} -> HTTP {r.status_code}, title={title!r}")
-    except Exception as exc:
-        print(f"[WARN] HTML failed {url}: {exc}")
-    return None
+    html, _ = fetch_html_status(url)
+    return html
 
 
 def slugify(text: str) -> str:
@@ -332,7 +359,6 @@ def clean_soup(html: str, strip_prose_ui: bool = True) -> BeautifulSoup:
         for el in soup.select(sel):
             el.decompose()
 
-    # Поднимаем lazy-loading ссылки из data-src / data-original / data-lazy / srcset в src
     for img in soup.find_all("img"):
         real_src = ""
         for attr in ("data-src", "data-original", "data-lazy", "data-cfsrc", "data-full", "data-large", "src"):
@@ -616,10 +642,20 @@ def parse_files_page(files_html: str) -> list[dict]:
     return parsed_files
 
 
-def fetch_project_logs(pid: int, proj_web_url: str, pages: dict[str, str]) -> list[dict]:
+def fetch_project_logs(pid: int, proj_web_url: str, pages: dict[str, str], raw_dir: Path) -> list[dict]:
     logs_html = pages.get("logs", "")
     if not logs_html:
         return []
+
+    prev_logs_by_url: dict[str, dict] = {}
+    prev_logs_file = raw_dir / "logs.json"
+    if prev_logs_file.exists():
+        try:
+            for item in json.loads(prev_logs_file.read_text(encoding="utf-8")):
+                if isinstance(item, dict) and item.get("url"):
+                    prev_logs_by_url[item["url"]] = item
+        except Exception:
+            pass
 
     all_logs_pages = [logs_html]
     seen_page_nums = {"1"}
@@ -649,8 +685,12 @@ def fetch_project_logs(pid: int, proj_web_url: str, pages: dict[str, str]) -> li
     if log_links:
         print(f"[INFO] Project {pid}: found {len(log_links)} individual log link(s)")
         for idx, l_url in enumerate(log_links, start=1):
-            l_html = fetch_html(l_url)
+            l_html, status = fetch_html_status(l_url)
             if not l_html:
+                # При 403 не теряем уже сохранённый лог!
+                if status != 404 and l_url in prev_logs_by_url:
+                    print(f"[INFO] Project {pid}: using cached log {l_url} due to HTTP {status}")
+                    parsed_logs.append(prev_logs_by_url[l_url])
                 continue
             lsoup = clean_soup(l_html)
             h1 = lsoup.select_one("h1, h2, .log-title")
@@ -830,11 +870,17 @@ def main() -> None:
 
     for pid, proj_web_url in discovered.items():
         project_json = v1_get(f"/projects/{pid}")
-        overview_html = fetch_html(proj_web_url)
+        overview_html, ov_status = fetch_html_status(proj_web_url)
 
-        if not project_json and not overview_html:
-            print(f"[WARN] Could not fetch project {pid}, skipping.")
-            continue
+        if not overview_html:
+            # Если overview не открылся (напр. 403), НЕ стираем и НЕ пропускаем проект в manifest — берем кэш!
+            cached_ov = ARCHIVE_RAW_DIR / str(pid) / "pages" / "overview.html"
+            if ov_status != 404 and cached_ov.exists():
+                print(f"[INFO] Project {pid}: overview HTTP {ov_status}, keeping cached raw overview.")
+                overview_html = cached_ov.read_text(encoding="utf-8")
+            elif not project_json:
+                print(f"[WARN] Could not fetch project {pid} (HTTP {ov_status}), keeping existing backup untouched.")
+                continue
 
         if not is_owned_by_user(pid, project_json, overview_html, username, manual_set):
             print(f"[SKIP] Project {pid} is not owned by {username} ({USER_ID}).")
@@ -844,6 +890,9 @@ def main() -> None:
         if proj_data_tmp.get("is_private") is True or proj_data_tmp.get("private") is True:
             print(f"[SKIP] Private project {pid}")
             continue
+
+        raw_dir = ARCHIVE_RAW_DIR / str(pid)
+        raw_pages_dir = raw_dir / "pages"
 
         pages: dict[str, str] = {}
         if overview_html:
@@ -859,11 +908,24 @@ def main() -> None:
             candidates.append(f"https://hackaday.io/project/{pid}/{tab}")
             candidates.append(f"{proj_web_url}/{tab}")
 
+            got_tab = False
+            last_status = 404
             for cand_url in dict.fromkeys(candidates):
-                html = fetch_html(cand_url)
+                html, status = fetch_html_status(cand_url)
+                last_status = status
                 if html:
                     pages[tab] = html
+                    got_tab = True
                     break
+                # При 403 не долбим второй URL подряд (сразу идём в кэш, если есть)
+                if status != 404:
+                    break
+
+            if not got_tab and last_status != 404:
+                cached_tab = raw_pages_dir / f"{tab}.html"
+                if cached_tab.exists():
+                    print(f"[INFO] Project {pid} tab '{tab}' HTTP {last_status}, using cached raw page.")
+                    pages[tab] = cached_tab.read_text(encoding="utf-8")
 
         html_parsed = parse_html_project(pid, pages, proj_web_url)
         proj_data = project_json if isinstance(project_json, dict) else html_parsed
@@ -879,21 +941,22 @@ def main() -> None:
 
         assets_dir = proj_dir / "assets"
         logs_dir = proj_dir / "logs"
-        if logs_dir.exists():
-            shutil.rmtree(logs_dir)
         old_raw = proj_dir / "raw"
         if old_raw.exists():
             shutil.rmtree(old_raw)
 
-        raw_dir = ARCHIVE_RAW_DIR / str(pid)
-        raw_pages_dir = raw_dir / "pages"
         for d in (raw_dir, raw_pages_dir, assets_dir, logs_dir):
             d.mkdir(parents=True, exist_ok=True)
 
         for name, html in pages.items():
             (raw_pages_dir / f"{name}.html").write_text(html, encoding="utf-8")
 
-        logs = fetch_project_logs(pid, proj_web_url, pages)
+        logs = fetch_project_logs(pid, proj_web_url, pages, raw_dir)
+        # Если логи перегенерируются успешно — пересоздаём папку logs_dir чисто
+        if logs_dir.exists():
+            shutil.rmtree(logs_dir)
+            logs_dir.mkdir(parents=True, exist_ok=True)
+
         components = html_parsed["components_from_html"]
         tags = html_parsed["tags"]
         parsed_files = html_parsed["parsed_files"]
