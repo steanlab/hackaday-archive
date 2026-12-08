@@ -1,0 +1,488 @@
+<!doctype html>
+<!--[if lt IE 7]> <html class="no-js lt-ie9 lt-ie8 lt-ie7" lang="en"> <![endif]-->
+<!--[if IE 7]>    <html class="no-js lt-ie9 lt-ie8" lang="en"> <![endif]-->
+<!--[if IE 8]>    <html class="no-js lt-ie9" lang="en"> <![endif]-->
+<!--[if IE 9]>    <html class="no-js ie9" lang="en"> <![endif]-->
+<!--[if gt IE 9]><!--> <html class="no-js" lang="en"> <!--<![endif]-->
+
+<head>
+    
+    
+
+<title>LibreS3Lite: Open Firmware for Picooc S3 Lite | Details | Hackaday.io</title>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#333333">
+<link rel="apple-touch-icon-precomposed" href="/apple-touch-icon.png">
+<link rel="stylesheet" href="//cdn.hackaday.io/css/style.css?version=1.9.3" />
+<script type="text/plain" data-usercentrics="Adobe Fonts" src="//use.typekit.net/ymb0lgk.js"></script>
+<script type="text/plain" data-usercentrics="Adobe Fonts">try{Typekit.load({ async: true });}catch(e){}</script>
+        <script type="text/javascript">
+        function getCommentIdFromUrl() {
+            if(window.location.hash) {
+                var hash = window.location.hash.substring(1);
+                var commentId = parseInt(hash.replace('j-discussion-', ''));
+                if (commentId) {
+                    return commentId;
+                }
+            }
+            return null;
+        }
+
+        var commentId = getCommentIdFromUrl();
+        if (commentId) {
+            var url = window.location.href;
+            if (url.indexOf('?') > -1) {
+                url = url.substring(0, url.indexOf('?'));
+            }
+            if (url.indexOf('#') > -1) {
+                url = url.substring(0, url.indexOf('#'));
+            }
+            url += '/discussion-' + commentId;
+            window.location.href = url;
+        }
+    </script>
+    
+
+
+
+<!-- Twitter Card data -->
+<meta name="twitter:site" content="@hackadayio">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content=" | Details | Hackaday.io">
+<meta name="twitter:description" content="&lt;h2&gt;WHY THIS PROJECT EXISTS&lt;/h2&gt;
+
+&lt;p&gt;Several years ago, I started looking for a smart scale that could measure more than just weight, including BMI and body composition via through-glass ITO electrodes, and save every measurement into a database automatically. My main requirement was zero friction: step on the scale, let it upload the data on its own, and walk away without opening an app or holding a smartphone. After comparing options, I chose the Picooc S3 Lite (2016 Wi-Fi generation running on 4 x AAA batteries).&lt;/p&gt;
+
+
+&lt;p&gt;At first everything worked smoothly, but over the years the official app became increasingly unreliable. Measurements intermittently failed to reach sock999.picooc.us on port 999, and the final straw was broken Google Fit and Fitbit synchronization, where the sync toggle stayed enabled while the app threw errors every single time. Instead of letting perfectly good weighing hardware end up in a landfill, I decided to free the scale from Picooc&amp;apos;s servers.&lt;/p&gt;
+
+
+&lt;p&gt;In smart home hardware, load cells, ITO-coated glass, and dedicated weighing microcontrollers easily last 10 to 15 years, while proprietary cloud services rot or shut down. S3LiteScale gives this 2016 scale a second life as a 100% local, open-source (MIT) device that is faster and more durable than">
+<meta name="twitter:image" content="https://cdn.hackaday.io/images/1754781796643955604.jpg">
+
+<!-- Open Graph data -->
+<meta property="og:type" content="website" />
+
+
+    <meta property="og:url" content="https://hackaday.io/project/project/207586-libres3lite-open-firmware-for-picooc-s3-lite/log/undefined-">
+
+<meta property="og:title" content=" | Details | Hackaday.io">
+<meta property="og:description" content="&lt;h2&gt;WHY THIS PROJECT EXISTS&lt;/h2&gt;
+
+&lt;p&gt;Several years ago, I started looking for a smart scale that could measure more than just weight, including BMI and body composition via through-glass ITO electrodes, and save every measurement into a database automatically. My main requirement was zero friction: step on the scale, let it upload the data on its own, and walk away without opening an app or holding a smartphone. After comparing options, I chose the Picooc S3 Lite (2016 Wi-Fi generation running on 4 x AAA batteries).&lt;/p&gt;
+
+
+&lt;p&gt;At first everything worked smoothly, but over the years the official app became increasingly unreliable. Measurements intermittently failed to reach sock999.picooc.us on port 999, and the final straw was broken Google Fit and Fitbit synchronization, where the sync toggle stayed enabled while the app threw errors every single time. Instead of letting perfectly good weighing hardware end up in a landfill, I decided to free the scale from Picooc&amp;apos;s servers.&lt;/p&gt;
+
+
+&lt;p&gt;In smart home hardware, load cells, ITO-coated glass, and dedicated weighing microcontrollers easily last 10 to 15 years, while proprietary cloud services rot or shut down. S3LiteScale gives this 2016 scale a second life as a 100% local, open-source (MIT) device that is faster and more durable than">
+<meta property="og:image" content="https://cdn.hackaday.io/images/1754781796643955604.jpg">
+
+</head>
+<body>
+    
+
+<div class="header hfr-has-background-black" id="header">
+    
+    <div class="hfr-container hfr-is-max-widescreen">
+        <nav class="hfr-navbar" role="navigation" aria-label="main navigation">
+            <div class="hfr-navbar-brand">
+                <a href="/" title="Hackaday.io" class="hfr-navbar-item logo">
+                    <img src="/img/logo-squares.png" width="33px" height="23px" alt="Hackaday.io" class="hfr-is-hidden-touch hfr-is-hidden-widescreen">
+                    <img src="/img/hackaday-logo.svg" width="138px" height="17px" alt="Hackaday.io" class="hfr-is-hidden-desktop-only">
+                </a>
+                <a role="button" class="hfr-navbar-burger hfr-burger" aria-label="menu" aria-expanded="false" data-target="navbarBasicExample">
+                    <span aria-hidden="true"></span>
+                    <span aria-hidden="true"></span>
+                    <span aria-hidden="true"></span>
+                </a>
+            </div>
+
+            <div class="hfr-navbar-menu">
+                <div class="hfr-navbar-start">
+                    <div class="hfr-navbar-item hfr-has-dropdown hfr-is-hoverable">
+                        
+                            <a href="/projects" class="hfr-navbar-item hfr-is-family-secondary ">Projects</a>
+                        
+                    </div>
+                    <a href="/discover" class="hfr-navbar-item hfr-is-family-secondary ">Discover</a>
+                    <a href="/contests" class="hfr-navbar-item hfr-is-family-secondary ">Contests</a>
+                    <a href="/courses" class="hfr-navbar-item hfr-is-family-secondary hfr-is-hidden-desktop-only ">Courses</a>
+                    <a href="/stack" class="hfr-navbar-item hfr-is-family-secondary ">Stack</a>
+                    <div class="hfr-navbar-item hfr-has-dropdown hfr-is-hoverable">
+                        <a class="hfr-navbar-link hfr-is-arrowless hfr-is-family-secondary">More 
+
+
+
+
+    <div class="icon hfr-icon hfr-ml-3 hfr-has-text-grey hfr-is-hidden-touch">
+        <svg width="16" height="16" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16"><path d="m8 9.702 4.79-4.79a.707.707 0 1 1 1 .999l-5.14 5.14a.705.705 0 0 1-.652.197.712.712 0 0 1-.646-.196l-5.14-5.14a.703.703 0 0 1-.004-1.002.708.708 0 0 1 1.003.004L8 9.702z" fill-rule="evenodd"/></svg>
+        
+    </div>
+
+</a>
+                        <div class="hfr-navbar-dropdown">
+                            <a href="/courses" class="hfr-navbar-item hfr-is-hidden-touch hfr-is-hidden-widescreen">Courses</a>
+                            <a href="/list/159729" class="hfr-navbar-item">Tutorials</a>
+                            <a href="/events" class="hfr-navbar-item">Events</a>
+                            <a href="/hackerspaces" class="hfr-navbar-item">Hackerspaces</a>
+                            
+                            <a href="https://hackaday.com/" target="_blank" rel="noopener noreferrer" class="hfr-navbar-item">Hackaday.com</a>
+                            <a href="https://www.tindie.com/" target="_blank" rel="noopener noreferrer" class="hfr-navbar-item j-store-tracking">Tindie Marketplace</a>
+                        </div>
+                    </div>
+                    <div class="hfr-navbar-item nav search-holder" style="border-left: 1px solid #272727;">
+                        
+<form id="search-form" class="hfr-field hfr-has-addons" action="/search" onsubmit="return submitSearch();" method="GET">
+    <div class="hfr-control">
+        <input type="text" placeholder="Find projects and more" name="term" class="hfr-input hfr-is-static j-add-search t-input-search" id="add-search" value="" autocomplete="off" pattern=".{2,}" required title="Two characters minimum"  />
+    </div>
+    <div class="control">
+        <button type="submit" class="hfr-button button-search" title="Search">
+            
+
+
+
+
+    <div class="icon hfr-icon hfr-is-medium">
+        <svg width="16" height="16" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16"><path d="M10.542 9.368a4.547 4.547 0 1 0-1.015 1.079c.04.086.094.166.165.237l2.727 2.727a.8.8 0 0 0 1.137.006.801.801 0 0 0-.006-1.136l-2.726-2.727a.812.812 0 0 0-.282-.185zm-1.72-.473a2.91 2.91 0 1 0-4.114-4.116 2.91 2.91 0 0 0 4.114 4.117z" fill-rule="evenodd"/></svg>
+        
+    </div>
+
+
+        </button>
+    </div>
+</form>
+
+                    </div>
+                </div>
+
+                
+                    <div class="hfr-navbar-end">
+                        <div class="hfr-navbar-item">
+                            <div class="hfr-buttons">
+                                <a href="/signup" class="hfr-button hfr-is-primary hfr-is-outlined">Sign up</a>
+                                <a href="/signin?returnUrl=%2Fproject%2F207586-libres3lite-open-firmware-for-picooc-s3-lite%2Fdetails" class="hfr-button hfr-is-text">Log in</a>
+                            </div>
+                        </div>
+                    </div>
+                
+            </div>
+        </nav>
+    </div>
+</div>
+
+<div id="topMessage" class="alert small hide">
+    <span class="j-top-content"></span>
+    <a
+        href="javascript:void(0);"
+        class="alert-close j-top-message-close"
+        title="Close"
+    >
+        
+
+
+
+
+    <div class="icon icon-close-circle">
+        <svg width="16" height="16" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16"><path d="M10.047 10.658a.562.562 0 0 1-.398-.165L7.984 8.828 6.32 10.493a.562.562 0 0 1-.961-.398.56.56 0 0 1 .164-.398L7.19 8.033 5.523 6.368a.561.561 0 1 1 .795-.796l1.665 1.665L9.65 5.572a.563.563 0 0 1 .795.796L8.78 8.033l1.665 1.664a.562.562 0 0 1-.398.961zm-2.062-7.5a4.875 4.875 0 1 0 .002 9.75 4.875 4.875 0 0 0-.004-9.75zm0 10.875a6 6 0 1 1 0-12 6 6 0 0 1 0 12z" fill-rule="evenodd"/></svg>
+        
+    </div>
+
+ Close
+    </a>
+</div>
+
+
+
+
+<script>
+    var HIO = HIO || {};
+</script>
+
+    
+
+    
+        <div class="headline">
+    <div class="container">
+        
+            
+
+            <h1>Project Details</h1>
+            <p class="description-title">
+                For <a href="/project/207586">LibreS3Lite: Open Firmware for Picooc S3 Lite</a>
+            </p>
+            <p class="description-summary">Cloud-free ESP8266 firmware &amp; native BIA math for Picooc S3 Lite Wi-Fi scales: MQTT, Home Assistant, Webhooks &amp; Health Connect.</p>
+            <div class="description-metainfo">
+                <span class="identity-card" data-id="1917002"><a href="/steanlab"><img     src="https://cdn.hackaday.io/images/resize/24x24/9917201794737289560.jpg"     alt="siarhei-besarab" />Siarhei Besarab</a></span>
+                <span class="bull">&bull;</span><span class='time-card' style='margin: 0' title='12/07/2026 at 09:44'>a day ago</span>
+            </div>
+
+        
+
+    </div>
+</div>
+
+
+        <div class="container post-content ">
+            <h2>WHY THIS PROJECT EXISTS</h2>
+
+<p>Several years ago, I started looking for a smart scale that could measure more than just weight, including BMI and body composition via through-glass ITO electrodes, and save every measurement into a database automatically. My main requirement was zero friction: step on the scale, let it upload the data on its own, and walk away without opening an app or holding a smartphone. After comparing options, I chose the Picooc S3 Lite (2016 Wi-Fi generation running on 4 x AAA batteries).</p>
+
+
+<p>At first everything worked smoothly, but over the years the official app became increasingly unreliable. Measurements intermittently failed to reach sock999.picooc.us on port 999, and the final straw was broken Google Fit and Fitbit synchronization, where the sync toggle stayed enabled while the app threw errors every single time. Instead of letting perfectly good weighing hardware end up in a landfill, I decided to free the scale from Picooc&apos;s servers.</p>
+
+
+<p>In smart home hardware, load cells, ITO-coated glass, and dedicated weighing microcontrollers easily last 10 to 15 years, while proprietary cloud services rot or shut down. S3LiteScale gives this 2016 scale a second life as a 100% local, open-source (MIT) device that is faster and more durable than the manufacturer intended. In terms of privacy, integration, and flexibility, this reflashed scale actually outperforms most 2025-2026 consumer scales, which either lock users into vendor clouds or rely on BLE and require a nearby phone or an extra ESP32 Bluetooth proxy. With static IP and cached router channel support, the built-in ESP8266EX completes a weigh-in in roughly 1 to 1.5 seconds on 4 x AAA batteries. The only gap compared to modern flagship scales is physical sensors not present on the 2016 board, specifically multi-frequency (5/250 kHz) water splitting, 8-electrode handles, and foot pulse sensing. Everything the classic 50 kHz platform can measure now works locally without limits.</p>
+
+
+<h2>HARDWARE ARCHITECTURE</h2>
+
+
+<p>Opening the scale reveals a clean dual-MCU design built to save battery power while keeping Wi-Fi connectivity:</p>
+
+
+<p>1. Main Measurement MCU: An LQFP48 microcontroller (OEM laser marking B851K008EG2 / A1) paired with a 4-pin GND / PA0 / PA2 / VDD Holtek ICP programming footprint (Holtek BH67F525x / BH67F276x smart-scale SoC class).&#xA0;</p>
+
+
+<figure><img class="lazy" data-src="https://cdn.hackaday.io/images/2805691796644462360.jpg"></figure>
+
+
+<p>It wakes on platform load, samples the four half-bridge strain gauges via an integrated 24-bit Delta-Sigma ADC, drives the 50 kHz BIA circuit across the ITO glass electrodes, runs the through-glass LED matrix, handles the reset button, and gates power to the Wi-Fi module. Its internal EEPROM holds factory load-cell calibration, so this chip is left completely untouched.</p>
+
+
+<p>2. Wi-Fi Module: An ESP8266EX (26 MHz crystal, 4 MB EON EN25Q32 SPI flash, no BLE hardware).&#xA0;</p>
+
+
+<figure><img class="lazy" data-src="https://cdn.hackaday.io/images/6992171796644834860.jpg"></figure>
+
+
+<p>Firmware analysis confirms zero direct GPIO connections between the ESP8266EX and the scale sensors, display, or buttons. Everything flows strictly over UART0. Because the ESP8266EX sits behind a 3.3 V regulator, its internal ADC_VCC reading remains flat at ~3.3 V until the 4 x AAA batteries are nearly dead, while low-battery &quot;Lo&quot; warnings are handled natively on-screen by the Holtek MCU.</p>
+
+
+<p>INTER-MCU PROTOCOL (UART0 AT 9600 8N1)</p>
+
+
+<p>The Holtek MCU and ESP8266EX communicate over standard UART0 pins (GPIO1 TX, GPIO3 RX) at 9600 8N1, while ESP8266 debug console output runs on GPIO2 (UART1) at 115200 8N1. Every frame uses Big-Endian integers and follows one consistent layout:</p>
+
+
+<p>Frame format: [0xAA] [total_len] [cmd or 0xF1] [payload ...] [checksum]<br>Checksum: bitwise NOT of the 8-bit sum of all preceding bytes, (~sum(bytes[0 .. total_len-2])) &amp; 0xFF</p>
+
+
+<p>On incoming frames from the scale MCU, Byte 2 is the command code. On outgoing replies from the ESP8266, Byte 2 is always 0xF1 and the echoed command byte sits at payload[0].</p>
+
+
+<p>Key commands:</p>
+
+<p>0x54 (New Measurement): Delivers 4-byte UTC timestamp, 2-byte raw Weight in 0.1 kg units (e.g. 700 = 70.0 kg), 2-byte raw 50 kHz Impedance in 1 Ohm units (e.g. 450 = 450 Ohm), and 1-byte RTS_S counter. ESP replies with 0xAA 0x05 0xF1 0x54 0xB0.<br>0x55 (Time Sync): Requests 4-byte UTC time from ESP8266 (replies with 0x55 + 4B BE UTC if synced).<br>0x56 (RTC Offset): Sends clock difference data (replies with 0x56 ACK).<br>0x5A (Status Poll): Polled repeatedly by the scale MCU to update the screen Wi-Fi icon and determine when to cut ESP8266 power. Key status bytes returned in [0x5A, status]: 0/1 = disconnected, 3 = Wi-Fi GOT_IP, 4 = upload in progress, 6 = upload ACK succeeded, 7 = saved offline after 30 s upload timeout, 8 = Wi-Fi reset / setup mode active.<br>0x5B (Session Reset): Clears active measurement state (replies 0x5B, 0x01).<br>0x5C (Reset Button): Sent when holding the scale button, used by custom firmware to launch a SoftAP Wi-Fi setup portal and OTA interface (replies 0x5C, 0x08).<br>0x5D / 0x5E (Offline Buffer): Checks offline state and stores 12-byte measurement records when Wi-Fi is unavailable.</p>
+
+
+<h2>BODY COMPOSITION (BIA) CALCULATIONS</h2>
+
+
+<p>A key finding of this project is that the scale hardware transmits ONLY raw weight (0.1 kg) and raw single-frequency 50 kHz impedance (1 Ohm). All body composition math was recovered from the official PICOOC Android library so local integrations match the original app 1-to-1.</p>
+
+
+<p>Notation: W = weight in kg, H = height in cm, R = impedance rounded to nearest 10 Ohm (int(raw_imp / 10 + 0.5) * 10), A = age in years, S = sex (1 = Male, 0 = Female), Wa = integer anchor weight in kg (initialized to int(W) and kept while round(W*10) stays within [Wa-1, Wa+2)*10).</p>
+
+
+<p>1. BMI:<br>BMI = W / (H / 100)&#xB2;</p>
+
+
+<p>2. Reference Body Fat % (used to select the c_R tuning factor for adults):<br>For age &lt;= 15: FFM = 0.406&#xB7;(H&#xB2;/R) + 0.0558&#xB7;H + 0.36&#xB7;W + (-5.92 if Male else -6.48).<br>For age 16..50: fat_ratio = c_base + (c_1 - 0.0767&#xB7;H + 0.0635&#xB7;A)/Wa - c_2&#xB7;H&#xB2;/(R&#xB7;W) + 1.732e-5&#xB7;R - 0.01&#xB7;R/W, where Male uses (0.7335, 9.28, 0.495) and Female uses (0.7785, 10.985, 0.515), giving FFM_adult = (1 - fat_ratio)&#xB7;W.<br>For age &gt; 60: Male FFM_old = 0.499&#xB7;(H&#xB2;/R) + 0.134&#xB7;W + 15.229, Female FFM_old = 0.45954&#xB7;(H&#xB2;/R) + 0.204&#xB7;W + 0.05113&#xB7;H + 0.00667&#xB7;R - 0.04233&#xB7;A - 2.66775.<br>For age 51..60: FFM blends linearly between FFM_adult and FFM_old, and Fat_ref% = (W - FFM) / W &#xD7; 100.</p>
+
+
+<p>3. Main Body Fat % (age &gt;= 16):<br>Fat% = 100 &#xD7; (c_base + (c_1 - 0.0767&#xB7;H + 0.0635&#xB7;A)/Wa - c_2&#xB7;H&#xB2;/(R&#xB7;W) + 1.732e-5&#xB7;R - (c_R / 1e8)&#xB7;R&#xB2;)<br>Here c_R (between 19 and 41) is selected from a lookup table based on age &lt;= 50 vs &gt; 50, sex, whether Fat_ref &gt;= 29%, whether BMI &gt; 24.9, and resistance buckets (700, 650, 600, 550, 500, 400 Ohm). Final Fat% is clamped to [2.4%, 62.2%] for males and [3.6%, 68.7%] for females. Fat-Free Mass is FFM = W &#xD7; (1 - Fat% / 100).</p>
+
+
+<p>4. Total Body Water %:<br>For age &lt; 16: Water% = (100 - Fat%) &#xD7; (0.83 if Male else 0.79).<br>For age &gt;= 16: TBW_kg = 0.3674&#xB7;(H&#xB2;/R) + 0.17531&#xB7;W - 0.11&#xB7;A + 2.83&#xB7;S + 6.53, then Water% = min((TBW_kg / W) &#xD7; 100, cap) where cap is 73.8% (Male) or 72.8% (Female).</p>
+
+
+<p>5. Bone Mass, Muscle %, and Protein %:<br>Bone_kg = 0.05&#xB7;FFM + 0.00237&#xB7;W (Male) or 0.0868&#xB7;FFM - 0.02085&#xB7;W (Female).<br>Bone% = (Bone_kg / W) &#xD7; 100.<br>Muscle% = 100 - Fat% - Bone%.<br>Protein% = 100 - Fat% - Water% - Bone%.</p>
+
+
+<p>6. Skeletal Muscle % (age &gt;= 18):<br>Male SMM_kg = 0.3315&#xB7;(H&#xB2;/R) + 0.119&#xB7;W - 0.0355&#xB7;A + 4.4509 (clamped to 20.1% - 70.1%).<br>Female SMM_kg = 0.3475&#xB7;(H&#xB2;/R) + 0.0778&#xB7;W - 0.0355&#xB7;A + 3.1369 (clamped to 15.1% - 68.1%).<br>SkeletalMuscle% = (SMM_kg / W) &#xD7; 100.</p>
+
+
+<p>7. Visceral Fat Index (1..30):<br>raw = int((9400&#xB7;BMI + 31&#xB7;R + 1049&#xB7;A - 210772) / 1000), clamped to [0, 65535].<br>VisceralFat = min(raw // 10, 29) + 1.</p>
+
+
+<p>8. Basal Metabolic Rate (BMR, kcal/day):<br>Averages a piecewise age/sex Schofield-style equation (BMR1) and a BMI-stratified FFM/Fat-Mass kJ-to-kcal equation (BMR2, divided by 4.184), then takes max(round((BMR1 + BMR2) / 2), round(21.6&#xB7;FFM + 370)).</p>
+
+
+<p>9. Ideal BMR, Metabolic Age, Ideal Weight, and BodyScore:<br>Ideal BMR scales linearly with weight by age/sex (for example 22.176&#xB7;W for males aged 35-54 up to 83.1 kg, or 11.6&#xB7;W + 879 above 83.1 kg), and Metabolic Age shifts chronological age by -3 to +9 years based on actual BMR vs Ideal BMR.<br>Ideal Weight (ages 16-60): (H - 152.4)&#xB7;1.01 + 48.9 (Male) or (H - 152.4)&#xB7;0.956 + 45.4 (Female). Above age 60: 0.59&#xB7;H - 44.3 (Male) or 0.51&#xB7;H - 30.4 (Female).<br>The 100-point BodyScore weights Weight (29), Body Fat (29), Muscle (24), Water (10), and Bone Mass (8).</p>
+
+
+<p>10. Multi-User Auto-Matching:<br>Households are matched automatically within &#xB1;3.0 kg (&#xB1;1.5 kg for children &lt;= 30 kg), narrowing to &#xB1;1.5 kg and &#xB1;20-50 Ohm impedance when multiple profiles overlap.</p>
+
+<h2>REAL-WORLD VERIFICATION</h2>
+
+<p>Tested live against official PICOOC app outputs for an anonymized adult reference profile (35-year-old male, 175 cm, smoothed impedance 520 Ohm, with live UART capture confirming 0x5A status polling and checksums at 9600/115200):<br></p>
+
+<p>60.5 kg reading (App vs S3LiteScale formulas):<br>BMI: 19.8 vs 19.8<br>Body Fat: 14.7% vs 14.7%<br>Body Muscle: 80.8% vs 80.8%<br>Water: 61.1% vs 61.1%<br>Bone Mass: 2.7 kg vs 2.7 kg<br>Protein: 19.7% vs 19.7%<br>Skeletal Muscle: 49.1% vs 49.1%<br>Visceral Fat: 4 vs 4<br>BMR: 1534 kcal vs 1534 kcal<br>Metabolic Age: 33 vs 33</p>
+
+
+<p>60.4 kg reading (App vs S3LiteScale formulas):<br>BMI: 19.7 vs 19.7<br>Body Fat: 14.6% vs 14.6%<br>Body Muscle: 80.9% vs 80.9%<br>Water: 61.2% vs 61.2%<br>Bone Mass: 2.7 kg vs 2.7 kg<br>Protein: 19.7% vs 19.7%<br>Skeletal Muscle: 49.1% vs 49.1%<br>Visceral Fat: 4 vs 4<br>BMR: 1533 kcal vs 1533 kcal<br>Metabolic Age: 33 vs 33</p>
+
+
+<h2>OPEN-SOURCE INTEGRATIONS &amp; ECOSYSTEM</h2>
+
+
+<p>Because this hardware has native Wi-Fi and open local protocols, integration matches or beats modern smart scales without touching proprietary clouds:</p>
+
+
+<p>Home Assistant (MQTT Auto-Discovery) &amp; Zigbee2MQTT Coexistence: The scale publishes raw weight, impedance, and Wi-Fi signal directly into Home Assistant as native sensors compatible with standard dashboards and Lovelace cards (such as body-miscale-card). If you already run Zigbee2MQTT and Home Assistant on a laptop, Raspberry Pi, or mini-PC, the scale connects straight to your existing Mosquitto MQTT broker over Wi-Fi without needing Zigbee pairing or a BLE proxy. Ambiguous multi-user readings trigger two-way Home Assistant Companion App Actionable Notifications (iOS &amp; Android) to assign profiles via picooc/s3lite/assign.</p>
+
+
+<p>Universal JSON Webhooks &amp; Unit Switching: An optional HTTP POST Webhook feeds Node-RED, openHAB, Domoticz, InfluxDB + Grafana, or any custom REST endpoint. Both Metric (kg, cm) and Imperial (lb, ft-in like 5&apos;9&quot;) workflows are supported across the SoftAP setup portal, Python BIA calculator, multi-user MQTT bridge, and Home Assistant templates (including optional manual waist-to-hip ratio tracking).</p>
+
+
+<p>Mobile Health Sync (Android Health Connect / Google Fit &amp; Apple Health): On Android, open-source openScale and openScale sync bridge MQTT topics directly into Android Health Connect (updating Google Fit automatically) as well as Wger and InfluxDB. On iOS, Apple Shortcuts can pull measurements from Home Assistant straight into Apple Health.</p>
+
+
+<p>Offline Resilience &amp; Maintenance: If Wi-Fi or the host laptop goes offline, measurements buffer in LittleFS (up to 64 records) and flush on the next wake cycle. Holding the scale&apos;s factory reset button (UART command 0x5C) opens an English SoftAP configuration portal (192.168.4.1) with unit selection and a browser-based OTA firmware updater (/update) for effortless maintenance without disassembling the scale again.</p>
+        </div>
+
+        
+
+
+        
+    
+
+    
+<div class="j-modal-confirmation modal-background"></div>
+<div class="j-modal-confirmation modal-content-holder">
+    <div class="close"><a href="" id="modal-cancel" title="Close"><span class="modal-close">
+        
+
+
+
+
+    <div class="icon icon-close">
+        <svg width="16" height="16" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16"><path d="M8 6.99 4.767 3.76a.714.714 0 1 0-1.01 1.01L6.992 8 3.76 11.233a.714.714 0 1 0 1.01 1.01L8 9.008l3.233 3.232a.714.714 0 1 0 1.01-1.01L9.008 8l3.232-3.233a.714.714 0 1 0-1.01-1.01L8 6.992z" fill-rule="evenodd"/></svg>
+        
+    </div>
+
+
+    </span></a></div>
+    <p class="text-center" id="modal-message"></p>
+    <p class="text-center">
+        <a class="grey-grey-button" id="modal-yes" href="javascript:void(0);" data-projecttype="project" data-projectid="207586" data-pageid="253776" data-pagetype="">Yes, delete it</a>
+        <a class="gold-gold-button" id="modal-cancel" href="">Cancel</a>
+    </p>
+</div>
+
+    
+
+
+    <script>
+        var usersFromComments = '[]';
+    </script>
+
+
+
+    <script>
+  window.geoRegion = "AMER";
+  window.env       = "prod";
+</script>
+
+<div id="footer" class="footer">
+  
+    <a href="#header" class="back-to-top">
+      
+
+
+
+
+    <div class="icon icon-long-arrow-up">
+        <svg width="16" height="16" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16"><path d="M8.023 2.03 4.78 5.26h2.688v1.11h1.11V5.26h2.688L8.023 2.03zm-.555 5.505V8.92h1.11V7.534H7.47zm0 2.56v1.383h1.11v-1.384H7.47zm0 2.55v1.384h1.11v-1.385H7.47z" fill-rule="evenodd"/></svg>
+        
+    </div>
+
+ Going up?
+    </a>
+  
+
+  <p>
+    <a href="https://hackaday.com/about/">About Us</a>
+    <a href="mailto:projects-contact@hackaday.com">Contact Hackaday.io</a>
+    <a href="/project/37">Give Feedback</a>
+    <a href="/tos">Terms of Use</a>
+    <a href="https://supplyframe.com/company/privacy">Privacy Policy</a>
+    <a href="https://dev.hackaday.io/" target="_blank" rel="noopener noreferrer">Hackaday API</a>
+    
+    <a id="do-not-sell-link" href="#">Do not sell or share my personal information</a>
+    
+  </p>
+  
+  <p><a id="footer--home" href="/">&copy; 2026 Hackaday</a></p>
+
+  
+</div>
+
+
+<script type="text/plain" data-usercentrics="Google Analytics">
+    (function(i,s,o,g,r,a,m){i['GoogleAnalyticsObject']=r;i[r]=i[r]||function(){
+    (i[r].q=i[r].q||[]).push(arguments)},i[r].l=1*new Date();a=s.createElement(o),
+    m=s.getElementsByTagName(o)[0];a.async=1;a.src=g;m.parentNode.insertBefore(a,m)
+    })(window,document,'script','//www.google-analytics.com/analytics.js','ga');
+
+    ga('create', 'UA-47229708-1', 'auto');
+
+    var dimensionValue = 'nonregistered';
+    ga('set', 'dimension1', dimensionValue);
+    ga('require', 'displayfeatures');
+
+    ga('send', 'pageview');
+</script>
+
+<!-- Google tag (gtag.js) -->
+<script type="text/plain" data-usercentrics="Google Analytics" async src="https://www.googletagmanager.com/gtag/js?id=G-9XKDJZELWD"></script>
+<script type="text/plain" data-usercentrics="Google Analytics">
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+
+  gtag('config', 'G-9XKDJZELWD');
+</script>
+<script>
+    var csrftoken = 'wYO4FB3S-9yhVGXTHZS2zmeki7rLAkYJIHTA';
+</script>
+
+
+<img
+    src="//analytics.supplyframe.com/trackingservlet/impression?action=pageImpression&amp;zone=HIO_post&amp;extra=logged%3Dfalse%7ChaveAccountCookie%3D0%7C&amp;ab=undefined"
+    alt=""
+    class="sf-impression"
+/>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+    
+    
+    
+    
+    
+    
+    
+    <script src="//cdn.hackaday.io/build/BMYGeAy2cbQWKJq2%2BOUCBAVOetyg1P0mrMh7GwYaeoLfqE9LNsc1HOCGXMHbMX%2B7mrVgUJAq1wVhQbofTVkMkf5zzJMr935mf0bY4fTLnDOPMqP3ob5kuSmfIGRyPoQsuO7G4V9HO57DXFUVFXdu%2FvAlgJyzHJAS094kXQWMM1e0GcF4%2BUWNDySunpU6y76BJybFMdoyl5vbiRc92%2Fy68CDarVhP1lu%2BI70yl9ICk2u3z87F4cq4OBMF8pQkCDt4tFt8fueyF8UUkHqGBMc152ro7WakKgzn92zennDzAy8PnMUDMjg4tFFSm7W9cYvkRwjAPjNhYeUy2wTKoU6hg7LVA2RS94p0RohTMBugohQl%2FPL8aCy6A63g2v4IXThgcyTMT93HI2sGgwPHNTmEDSjQKK1dNkBXzjvJOs2uw9kV2%2FQ9BbsZAv6aXu0IPOkXPJLI4e1WGZ9FGZnHlFAKqR1Q2fc1j8aTtgsss%2BROiNUIpnT28Q0nfINURpi40O2KUJGAvA%2Bec2AaWxVOp1oiC4hmjCeUWkR9A12JsWHWTAGQBQuF3zpOTPb2pjCXYGoswuA78BhFT9IDZZYZzd5l8EH78sNgBpav%2FcdkAYQWhFCP%2Bix5fSVezYwePtc9YbSFFHJbQ1M%2BS6aq3k8ybyr8Kg%3D%3D-1.9.3.js" ></script>
+</body>
+</html>

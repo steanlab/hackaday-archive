@@ -1,0 +1,36 @@
+{
+  "links": [
+    {
+      "title": "Public Repo",
+      "url": "https://github.com/steanlab/LibreS3Lite"
+    },
+    {
+      "title": "Reddit Discussion (r/homeassistant)",
+      "url": "https://www.reddit.com/r/homeassistant/comments/1yfusr3/my_clouddead_picooc_s3_lite_scale_now_reports/"
+    }
+  ],
+  "tags": [
+    "MISC",
+    "ongoing project",
+    "ESP8266",
+    "ESP8266EX",
+    "smart scale",
+    "picooc",
+    "home assistant",
+    "mqtt",
+    "iot",
+    "reverse engineering",
+    "bioelectrical impedance",
+    "bia",
+    "BMI",
+    "body composition",
+    "Health connect",
+    "google fit",
+    "openscale",
+    "Open Source Hardware",
+    "de cloud",
+    "E-WASTE",
+    "UART",
+    "HOLTEK"
+  ]
+}

@@ -1,0 +1,56 @@
+[
+  {
+    "name": "LICENSE.txt",
+    "description": "Open-source MIT license text for all firmware, scripts, and documentation in this project. plain - 1.06 kB - 12/08/2026 at 10:56",
+    "meta": "",
+    "url": "https://cdn.hackaday.io/files/2075868881359424/LICENSE.txt"
+  },
+  {
+    "name": "home_assistant_package.yaml",
+    "description": "Drop-in Home Assistant YAML package computing all BIA metrics locally via Jinja2 templates, optional manual waist-to-hip ratio tracking, and two-way Companion App actionable notifications. yaml - 14.16 kB - 12/08/2026 at 10:56",
+    "meta": "",
+    "url": "https://cdn.hackaday.io/files/2075868881359424/home_assistant_package.yaml"
+  },
+  {
+    "name": "mqtt_bia_bridge.py",
+    "description": "Multi-User MQTT BIA Bridge &amp; Auto-Matcher. Background service subscribing to raw scale readings, matching household profiles (+-3.0 / +-1.5 kg and impedance), publishing per-user Home Assistant MQTT Discovery devices, handling two-way assign commands, and forwarding to openScale sync. x-python - 10.73 kB - 12/08/2026 at 10:55",
+    "meta": "",
+    "url": "https://cdn.hackaday.io/files/2075868881359424/mqtt_bia_bridge.py"
+  },
+  {
+    "name": "picooc_bia.py",
+    "description": "Standalone Python 3 BIA Calculator. Offline 50 kHz single-frequency body composition engine computing BMI, Body Fat %, Muscle %, Skeletal Muscle %, Water %, Bone Mass, Protein %, Visceral Fat, BMR, Metabolic Age, and Ideal Weight in metric (kg/cm) or imperial (lb/ft-in). x-python - 17.22 kB - 12/08/2026 at 10:54",
+    "meta": "",
+    "url": "https://cdn.hackaday.io/files/2075868881359424/picooc_bia.py"
+  },
+  {
+    "name": "platformio.ini",
+    "description": "PlatformIO Build Configuration. Build settings for the onboard ESP8266EX with 4 MB flash (DOUT mode), LittleFS filesystem, PubSubClient, and ArduinoJson dependencies ini - 293.00 bytes - 12/08/2026 at 10:53",
+    "meta": "",
+    "url": "https://cdn.hackaday.io/files/2075868881359424/platformio.ini"
+  },
+  {
+    "name": "main.cpp",
+    "description": "ESP8266EX Firmware Source Code. Complete Arduino/PlatformIO firmware implementing the dual-MCU UART0 protocol, fast channel-cached Wi-Fi, and web setup/OTA server. cpp - 19.84 kB - 12/08/2026 at 10:52",
+    "meta": "",
+    "url": "https://cdn.hackaday.io/files/2075868881359424/main.cpp"
+  },
+  {
+    "name": "firmware.zip",
+    "description": "Pre-built ESP8266EX Firmware Binary (v1.0.0) Ready-to-flash binary compiled in DOUT mode with 9600 8N1 UART0 support, fast static-IP Wi-Fi, LittleFS offline queue, MQTT Auto-Discovery, HTTP Webhook, and SoftAP/OTA portal. x-zip-compressed - 269.09 kB - 12/08/2026 at 10:51",
+    "meta": "",
+    "url": "https://cdn.hackaday.io/files/2075868881359424/firmware.zip"
+  },
+  {
+    "name": "BH67F5250_60_70v180.pdf",
+    "description": "BH67F5250/BH67F5260/BH67F5270 Datasheet Adobe Portable Document Format - 3.56 MB - 12/07/2026 at 11:57",
+    "meta": "",
+    "url": "https://cdn.hackaday.io/files/2075868881359424/BH67F5250_60_70v180.pdf"
+  },
+  {
+    "name": "Picooc.pdf",
+    "description": "S3 Smart Body Fat Scale Teardown Internal Photos - FCC ID 2ALE7-S3 (<a target=\"_blank\" rel=\"noopener noreferrer\" href=\"https://fccid.io/2ALE7-S3/Internal-Photos/INT-PHO-4823544\">https://fccid.io/2ALE7-S3/Internal-Photos/INT-PHO-4823544</a>) Adobe Portable Document Format - 693.33 kB - 12/06/2026 at 14:06",
+    "meta": "",
+    "url": "https://cdn.hackaday.io/files/2075868881359424/Picooc.pdf"
+  }
+]

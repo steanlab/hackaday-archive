@@ -5,7 +5,7 @@
       "name": "Zbee154",
       "summary": "ZBee154 turns surplus retail Hanshow Nebular 154 electronic shelf labels (Pro 154Q-N, Plus 154Q-N, and 154R-N) into open, cloud-free Zigbee 3.0 sleepy end devices for Home Assistant. Built on pvvx/ZigbeeTLc for the Telink TLSR8359 SoC and its 1.54\" 200×200 four-color (BWRY) e-paper panel, the firmware supports five built-in layouts (classic, sensor, alert, qr, chart), dark mode, 24 pixel-art icons, multilingual UTF-8 proportional fonts, an on-device QR code generator, and sparkline charts—streamed row by row with no framebuffer in retention RAM. Standard Zigbee clusters handle battery reporting, Identify, Poll Control, OTA updates, and an outgoing On/Off Toggle command when you tap the tag with an NFC phone. Verified on live hardware with Zigbee2MQTT 2.x and Home Assistant, with ready-to-use Blueprints and a ZHA custom quirk included.",
       "cover_path": "./assets/459be369_7181191796397025526.jpg",
-      "updated": "",
+      "updated": "1796411478",
       "slug": "207483-zbee154",
       "files_count": 4,
       "assets_count": 10,
@@ -27,7 +27,7 @@
       "name": "pin16",
       "summary": "Solum Newton e-paper tags (EL016F*,EL022F*) use a SL EFR32BG22 (Cortex-M33) with debug-protected factory firmware, and an SWD unlock wipes it for good. The only way to somewhat revive a dead tag is OpenEPaperLink, with an AP (ESP32-S3+C6) on IEEE 802.15.4 (Thread). I tried that: slow updates, one picture in memory, dropped connections. So I wrote my own firmware. A tag becomes standalone: a picture frame waking on an NFC tap, or a slideshow of about 30 slides, with an optional OpenDisplay mode and an optional BTHome v2 beacon. Everything runs from a web page in Chrome over Web Bluetooth, no app and no account, installable as a PWA. Images sit in flash, raw or LZ4-compressed, with a thumbnail read back, and a built-in converter maps any photo to the panel's four colors, with crop, zoom, rotation, color correction, and a choice of dithering. The first flash needs an SWD programmer, later updates travel over Bluetooth, gated behind a required NFC tap so no one nearby can reflash",
       "cover_path": "./assets/d3fc37cf_7757581795640253505.jpg",
-      "updated": "1796060273",
+      "updated": "",
       "slug": "207441-pin16",
       "files_count": 0,
       "assets_count": 7,
@@ -42,6 +42,17 @@
       "slug": "207503-moonlight-esphome-firmware-for-yeelight-w4l",
       "files_count": 10,
       "assets_count": 13,
+      "logs_count": 0
+    },
+    "207586": {
+      "schema_version": 11,
+      "name": "LibreS3Lite: Open Firmware for Picooc S3 Lite",
+      "summary": "LibreS3Lite rescues Picooc S3 Lite Wi-Fi scales from cloud lock-in (sock999.picooc.us:999) and turns them into a fast, 100% local open-source smart scale. Unlike BLE scales needing a nearby phone or proxy, the built-in ESP8266EX talks directly to your network over Wi-Fi in ~1.2 seconds on 4 x AAA batteries using static IP and channel caching. Inside, a Holtek-class LQFP48 weighing MCU samples the load cells and 50 kHz BIA electrodes, then sends raw weight (0.1 kg) and raw impedance (1 Ohm) to the ESP8266EX over 9600 8N1 UART0 (0xAA frames, ~sum checksum, status=6 upload ACK). Includes all recovered BIA formulas (Body Fat, Muscle, Skeletal Muscle, Water, Bone, Protein, Visceral Fat, BMR, Metabolic Age, Ideal Weight) verified 10/10 against the official app. Supports Home Assistant MQTT Auto-Discovery, JSON Webhooks, openScale sync / Health Connect / Google Fit, Apple Health, SoftAP setup, and web OTA.",
+      "cover_path": "./assets/5a1ab9e6_1754781796643955604.jpg",
+      "updated": "",
+      "slug": "207586-libres3lite-open-firmware-for-picooc-s3-lite",
+      "files_count": 9,
+      "assets_count": 18,
       "logs_count": 0
     }
   },
@@ -405,6 +416,168 @@
       "name": "8921241795640474160.jpg",
       "sha256": "06ae41359794ba9690013e775ece0a7c8540453f31faac908982e766d752ad2d",
       "size": 428727
+    },
+    "207586:https://cdn.hackaday.io/files/2075868881359424/BH67F5250_60_70v180.pdf": {
+      "url": "https://cdn.hackaday.io/files/2075868881359424/BH67F5250_60_70v180.pdf",
+      "downloaded_from": "https://cdn.hackaday.io/files/2075868881359424/BH67F5250_60_70v180.pdf",
+      "storage": "git",
+      "path": "assets/1d81d27e_BH67F5250_60_70v180.pdf",
+      "name": "BH67F5250_60_70v180.pdf",
+      "sha256": "4c37e318a8c080d3c3fa98f063ab4f6774a0a56f6a10aa626e7faf8ea84fee2f",
+      "size": 3730173
+    },
+    "207586:https://cdn.hackaday.io/files/2075868881359424/LICENSE.txt": {
+      "url": "https://cdn.hackaday.io/files/2075868881359424/LICENSE.txt",
+      "downloaded_from": "https://cdn.hackaday.io/files/2075868881359424/LICENSE.txt",
+      "storage": "git",
+      "path": "assets/19f45e12_LICENSE.txt",
+      "name": "LICENSE.txt",
+      "sha256": "affd487fc52b1ade5af012126df55b98981e41428cd9b4e8e8ceeb93c01d9d0e",
+      "size": 1083
+    },
+    "207586:https://cdn.hackaday.io/files/2075868881359424/Picooc.pdf": {
+      "url": "https://cdn.hackaday.io/files/2075868881359424/Picooc.pdf",
+      "downloaded_from": "https://cdn.hackaday.io/files/2075868881359424/Picooc.pdf",
+      "storage": "git",
+      "path": "assets/82db62c3_Picooc.pdf",
+      "name": "Picooc.pdf",
+      "sha256": "7c6ee75026a6bee913ad0ec6bfb903bb62a28bd5c13875ed54b65dfcc9f9dd88",
+      "size": 709970
+    },
+    "207586:https://cdn.hackaday.io/files/2075868881359424/firmware.zip": {
+      "url": "https://cdn.hackaday.io/files/2075868881359424/firmware.zip",
+      "downloaded_from": "https://cdn.hackaday.io/files/2075868881359424/firmware.zip",
+      "storage": "git",
+      "path": "assets/abe81ad2_firmware.zip",
+      "name": "firmware.zip",
+      "sha256": "26f65951dc5672b47d36017ba132669f6ea9b6f86dc0f852f8f677b94b29208d",
+      "size": 275551
+    },
+    "207586:https://cdn.hackaday.io/files/2075868881359424/home_assistant_package.yaml": {
+      "url": "https://cdn.hackaday.io/files/2075868881359424/home_assistant_package.yaml",
+      "downloaded_from": "https://cdn.hackaday.io/files/2075868881359424/home_assistant_package.yaml",
+      "storage": "git",
+      "path": "assets/406ed4d9_home_assistant_package.yaml",
+      "name": "home_assistant_package.yaml",
+      "sha256": "a5c1f54732ca752b2699b1abe4d664a5d75f054537d6efb16ad85176813f674f",
+      "size": 14498
+    },
+    "207586:https://cdn.hackaday.io/files/2075868881359424/main.cpp": {
+      "url": "https://cdn.hackaday.io/files/2075868881359424/main.cpp",
+      "downloaded_from": "https://cdn.hackaday.io/files/2075868881359424/main.cpp",
+      "storage": "git",
+      "path": "assets/7be00040_main.cpp",
+      "name": "main.cpp",
+      "sha256": "be0060cf0ad13de6ccb3a75bdb739bcd65304114ab5f50ec56f420aaec356986",
+      "size": 20312
+    },
+    "207586:https://cdn.hackaday.io/files/2075868881359424/mqtt_bia_bridge.py": {
+      "url": "https://cdn.hackaday.io/files/2075868881359424/mqtt_bia_bridge.py",
+      "downloaded_from": "https://cdn.hackaday.io/files/2075868881359424/mqtt_bia_bridge.py",
+      "storage": "git",
+      "path": "assets/cccd5de8_mqtt_bia_bridge.py",
+      "name": "mqtt_bia_bridge.py",
+      "sha256": "ca8bb1b464bdf740959832e06d7a0cb8456a40f3c54454c6270d01454c06a897",
+      "size": 10984
+    },
+    "207586:https://cdn.hackaday.io/files/2075868881359424/picooc_bia.py": {
+      "url": "https://cdn.hackaday.io/files/2075868881359424/picooc_bia.py",
+      "downloaded_from": "https://cdn.hackaday.io/files/2075868881359424/picooc_bia.py",
+      "storage": "git",
+      "path": "assets/8a0350bf_picooc_bia.py",
+      "name": "picooc_bia.py",
+      "sha256": "f18e55d3a1638ce6f0fffc728fd5c4477e1ad657d58f2cd5d09121b936c58dc4",
+      "size": 17629
+    },
+    "207586:https://cdn.hackaday.io/files/2075868881359424/platformio.ini": {
+      "url": "https://cdn.hackaday.io/files/2075868881359424/platformio.ini",
+      "downloaded_from": "https://cdn.hackaday.io/files/2075868881359424/platformio.ini",
+      "storage": "git",
+      "path": "assets/a19b6d71_platformio.ini",
+      "name": "platformio.ini",
+      "sha256": "8ee83e88a58883157f74c834ffd4755a21adead67a7f107135ec559fa0cb5e27",
+      "size": 293
+    },
+    "207586:https://cdn.hackaday.io/images/1754781796643955604.jpg": {
+      "url": "https://cdn.hackaday.io/images/1754781796643955604.jpg",
+      "downloaded_from": "https://cdn.hackaday.io/images/1754781796643955604.jpg",
+      "storage": "git",
+      "path": "assets/5a1ab9e6_1754781796643955604.jpg",
+      "name": "1754781796643955604.jpg",
+      "sha256": "aa278f7590a1b7f78385dbb0e03b1ed71f57d8ca5a9a07fcc3f4a8a42c45779d",
+      "size": 182509
+    },
+    "207586:https://cdn.hackaday.io/images/2627341796730873825.jpg": {
+      "url": "https://cdn.hackaday.io/images/2627341796730873825.jpg",
+      "downloaded_from": "https://cdn.hackaday.io/images/2627341796730873825.jpg",
+      "storage": "git",
+      "path": "assets/68fceec6_2627341796730873825.jpg",
+      "name": "2627341796730873825.jpg",
+      "sha256": "eaca735723abedb72bb4dbf1d6de7fea5f7b0ea22088626d26d88a720dd64e03",
+      "size": 321939
+    },
+    "207586:https://cdn.hackaday.io/images/2805691796644462360.jpg": {
+      "url": "https://cdn.hackaday.io/images/2805691796644462360.jpg",
+      "downloaded_from": "https://cdn.hackaday.io/images/2805691796644462360.jpg",
+      "storage": "git",
+      "path": "assets/c056e0a9_2805691796644462360.jpg",
+      "name": "2805691796644462360.jpg",
+      "sha256": "51c97f3389ea75ada7d1d4e36af25c7babe804057c9658a1c836d8ee7929dab6",
+      "size": 174365
+    },
+    "207586:https://cdn.hackaday.io/images/4727151796729763108.jpg": {
+      "url": "https://cdn.hackaday.io/images/4727151796729763108.jpg",
+      "downloaded_from": "https://cdn.hackaday.io/images/4727151796729763108.jpg",
+      "storage": "git",
+      "path": "assets/b49c4f63_4727151796729763108.jpg",
+      "name": "4727151796729763108.jpg",
+      "sha256": "99c97c53193f2fc1d42dff883480024c2d33eab7a85f31a5fa39e59729356fb4",
+      "size": 537528
+    },
+    "207586:https://cdn.hackaday.io/images/6992171796644834860.jpg": {
+      "url": "https://cdn.hackaday.io/images/6992171796644834860.jpg",
+      "downloaded_from": "https://cdn.hackaday.io/images/6992171796644834860.jpg",
+      "storage": "git",
+      "path": "assets/14df55d0_6992171796644834860.jpg",
+      "name": "6992171796644834860.jpg",
+      "sha256": "923e56ec0ef68a0efb9f78745d6eb57824064d85928b4e8fa1c413918634f54b",
+      "size": 81734
+    },
+    "207586:https://cdn.hackaday.io/images/738941796645345226.jpg": {
+      "url": "https://cdn.hackaday.io/images/738941796645345226.jpg",
+      "downloaded_from": "https://cdn.hackaday.io/images/738941796645345226.jpg",
+      "storage": "git",
+      "path": "assets/f32bb290_738941796645345226.jpg",
+      "name": "738941796645345226.jpg",
+      "sha256": "be7089fee7b1c81eef1a52bdedc03c50e2f45c1f756b13a6d06d7e5c0e6e9d2a",
+      "size": 354858
+    },
+    "207586:https://cdn.hackaday.io/images/7568141796644183583.jpg": {
+      "url": "https://cdn.hackaday.io/images/7568141796644183583.jpg",
+      "downloaded_from": "https://cdn.hackaday.io/images/7568141796644183583.jpg",
+      "storage": "git",
+      "path": "assets/429a8a5e_7568141796644183583.jpg",
+      "name": "7568141796644183583.jpg",
+      "sha256": "1c700b4ecc45bb507cacfc2b705940aebd8d41f2d1316c19dcda1b9ffefcf885",
+      "size": 467950
+    },
+    "207586:https://cdn.hackaday.io/images/8397301796729917505.jpg": {
+      "url": "https://cdn.hackaday.io/images/8397301796729917505.jpg",
+      "downloaded_from": "https://cdn.hackaday.io/images/8397301796729917505.jpg",
+      "storage": "git",
+      "path": "assets/6c79a436_8397301796729917505.jpg",
+      "name": "8397301796729917505.jpg",
+      "sha256": "24b31bc446d87d9ef1e2afd04c725d16769eaf8513cd4a813a5923e86fa101eb",
+      "size": 494853
+    },
+    "207586:https://cdn.hackaday.io/images/9319461796645208198.jpg": {
+      "url": "https://cdn.hackaday.io/images/9319461796645208198.jpg",
+      "downloaded_from": "https://cdn.hackaday.io/images/9319461796645208198.jpg",
+      "storage": "git",
+      "path": "assets/b5e1048d_9319461796645208198.jpg",
+      "name": "9319461796645208198.jpg",
+      "sha256": "34fc0ab864cf425a62921376dfacb67faf314840ccc3f9610d0c91206e56cb09",
+      "size": 1070564
     }
   }
 }
