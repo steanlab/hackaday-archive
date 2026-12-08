@@ -5,18 +5,18 @@
       "name": "Zbee154",
       "summary": "ZBee154 turns surplus retail Hanshow Nebular 154 electronic shelf labels (Pro 154Q-N, Plus 154Q-N, and 154R-N) into open, cloud-free Zigbee 3.0 sleepy end devices for Home Assistant. Built on pvvx/ZigbeeTLc for the Telink TLSR8359 SoC and its 1.54\" 200×200 four-color (BWRY) e-paper panel, the firmware supports five built-in layouts (classic, sensor, alert, qr, chart), dark mode, 24 pixel-art icons, multilingual UTF-8 proportional fonts, an on-device QR code generator, and sparkline charts—streamed row by row with no framebuffer in retention RAM. Standard Zigbee clusters handle battery reporting, Identify, Poll Control, OTA updates, and an outgoing On/Off Toggle command when you tap the tag with an NFC phone. Verified on live hardware with Zigbee2MQTT 2.x and Home Assistant, with ready-to-use Blueprints and a ZHA custom quirk included.",
       "cover_path": "./assets/459be369_7181191796397025526.jpg",
-      "updated": "1796411478",
+      "updated": "",
       "slug": "207483-zbee154",
       "files_count": 4,
-      "assets_count": 10,
-      "logs_count": 0
+      "assets_count": 12,
+      "logs_count": 1
     },
     "207488": {
       "schema_version": 11,
       "name": "badge437",
       "summary": "badge437 turns a discarded 4.37-inch four-color electronic shelf label Hanshow Nebular Pro 437Q-N (480×176 pixels, Telink TLSR8258) into a wireless picture frame and e-paper badge controlled straight from Chrome or Edge over Web Bluetooth—no vendor gateway or app store needed. The custom firmware stores up to 24 compressed slides in flash, supports 4-color and 8-color dithering from an installable offline PWA control page, cycles slides on a timer or on an NFC phone tap, supports OpenDisplay direct writes, and handles Bluetooth OTA updates with automatic trial-and-rollback protection. Stage 1 requires a one-time wired flash using an RP2040 programmer bridge (backing up the tag's factory flash first); after that, every picture, setting, and firmware update runs wirelessly over Bluetooth. Released binaries, web console, tools, and documentation are free for personal, non-commercial use (source code for the firmware remains closed).",
       "cover_path": "./assets/46f072e1_7850131796132824154.jpg",
-      "updated": "",
+      "updated": "1796411206",
       "slug": "207488-badge437",
       "files_count": 4,
       "assets_count": 10,
@@ -578,6 +578,24 @@
       "name": "9319461796645208198.jpg",
       "sha256": "34fc0ab864cf425a62921376dfacb67faf314840ccc3f9610d0c91206e56cb09",
       "size": 1070564
+    },
+    "207483:https://cdn.hackaday.io/images/1284021796748063002.jpg": {
+      "url": "https://cdn.hackaday.io/images/1284021796748063002.jpg",
+      "downloaded_from": "https://cdn.hackaday.io/images/1284021796748063002.jpg",
+      "storage": "git",
+      "path": "assets/b469f6bb_1284021796748063002.jpg",
+      "name": "1284021796748063002.jpg",
+      "sha256": "9527db51f2b16e7bb7e759cd496d7111b2fb7c8e96259db7c209c6aa2f4ad7cc",
+      "size": 623566
+    },
+    "207483:https://cdn.hackaday.io/images/6766901796747893257.jpg": {
+      "url": "https://cdn.hackaday.io/images/6766901796747893257.jpg",
+      "downloaded_from": "https://cdn.hackaday.io/images/6766901796747893257.jpg",
+      "storage": "git",
+      "path": "assets/0ec59ab9_6766901796747893257.jpg",
+      "name": "6766901796747893257.jpg",
+      "sha256": "1671ea7ccd4a3bae9f104651a36128696ff9ada9061b9af3a25620b401eb7eaf",
+      "size": 464134
     }
   }
 }

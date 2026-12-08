@@ -90,9 +90,16 @@ Tested live against Home Assistant and Zigbee2MQTT 2.x using an ESP32-C6 coordin
 
 ## Gallery
 
+![](./assets/b469f6bb_1284021796748063002.jpg)
 ![](./assets/6be74d19_2426391796048001101.jpg)
 ![](./assets/ac09da77_3116071796048025672.jpg)
 ![](./assets/2007f405_431631796047992867.jpg)
 ![](./assets/c1bb4d34_598331796398574063.jpg)
+![](./assets/0ec59ab9_6766901796747893257.jpg)
 ![](./assets/6033525d_7105181796047982603.jpg)
 ![](./assets/459be369_7181191796397025526.jpg)
+
+
+## Project Logs
+
+- [Update: Added Hanshow Stellar Pro-154R-N-E4HW (BWR) support](logs/001-update-added-hanshow-stellar-pro-154r-n-e4hw-bwr-support.md)
