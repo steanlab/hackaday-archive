@@ -36,7 +36,7 @@ I like cheap, low-energy things, they fit my ecological view of technology. E-in
 
 Though to be fair, sometimes you can even find these awesome little gadgets just lying around on the street, in the trash...
 
-![]()
+![](./assets/c5b9c4c6_2714871796044603616.jpg)
 
 
 ---
