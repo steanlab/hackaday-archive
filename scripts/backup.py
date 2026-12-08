@@ -22,7 +22,7 @@ ENV_USERNAME = os.environ.get("HACKADAY_USERNAME", "").strip()
 MANUAL_PROJECT_IDS = os.environ.get("HACKADAY_PROJECT_IDS", "").strip()
 REPO = os.environ["REPO"]
 
-SCHEMA_VERSION = 11
+SCHEMA_VERSION = 12
 MAX_GIT_FILE_BYTES = 20 * 1024 * 1024
 
 STATE_FILE = Path("state/manifest.json")
@@ -332,9 +332,24 @@ def clean_soup(html: str, strip_prose_ui: bool = True) -> BeautifulSoup:
         for el in soup.select(sel):
             el.decompose()
 
+    # Поднимаем lazy-loading ссылки из data-src / data-original / data-lazy / srcset в src
     for img in soup.find_all("img"):
-        src = img.get("src") or img.get("data-src") or ""
-        if is_small_avatar_url(src):
+        real_src = ""
+        for attr in ("data-src", "data-original", "data-lazy", "data-cfsrc", "data-full", "data-large", "src"):
+            cand = (img.get(attr) or "").strip()
+            if cand and not cand.startswith("data:") and "/img/placeholder" not in cand:
+                real_src = cand
+                break
+        if not real_src and img.get("srcset"):
+            first_src = img["srcset"].split(",")[0].strip().split(" ")[0].strip()
+            if first_src and not first_src.startswith("data:"):
+                real_src = first_src
+        if real_src:
+            img["src"] = real_src
+
+    for img in soup.find_all("img"):
+        src = (img.get("src") or "").strip()
+        if not src or src.startswith("data:") or is_small_avatar_url(src):
             img.decompose()
 
     for el in soup.find_all(["span", "time", "small", "p", "div"]):
@@ -362,8 +377,10 @@ def clean_soup(html: str, strip_prose_ui: bool = True) -> BeautifulSoup:
 
     for tag, attr in (("a", "href"), ("img", "src")):
         for el in soup.find_all(tag):
-            val = el.get(attr, "")
-            if val.startswith("/") and not val.startswith("//"):
+            val = (el.get(attr) or "").strip()
+            if val.startswith("//"):
+                el[attr] = f"https:{val}"
+            elif val.startswith("/"):
                 el[attr] = f"https://hackaday.io{val}"
     return soup
 
@@ -471,7 +488,7 @@ def extract_cdn_from_fragment(html_fragment: str) -> set[str]:
         cls = " ".join(img.get("class") or []).lower()
         if "avatar" in cls:
             continue
-        for attr in ("data-src", "data-full", "data-large", "src"):
+        for attr in ("data-src", "data-original", "data-lazy", "data-cfsrc", "data-full", "data-large", "src"):
             src = normalize_cdn_url(img.get(attr, ""))
             if "cdn.hackaday.io/" in src and not is_small_avatar_url(src):
                 urls.add(canonical_cdn_url(src))
@@ -518,7 +535,6 @@ def extract_gallery_images(gallery_html: str, overview_html: str) -> list[str]:
                 for u in extract_cdn_from_fragment(str(g)):
                     add_u(u)
 
-    # Строгая сортировка чтобы порядок в ## Gallery никогда не прыгал между запусками!
     return sorted(urls)
 
 
