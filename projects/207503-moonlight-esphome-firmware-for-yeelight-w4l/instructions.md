@@ -29,7 +29,7 @@ Cloud-free ESPHome firmware for Yeelight W4L (ESP32): factory color matrix, circ
   Adapter TX  -> Bulb RX (GPIO3)  
   Bulb IO0    -> Bulb GND (connect before powering on to enter download mode)
 
-  ![]()
+  ![](./assets/22e2db22_9717411796139102331.jpg)
 
   Verify communication with esptool (v5 hyphenated syntax):
 

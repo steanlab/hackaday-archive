@@ -39,13 +39,13 @@ Opening the scale reveals a clean dual-MCU design built to save battery power wh
 
 1. Main Measurement MCU: An LQFP48 microcontroller (OEM laser marking B851K008EG2 / A1) paired with a 4-pin GND / PA0 / PA2 / VDD Holtek ICP programming footprint (Holtek BH67F525x / BH67F276x smart-scale SoC class).
 
-![]()
+![](./assets/c056e0a9_2805691796644462360.jpg)
 
 It wakes on platform load, samples the four half-bridge strain gauges via an integrated 24-bit Delta-Sigma ADC, drives the 50 kHz BIA circuit across the ITO glass electrodes, runs the through-glass LED matrix, handles the reset button, and gates power to the Wi-Fi module. Its internal EEPROM holds factory load-cell calibration, so this chip is left completely untouched.
 
 2. Wi-Fi Module: An ESP8266EX (26 MHz crystal, 4 MB EON EN25Q32 SPI flash, no BLE hardware).
 
-![]()
+![](./assets/14df55d0_6992171796644834860.jpg)
 
 Firmware analysis confirms zero direct GPIO connections between the ESP8266EX and the scale sensors, display, or buttons. Everything flows strictly over UART0. Because the ESP8266EX sits behind a 3.3 V regulator, its internal ADC\_VCC reading remains flat at ~3.3 V until the 4 x AAA batteries are nearly dead, while low-battery "Lo" warnings are handled natively on-screen by the Holtek MCU.
 

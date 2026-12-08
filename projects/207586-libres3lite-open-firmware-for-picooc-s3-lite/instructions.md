@@ -16,11 +16,11 @@ Cloud-free ESP8266 firmware & native BIA math for Picooc S3 Lite Wi-Fi scales: M
 
   The first attachment consists of four plastic retaining clips that hold the load-cell mounting plates. These clips use snap-fit hooks and are made of relatively flexible plastic, so they can be released without much force. Use a thin, rigid metal tool, such as a putty knife or metal spatula, to gently release the clips.
 
-  ![]()
+  ![](./assets/b49c4f63_4727151796729763108.jpg)
 
   The second attachment is a circular piece of double-sided adhesive tape located on the raised section of the battery compartment, bonding it to the underside of the glass platform.
 
-  ![]()
+  ![](./assets/6c79a436_8397301796729917505.jpg)
 
   Before attempting to separate the platform, use a hair dryer to warm the approximate area of the glass directly above the battery compartment. This will soften the adhesive.
 
@@ -31,7 +31,7 @@ Cloud-free ESP8266 firmware & native BIA math for Picooc S3 Lite Wi-Fi scales: M
 
   With the scale open and the batteries removed, locate the onboard ESP8266EX pads. Supply a clean 3.3 V power rail (>= 500 mA) rather than relying on weak 3.3 V regulators on cheap USB-UART adapters. Wire USB-UART TX to GPIO3 (U0RXD), RX to GPIO1 (U0TXD), GND to GND, and tie GPIO0 to GND to enter UART bootloader mode.
 
-  ![]()
+  ![](./assets/68fceec6_2627341796730873825.jpg)
 
   Read the full 4 MB flash twice and verify matching SHA-256 hashes before modifying anything:
 
