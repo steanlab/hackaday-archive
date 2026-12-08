@@ -1,1 +1,7 @@
-[]
+[
+  {
+    "title": "Update: Added Hanshow Stellar Pro-154R-N-E4HW (BWR) support",
+    "url": "https://hackaday.io/project/207483/log/253823-update-added-hanshow-stellar-pro-154r-n-e4hw-bwr-support",
+    "body": "<div class=\"container post-content\">\n<p><span class=\"ng-star-inserted\">ZBee154 now supports the Hanshow Stellar Pro-154R-N-E4HW (1.54 inch, 200x200, black, white, red) alongside the Hanshow Nebular 154 BWRY lineup (Nebular-154R-N, Nebular-Plus-154Q-N, and Nebular-Pro-154Q-N).</span></p><figure><img class=\"lazy\" data-src=\"https://cdn.hackaday.io/images/6766901796747893257.jpg\" src=\"https://cdn.hackaday.io/images/6766901796747893257.jpg\"/></figure><p><span class=\"ng-star-inserted\">Firmware binaries are now split by hardware model: use ZBee154-Nebular154 (IMAGE_TYPE 0x8154) for Nebular BWRY tags and ZBee154-StellarPro154R (IMAGE_TYPE 0x8155) for Stellar Pro-154R-N BWR tags. Make sure to flash the .bin matching your specific tag, as the two boards use different display pinouts and controllers.</span></p>\n<p><span class=\"ng-star-inserted\">On BWR panels, yellow accents automatically fall back to red, while the existing Zigbee2MQTT converter, ZHA quirk, and Home Assistant Blueprints work out of the box with no changes needed.<br/><br/></span></p><p>p.s. The contact layout for the first 1-wire flash is different on this model compared to the Nebular ones. The pads are right under the battery, so you don't need to open up the case.</p><figure><img class=\"lazy\" data-src=\"https://cdn.hackaday.io/images/1284021796748063002.jpg\" src=\"https://cdn.hackaday.io/images/1284021796748063002.jpg\"/></figure>\n</div>"
+  }
+]

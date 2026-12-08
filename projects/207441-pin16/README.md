@@ -16,7 +16,7 @@
 - [Hackaday.io post about pin16](https://hackaday.com/2026/11/20/e-paper-price-tags-become-picture-frames/)
 - [Live Control Console (Chrome / Edge) with PWA](https://steanlab.github.io/pin16/)
 
-**Разделы**: [Файлы и медиа](files.md)
+**Разделы**: [Инструкции по сборке](instructions.md) | [Файлы и медиа](files.md)
 
 ## Details
 
