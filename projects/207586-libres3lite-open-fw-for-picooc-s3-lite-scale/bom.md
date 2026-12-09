@@ -1,6 +1,6 @@
 [← К проекту](README.md)
 
-# BOM — LibreS3Lite: Open Firmware for Picooc S3 Lite
+# BOM — LibreS3Lite: Open FW for Picooc S3 Lite Scale
 
 | component |
 |---|

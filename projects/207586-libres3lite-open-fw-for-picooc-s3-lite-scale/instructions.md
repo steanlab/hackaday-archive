@@ -1,10 +1,10 @@
 [← К проекту](README.md)
 
-# LibreS3Lite: Open Firmware for Picooc S3 Lite — Build Instructions
+# LibreS3Lite: Open FW for Picooc S3 Lite Scale — Build Instructions
 
-# [LibreS3Lite: Open Firmware for Picooc S3 Lite](https://hackaday.io/project/207586-libres3lite-open-firmware-for-picooc-s3-lite)
+# [LibreS3Lite: Open FW for Picooc S3 Lite Scale](https://hackaday.io/project/207586-libres3lite-open-fw-for-picooc-s3-lite-scale)
 
-Cloud-free ESP8266 firmware & native BIA math for Picooc S3 Lite Wi-Fi scales: MQTT, Home Assistant, Webhooks & Health Connect.
+Open-source local Wi-Fi firmware & offline BIA stack for Picooc S3 Lite (ESP8266EX) scales with HA MQTT Discovery, Webhooks, and OTA.
 
 [Siarhei Besarab](https://hackaday.io/steanlab)
 

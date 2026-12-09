@@ -7,6 +7,14 @@
     {
       "title": "Reddit Discussion (r/homeassistant)",
       "url": "https://www.reddit.com/r/homeassistant/comments/1yfusr3/my_clouddead_picooc_s3_lite_scale_now_reports/"
+    },
+    {
+      "title": "New Firmware Keeps A Smart Scale Off The Cloud",
+      "url": "https://www.electronicsforu.com/news/new-firmware-keeps-a-smart-scale-off-the-cloud"
+    },
+    {
+      "title": "Home Assistant Community - Share your Projects",
+      "url": "https://community.home-assistant.io/t/libres3lite-cloud-free-esp8266-firmware-local-bia-math-for-picooc-s3-lite-scales-mqtt-yaml/1038477"
     }
   ],
   "tags": [

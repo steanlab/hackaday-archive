@@ -5,7 +5,7 @@
       "name": "Zbee154",
       "summary": "ZBee154 turns surplus retail Hanshow Nebular 154 electronic shelf labels (Pro 154Q-N, Plus 154Q-N, and 154R-N) into open, cloud-free Zigbee 3.0 sleepy end devices for Home Assistant. Built on pvvx/ZigbeeTLc for the Telink TLSR8359 SoC and its 1.54\" 200×200 four-color (BWRY) e-paper panel, the firmware supports five built-in layouts (classic, sensor, alert, qr, chart), dark mode, 24 pixel-art icons, multilingual UTF-8 proportional fonts, an on-device QR code generator, and sparkline charts—streamed row by row with no framebuffer in retention RAM. Standard Zigbee clusters handle battery reporting, Identify, Poll Control, OTA updates, and an outgoing On/Off Toggle command when you tap the tag with an NFC phone. Verified on live hardware with Zigbee2MQTT 2.x and Home Assistant, with ready-to-use Blueprints and a ZHA custom quirk included.",
       "cover_path": "./assets/459be369_7181191796397025526.jpg",
-      "updated": "1796748070",
+      "updated": "",
       "slug": "207483-zbee154",
       "files_count": 4,
       "assets_count": 12,
@@ -16,7 +16,7 @@
       "name": "badge437",
       "summary": "badge437 turns a discarded 4.37-inch four-color electronic shelf label Hanshow Nebular Pro 437Q-N (480×176 pixels, Telink TLSR8258) into a wireless picture frame and e-paper badge controlled straight from Chrome or Edge over Web Bluetooth—no vendor gateway or app store needed. The custom firmware stores up to 24 compressed slides in flash, supports 4-color and 8-color dithering from an installable offline PWA control page, cycles slides on a timer or on an NFC phone tap, supports OpenDisplay direct writes, and handles Bluetooth OTA updates with automatic trial-and-rollback protection. Stage 1 requires a one-time wired flash using an RP2040 programmer bridge (backing up the tag's factory flash first); after that, every picture, setting, and firmware update runs wirelessly over Bluetooth. Released binaries, web console, tools, and documentation are free for personal, non-commercial use (source code for the firmware remains closed).",
       "cover_path": "./assets/46f072e1_7850131796132824154.jpg",
-      "updated": "",
+      "updated": "1796411206",
       "slug": "207488-badge437",
       "files_count": 4,
       "assets_count": 10,
@@ -46,13 +46,13 @@
     },
     "207586": {
       "schema_version": 13,
-      "name": "LibreS3Lite: Open Firmware for Picooc S3 Lite",
-      "summary": "LibreS3Lite rescues Picooc S3 Lite Wi-Fi scales from cloud lock-in (sock999.picooc.us:999) and turns them into a fast, 100% local open-source smart scale. Unlike BLE scales needing a nearby phone or proxy, the built-in ESP8266EX talks directly to your network over Wi-Fi in ~1.2 seconds on 4 x AAA batteries using static IP and channel caching. Inside, a Holtek-class LQFP48 weighing MCU samples the load cells and 50 kHz BIA electrodes, then sends raw weight (0.1 kg) and raw impedance (1 Ohm) to the ESP8266EX over 9600 8N1 UART0 (0xAA frames, ~sum checksum, status=6 upload ACK). Includes all recovered BIA formulas (Body Fat, Muscle, Skeletal Muscle, Water, Bone, Protein, Visceral Fat, BMR, Metabolic Age, Ideal Weight) verified 10/10 against the official app. Supports Home Assistant MQTT Auto-Discovery, JSON Webhooks, openScale sync / Health Connect / Google Fit, Apple Health, SoftAP setup, and web OTA.",
+      "name": "LibreS3Lite: Open FW for Picooc S3 Lite Scale",
+      "summary": "LibreS3Lite rescues Picooc S3 Lite Wi-Fi scales (ESP8266EX revision) from proprietary cloud lock-in and turns them into a fast, 100% local open-source smart scale. Unlike BLE scales needing a nearby phone or proxy, the built-in ESP8266EX talks directly to your network over Wi-Fi in ~1.2 seconds on 4 x AAA batteries using static IP and channel caching. Inside, a Holtek-class LQFP48 weighing MCU samples the load cells and 50 kHz BIA electrodes, then sends raw weight (0.1 kg) and raw impedance (1 Ohm) to the ESP8266EX over 9600 8N1 UART0 (0xAA frames, ~sum checksum, status=6 upload ACK). Includes all recovered BIA formulas (Body Fat, Muscle, Skeletal Muscle, Water, Bone, Protein, Visceral Fat, BMR, Metabolic Age, Ideal Weight) verified against the official app. Supports Home Assistant MQTT Auto-Discovery, multi-user profile matching, JSON Webhooks, openScale sync / Health Connect / Google Fit, Apple Health, CRC-protected LittleFS offline buffering, Captive Portal setup, and LAN/web OTA",
       "cover_path": "./assets/5a1ab9e6_1754781796643955604.jpg",
       "updated": "",
-      "slug": "207586-libres3lite-open-firmware-for-picooc-s3-lite",
-      "files_count": 9,
-      "assets_count": 18,
+      "slug": "207586-libres3lite-open-fw-for-picooc-s3-lite-scale",
+      "files_count": 10,
+      "assets_count": 19,
       "logs_count": 0
     }
   },
@@ -459,8 +459,8 @@
       "storage": "git",
       "path": "assets/406ed4d9_home_assistant_package.yaml",
       "name": "home_assistant_package.yaml",
-      "sha256": "a5c1f54732ca752b2699b1abe4d664a5d75f054537d6efb16ad85176813f674f",
-      "size": 14498
+      "sha256": "8efa21f4eb10b3d8679a50374b2bd91cdd3be96adc7564afbe2c2416647e7541",
+      "size": 22668
     },
     "207586:https://cdn.hackaday.io/files/2075868881359424/main.cpp": {
       "url": "https://cdn.hackaday.io/files/2075868881359424/main.cpp",
@@ -468,8 +468,8 @@
       "storage": "git",
       "path": "assets/7be00040_main.cpp",
       "name": "main.cpp",
-      "sha256": "be0060cf0ad13de6ccb3a75bdb739bcd65304114ab5f50ec56f420aaec356986",
-      "size": 20312
+      "sha256": "57665b2b1a4ae121437fd66aa2f9491206de1876a973aafce0d98a5f866d294f",
+      "size": 40828
     },
     "207586:https://cdn.hackaday.io/files/2075868881359424/mqtt_bia_bridge.py": {
       "url": "https://cdn.hackaday.io/files/2075868881359424/mqtt_bia_bridge.py",
@@ -477,8 +477,8 @@
       "storage": "git",
       "path": "assets/cccd5de8_mqtt_bia_bridge.py",
       "name": "mqtt_bia_bridge.py",
-      "sha256": "ca8bb1b464bdf740959832e06d7a0cb8456a40f3c54454c6270d01454c06a897",
-      "size": 10984
+      "sha256": "0c2d40672fa3c62f1af16bf6afd92e54d63be0c707bab174911d3fad8ba1ea18",
+      "size": 19442
     },
     "207586:https://cdn.hackaday.io/files/2075868881359424/picooc_bia.py": {
       "url": "https://cdn.hackaday.io/files/2075868881359424/picooc_bia.py",
@@ -486,8 +486,8 @@
       "storage": "git",
       "path": "assets/8a0350bf_picooc_bia.py",
       "name": "picooc_bia.py",
-      "sha256": "f18e55d3a1638ce6f0fffc728fd5c4477e1ad657d58f2cd5d09121b936c58dc4",
-      "size": 17629
+      "sha256": "e054faa2916ecce616de66e64222fd375b938845a86f3fafe50b99a1cd5ec6d7",
+      "size": 20022
     },
     "207586:https://cdn.hackaday.io/files/2075868881359424/platformio.ini": {
       "url": "https://cdn.hackaday.io/files/2075868881359424/platformio.ini",
@@ -504,8 +504,8 @@
       "storage": "git",
       "path": "assets/5a1ab9e6_1754781796643955604.jpg",
       "name": "1754781796643955604.jpg",
-      "sha256": "aa278f7590a1b7f78385dbb0e03b1ed71f57d8ca5a9a07fcc3f4a8a42c45779d",
-      "size": 182509
+      "sha256": "143352f60fcb3bc6e04cf720eac7ef3a71f93bc02fade5b74df4c193e0436697",
+      "size": 208118
     },
     "207586:https://cdn.hackaday.io/images/2627341796730873825.jpg": {
       "url": "https://cdn.hackaday.io/images/2627341796730873825.jpg",
@@ -513,8 +513,8 @@
       "storage": "git",
       "path": "assets/68fceec6_2627341796730873825.jpg",
       "name": "2627341796730873825.jpg",
-      "sha256": "eaca735723abedb72bb4dbf1d6de7fea5f7b0ea22088626d26d88a720dd64e03",
-      "size": 321939
+      "sha256": "4a5101e76196f599e6a75a8ebbf56504366668528b77d5cc83348b7863779b45",
+      "size": 347835
     },
     "207586:https://cdn.hackaday.io/images/2805691796644462360.jpg": {
       "url": "https://cdn.hackaday.io/images/2805691796644462360.jpg",
@@ -558,8 +558,8 @@
       "storage": "git",
       "path": "assets/429a8a5e_7568141796644183583.jpg",
       "name": "7568141796644183583.jpg",
-      "sha256": "1c700b4ecc45bb507cacfc2b705940aebd8d41f2d1316c19dcda1b9ffefcf885",
-      "size": 467950
+      "sha256": "5851d5f410cfdafd049cfb4a13e262d2cc51c933e8b3281fe4f7b388f3f0106a",
+      "size": 433275
     },
     "207586:https://cdn.hackaday.io/images/8397301796729917505.jpg": {
       "url": "https://cdn.hackaday.io/images/8397301796729917505.jpg",
@@ -596,6 +596,24 @@
       "name": "6766901796747893257.jpg",
       "sha256": "1671ea7ccd4a3bae9f104651a36128696ff9ada9061b9af3a25620b401eb7eaf",
       "size": 464134
+    },
+    "207586:https://cdn.hackaday.io/files/2075868881359424/firmware.bin": {
+      "url": "https://cdn.hackaday.io/files/2075868881359424/firmware.bin",
+      "downloaded_from": "https://cdn.hackaday.io/files/2075868881359424/firmware.bin",
+      "storage": "git",
+      "path": "assets/66b48549_firmware.bin",
+      "name": "firmware.bin",
+      "sha256": "323a04791b1153156972a7c23eb39f6836ccca5e5a2d9831d3abee903c7afe43",
+      "size": 399584
+    },
+    "207586:https://cdn.hackaday.io/files/2075868881359424/home_assistant_bridge_automations.yaml": {
+      "url": "https://cdn.hackaday.io/files/2075868881359424/home_assistant_bridge_automations.yaml",
+      "downloaded_from": "https://cdn.hackaday.io/files/2075868881359424/home_assistant_bridge_automations.yaml",
+      "storage": "git",
+      "path": "assets/cb3a5381_home_assistant_bridge_automations.yaml",
+      "name": "home_assistant_bridge_automations.yaml",
+      "sha256": "522ed53e7463db993b3a2a65f957afeffd56509dc6a57e112a3cf55d5ab1ae6c",
+      "size": 1956
     }
   }
 }

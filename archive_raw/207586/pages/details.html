@@ -9,7 +9,7 @@
     
     
 
-<title>LibreS3Lite: Open Firmware for Picooc S3 Lite | Details | Hackaday.io</title>
+<title>LibreS3Lite: Open FW for Picooc S3 Lite Scale | Details | Hackaday.io</title>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#333333">
@@ -65,7 +65,7 @@
 <meta property="og:type" content="website" />
 
 
-    <meta property="og:url" content="https://hackaday.io/project/project/207586-libres3lite-open-firmware-for-picooc-s3-lite/log/undefined-">
+    <meta property="og:url" content="https://hackaday.io/project/project/207586-libres3lite-open-fw-for-picooc-s3-lite-scale/log/undefined-">
 
 <meta property="og:title" content=" | Details | Hackaday.io">
 <meta property="og:description" content="&lt;h2&gt;WHY THIS PROJECT EXISTS&lt;/h2&gt;
@@ -163,7 +163,7 @@
                         <div class="hfr-navbar-item">
                             <div class="hfr-buttons">
                                 <a href="/signup" class="hfr-button hfr-is-primary hfr-is-outlined">Sign up</a>
-                                <a href="/signin?returnUrl=%2Fproject%2F207586-libres3lite-open-firmware-for-picooc-s3-lite%2Fdetails" class="hfr-button hfr-is-text">Log in</a>
+                                <a href="/signin?returnUrl=%2Fproject%2F207586-libres3lite-open-fw-for-picooc-s3-lite-scale%2Fdetails" class="hfr-button hfr-is-text">Log in</a>
                             </div>
                         </div>
                     </div>
@@ -211,9 +211,9 @@
 
             <h1>Project Details</h1>
             <p class="description-title">
-                For <a href="/project/207586">LibreS3Lite: Open Firmware for Picooc S3 Lite</a>
+                For <a href="/project/207586">LibreS3Lite: Open FW for Picooc S3 Lite Scale</a>
             </p>
-            <p class="description-summary">Cloud-free ESP8266 firmware &amp; native BIA math for Picooc S3 Lite Wi-Fi scales: MQTT, Home Assistant, Webhooks &amp; Health Connect.</p>
+            <p class="description-summary">Open-source local Wi-Fi firmware &amp; offline BIA stack for Picooc S3 Lite (ESP8266EX) scales with HA MQTT Discovery, Webhooks, and OTA.</p>
             <div class="description-metainfo">
                 <span class="identity-card" data-id="1917002"><a href="/steanlab"><img     src="https://cdn.hackaday.io/images/resize/24x24/9917201794737289560.jpg"     alt="siarhei-besarab" />Siarhei Besarab</a></span>
                 <span class="bull">&bull;</span><span class='time-card' style='margin: 0' title='12/07/2026 at 09:44'>2 days ago</span>
@@ -275,6 +275,7 @@
 
 <p>Key commands:</p>
 
+
 <p>0x54 (New Measurement): Delivers 4-byte UTC timestamp, 2-byte raw Weight in 0.1 kg units (e.g. 700 = 70.0 kg), 2-byte raw 50 kHz Impedance in 1 Ohm units (e.g. 450 = 450 Ohm), and 1-byte RTS_S counter. ESP replies with 0xAA 0x05 0xF1 0x54 0xB0.<br>0x55 (Time Sync): Requests 4-byte UTC time from ESP8266 (replies with 0x55 + 4B BE UTC if synced).<br>0x56 (RTC Offset): Sends clock difference data (replies with 0x56 ACK).<br>0x5A (Status Poll): Polled repeatedly by the scale MCU to update the screen Wi-Fi icon and determine when to cut ESP8266 power. Key status bytes returned in [0x5A, status]: 0/1 = disconnected, 3 = Wi-Fi GOT_IP, 4 = upload in progress, 6 = upload ACK succeeded, 7 = saved offline after 30 s upload timeout, 8 = Wi-Fi reset / setup mode active.<br>0x5B (Session Reset): Clears active measurement state (replies 0x5B, 0x01).<br>0x5C (Reset Button): Sent when holding the scale button, used by custom firmware to launch a SoftAP Wi-Fi setup portal and OTA interface (replies 0x5C, 0x08).<br>0x5D / 0x5E (Offline Buffer): Checks offline state and stores 12-byte measurement records when Wi-Fi is unavailable.</p>
 
 
@@ -316,9 +317,12 @@
 
 <p>10. Multi-User Auto-Matching:<br>Households are matched automatically within &#xB1;3.0 kg (&#xB1;1.5 kg for children &lt;= 30 kg), narrowing to &#xB1;1.5 kg and &#xB1;20-50 Ohm impedance when multiple profiles overlap.</p>
 
+
 <h2>REAL-WORLD VERIFICATION</h2>
 
+
 <p>Tested live against official PICOOC app outputs for an anonymized adult reference profile (35-year-old male, 175 cm, smoothed impedance 520 Ohm, with live UART capture confirming 0x5A status polling and checksums at 9600/115200):<br></p>
+
 
 <p>60.5 kg reading (App vs S3LiteScale formulas):<br>BMI: 19.8 vs 19.8<br>Body Fat: 14.7% vs 14.7%<br>Body Muscle: 80.8% vs 80.8%<br>Water: 61.1% vs 61.1%<br>Bone Mass: 2.7 kg vs 2.7 kg<br>Protein: 19.7% vs 19.7%<br>Skeletal Muscle: 49.1% vs 49.1%<br>Visceral Fat: 4 vs 4<br>BMR: 1534 kcal vs 1534 kcal<br>Metabolic Age: 33 vs 33</p>
 
@@ -326,22 +330,17 @@
 <p>60.4 kg reading (App vs S3LiteScale formulas):<br>BMI: 19.7 vs 19.7<br>Body Fat: 14.6% vs 14.6%<br>Body Muscle: 80.9% vs 80.9%<br>Water: 61.2% vs 61.2%<br>Bone Mass: 2.7 kg vs 2.7 kg<br>Protein: 19.7% vs 19.7%<br>Skeletal Muscle: 49.1% vs 49.1%<br>Visceral Fat: 4 vs 4<br>BMR: 1533 kcal vs 1533 kcal<br>Metabolic Age: 33 vs 33</p>
 
 
-<h2>OPEN-SOURCE INTEGRATIONS &amp; ECOSYSTEM</h2>
+<h2>OPEN-SOURCE INTEGRATIONS &amp; ECOSYSTEM</h2><p>Because this hardware has native Wi-Fi and open local protocols, integration matches or beats modern smart scales without touching proprietary clouds:</p>
 
+<p>Home Assistant (MQTT Auto-Discovery) &amp; Zigbee2MQTT Coexistence: The scale publishes raw weight, impedance, Wi-Fi signal, and upload duration directly into Home Assistant as native sensors compatible with standard dashboards and Lovelace cards (such as body-miscale-card). If you already run Zigbee2MQTT and Home Assistant on a laptop, Raspberry Pi, or mini-PC, the scale connects straight to your existing Mosquitto MQTT broker over Wi-Fi without needing Zigbee pairing or a BLE proxy. For multi-user households, the included Python MQTT BIA bridge (also ready for Docker Compose) supports birth-date age tracking, disk-backed unassigned queues, and automatic Home Assistant select controls (&quot;Next Weigh-In Profile&quot; and &quot;Assign Pending Weigh-In&quot;) via MQTT Discovery with zero manual YAML required, plus optional two-way Home Assistant Companion App Actionable Notifications (iOS &amp; Android) via picooc/s3lite/assign.</p>
 
-<p>Because this hardware has native Wi-Fi and open local protocols, integration matches or beats modern smart scales without touching proprietary clouds:</p>
-
-
-<p>Home Assistant (MQTT Auto-Discovery) &amp; Zigbee2MQTT Coexistence: The scale publishes raw weight, impedance, and Wi-Fi signal directly into Home Assistant as native sensors compatible with standard dashboards and Lovelace cards (such as body-miscale-card). If you already run Zigbee2MQTT and Home Assistant on a laptop, Raspberry Pi, or mini-PC, the scale connects straight to your existing Mosquitto MQTT broker over Wi-Fi without needing Zigbee pairing or a BLE proxy. Ambiguous multi-user readings trigger two-way Home Assistant Companion App Actionable Notifications (iOS &amp; Android) to assign profiles via picooc/s3lite/assign.</p>
-
-
-<p>Universal JSON Webhooks &amp; Unit Switching: An optional HTTP POST Webhook feeds Node-RED, openHAB, Domoticz, InfluxDB + Grafana, or any custom REST endpoint. Both Metric (kg, cm) and Imperial (lb, ft-in like 5&apos;9&quot;) workflows are supported across the SoftAP setup portal, Python BIA calculator, multi-user MQTT bridge, and Home Assistant templates (including optional manual waist-to-hip ratio tracking).</p>
-
+<p>Universal JSON Webhooks &amp; Unit Switching: An optional HTTP POST Webhook (plain http://) feeds Node-RED, openHAB, Domoticz, InfluxDB + Grafana, or any custom REST endpoint, with independent MQTT and Webhook delivery tracking so neither destination loses data. Both Metric (kg, cm) and Imperial (lb, ft-in like 5&apos;9&quot;) workflows are supported across the setup portal, standalone Python BIA calculator, multi-user MQTT bridge, and Home Assistant templates (including metabolic age, status grading, and optional waist-to-hip ratio tracking). Weight-only measurements (such as stepping on with socks) skip synthetic BIA guesses, and a configurable minimum weight filter (3.0 kg default) ignores accidental taps.</p>
 
 <p>Mobile Health Sync (Android Health Connect / Google Fit &amp; Apple Health): On Android, open-source openScale and openScale sync bridge MQTT topics directly into Android Health Connect (updating Google Fit automatically) as well as Wger and InfluxDB. On iOS, Apple Shortcuts can pull measurements from Home Assistant straight into Apple Health.</p>
 
+<p>Offline Resilience &amp; Maintenance: If Wi-Fi or the host server goes offline, up to 64 CRC-8 protected measurements buffer in LittleFS and flush atomically on the next wake cycle. Holding the scale&apos;s factory reset button (UART command 0x5C) opens a WPA2-protected Captive Portal (LibreS3Lite-Setup at 192.168.4.1, Wi-Fi password libres3lite, default admin login admin / libres3lite) featuring a 2.4 GHz Wi-Fi scanner, live connection tester with one-click DHCP-to-Static IP fill, queue JSON export, system diagnostics, and web OTA (/update). Subsequent firmware updates can also be triggered over your home LAN without disassembling or flipping the scale by sending a retained &quot;1&quot; to &lt;mqttTopic&gt;/ota.</p>
 
-<p>Offline Resilience &amp; Maintenance: If Wi-Fi or the host laptop goes offline, measurements buffer in LittleFS (up to 64 records) and flush on the next wake cycle. Holding the scale&apos;s factory reset button (UART command 0x5C) opens an English SoftAP configuration portal (192.168.4.1) with unit selection and a browser-based OTA firmware updater (/update) for effortless maintenance without disassembling the scale again.</p>
+<p>Requirements &amp; Caveats: Only the ESP8266EX hardware revision is supported (later WinnerMicro revisions are incompatible). The scale uses 2.4 GHz Wi-Fi only (disable router AP Isolation), plain TCP without TLS (no HTTPS or MQTTS, static IP strongly recommended for 1.2 s battery wake cycles), and requires a local MQTT broker or HTTP receiver on your network since there is no Bluetooth or standalone phone-only mode. Note that holding the hardware reset button preserves a custom portal password, and returning to stock Picooc firmware requires your pre-flash 4 MB SPI backup.</p>
         </div>
 
         
@@ -447,7 +446,7 @@
   gtag('config', 'G-9XKDJZELWD');
 </script>
 <script>
-    var csrftoken = '7iylEnhA-NYnfSQVoh5IMsO_WO-7Rek3GtK4';
+    var csrftoken = 'sgdsputC-7Ae56kXtgMKFyIOv20Y3ZzV5O6M';
 </script>
 
 
