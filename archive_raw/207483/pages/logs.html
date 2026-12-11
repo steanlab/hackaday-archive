@@ -147,11 +147,11 @@
 
             <h1><a href="/project/207483-zbee154">Zbee154</a></h1>
             <p class="description-title"><a href="/project/207483">Back to overview</a></p>
-            <p class="description-summary">Open Zigbee 3.0 firmware for Hanshow Nebular 154 e-paper tags: 5 layouts, on-device QR/charts, NFC toggle, OTA, Z2M &amp; Home Assistant</p>
+            <p class="description-summary">Zigbee 3.0 firmware for Hanshow Nebular, Stellar &amp; Polaris 160SQ e-paper tags: 5 layouts, QR/charts, NFC, OTA, Z2M &amp; HA</p>
 
             <div class="description-metainfo">
                 <span class="identity-card" data-id="1917002"><a href="/steanlab"><img     src="https://cdn.hackaday.io/images/resize/24x24/9917201794737289560.jpg"     alt="siarhei-besarab" />Siarhei Besarab</a></span> <!--&bull;
-                <span class='time-card' style='margin: 0' title='9 天前'>11/30/2026 at 14:14</span>-->
+                <span class='time-card' style='margin: 0' title='11 days ago'>11/30/2026 at 14:14</span>-->
             </div>
 
         </div>
@@ -165,7 +165,7 @@
             </li>
             <li class="">
                 
-                    <a href="/project/207483/files">Files <span>4</span></a>
+                    <a href="/project/207483/files">Files <span>5</span></a>
                 
             </li>
             <li class="">
@@ -177,7 +177,7 @@
             <li class="active hfr-is-capitalized">
                 
                     <a href="/project/207483/logs">
-                        logs <span>1</span>
+                        logs <span>2</span>
                     </a>
                 
             </li>
@@ -220,10 +220,36 @@
         
         <li>
             <h3 class="element-title">
+                <a href="/project/207483/log/253964-polaris-pro-160sq-np-rp2040-flashing-fix">Polaris Pro-160SQ-NP &amp; RP2040 Flashing Fix</a>
+                
+            </h3>
+            <small class="authorship"><span class='time-card' style='margin: 0' title='12/11/2026 at 16:21'>an hour ago</span>  &bull;
+                <a class="gray-link" href="/project/207483/log/253964#discussion-list">
+                    0 comments
+                </a>
+                </small>
+            <div style="position:relative">
+                <div id="post-body-253964"><p>ZBee154 now supports a third Hanshow hardware model: the Hanshow Polaris Pro-160SQ-NP (1.60&quot; square, 200x200, 4-color BWRY), alongside live hardware verification of both Polaris Pro-160SQ-NP (ZBee154-PolarisPro160SQ, IMAGE_TYPE 0x8156) and Stellar Pro-154R-N-E4HW (ZBee154-StellarPro154R, IMAGE_TYPE 0x8155).</p><figure><img data-src="https://cdn.hackaday.io/images/4783741797006090410.jpg" class="lazy"></figure><p>How Polaris Pro-160SQ-NP compares to earlier models:<br>- vs. Nebular 154 BWRY (0x8154): Polaris Pro-160SQ-NP uses the same Telink TLSR8359 SoC, 200x200 4-color BWRY JD-family controller (2 bpp, active-low BUSY on PA1), and identical GPIO mapping (PD4 RESET, PB7 DC, PD2 CS, PD7 CLK, PB6 MOSI, PB5 active-low ENABLE, PB4/PD3/PA7 RGB LED, PC0/PC1/PC6/PC4 NFC, PB3 VBAT). The hardware difference is the 1.60&quot; square glass (183 DPI) and its own IMAGE_TYPE (0x8156) for clean OTA updates.<br>- vs. Stellar Pro-154R-N-E4HW (0x8155): Stellar Pro uses a 3-color BWR SSD1680 controller (active-high BUSY, yellow accents map to red) and different SPI/power/red-LED pins (DC=PD7, CS=PB4, CLK=PB5, ENABLE=PC5, LED_RED=PB7).</p>
+
+<p>All three boards share the same Zigbee2MQTT external converter, ZHA quirk, and Home Assistant Blueprints with no changes required.</p>
+
+<p>Important note on WebSerial flashing failures (and the fix):</p>
+
+<p>While bringing up factory Stellar Pro-154R-N-E4HW and Polaris Pro-160SQ-NP units, browser-based WebSerial flashers (ATC_BLE_OEPL_Image_Upload.html and ATC_TLSR_Paper_UART_Flasher.html) repeatedly reported &quot;Done&quot; without writing anything to flash &#x2014; leaving the tags completely unresponsive even after running the blind unlock_wipe.py script.</p>
+
+<p>Root cause:<br>1. WebSerial flashers are unidirectional (TX -&gt; SWS only, no RX readback), so they report success even when every SPI flash command is ignored.<br>2. Newer Hanshow tags use SPI flash chips (such as 0xEB6013) that stay in Deep Power-Down if CPU Stop (0x0602=0x05) halts the MCU before 0xAB is issued, and ship with 16-bit SR1+SR2 write protection (0x407C, CMP + BP) enabled.</p>
+
+<p>Working solution: Flash using the bidirectional RP2040 SWire programmer (<a href="https://github.com/gerard780/hanshow-rp2040-programmer">https://github.com/gerard780/hanshow-rp2040-programmer</a> v1.6 + tools/flash_zbee.py in https://github.com/steanlab/ZBee154), which wakes flash with 0xAB, clears SR1+SR2 (0x407C) with status verification, and verifies the written image via SHA-256. Updated guides are in docs/FLASHING.md, docs/RECOVERY.md, docs/HARDWARE.md, and firmware/README.md.</p></div>
+            </div>
+        </li>
+    
+        
+        <li>
+            <h3 class="element-title">
                 <a href="/project/207483/log/253823-update-added-hanshow-stellar-pro-154r-n-e4hw-bwr-support">Update: Added Hanshow Stellar Pro-154R-N-E4HW (BWR) support</a>
                 
             </h3>
-            <small class="authorship"><span class='time-card' style='margin: 0' title='12/08/2026 at 16:41'>21 小時前</span>  &bull;
+            <small class="authorship"><span class='time-card' style='margin: 0' title='12/08/2026 at 16:41'>3 days ago</span>  &bull;
                 <a class="gray-link" href="/project/207483/log/253823#discussion-list">
                     0 comments
                 </a>
@@ -310,7 +336,7 @@
   gtag('config', 'G-9XKDJZELWD');
 </script>
 <script>
-    var csrftoken = 'f8nZbMi3-mOkgxj-4cnwAKkCnfFe5q0-HVg0';
+    var csrftoken = '89qOfMZj-wQQaR4HY2Zksf5NdEiiA9VtboVA';
 </script>
 
 

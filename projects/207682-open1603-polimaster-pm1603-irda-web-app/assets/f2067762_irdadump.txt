@@ -1,0 +1,29 @@
+# irdadump capture (Dell Latitude D830)
+21:50:58.037490 (0107.91 ms) xid:cmd 08731b23 > ffffffff S=6 s=* unix-Latitude-D830 hint=0400 [ Computer ] (34)
+21:51:00.461566 (2424.08 ms) xid:cmd 08731b23 > ffffffff S=6 s=0 (14)
+21:51:00.569524 (0107.96 ms) xid:cmd 08731b23 > ffffffff S=6 s=1 (14)
+21:51:00.651458 (0081.93 ms) xid:rsp 08731b23 < 00047799 S=6 s=1 PM1603F_v4.972 hint=8001 [ Telephony ] (32)
+21:51:00.677516 (0026.06 ms) xid:cmd 08731b23 > ffffffff S=6 s=2 (14)
+21:51:00.785548 (0108.03 ms) xid:cmd 08731b23 > ffffffff S=6 s=3 (14)
+21:51:00.893531 (0107.98 ms) xid:cmd 08731b23 > ffffffff S=6 s=4 (14)
+21:51:01.001524 (0107.99 ms) xid:cmd 08731b23 > ffffffff S=6 s=5 (14)
+21:51:01.109557 (0108.03 ms) xid:cmd 08731b23 > ffffffff S=6 s=* unix-Latitude-D830 hint=0400 [ Computer ] (34)
+21:51:03.533490 (2423.93 ms) xid:cmd 08731b23 > ffffffff S=6 s=0 (14)
+21:51:03.641514 (0108.02 ms) xid:cmd 08731b23 > ffffffff S=6 s=1 (14)
+21:51:03.749523 (0108.01 ms) xid:cmd 08731b23 > ffffffff S=6 s=2 (14)
+21:51:03.831495 (0081.97 ms) xid:rsp 08731b23 < 00047799 S=6 s=2 PM1603F_v4.972 hint=8001 [ Telephony ] (32)
+21:51:03.857513 (0026.02 ms) xid:cmd 08731b23 > ffffffff S=6 s=3 (14)
+21:51:03.965887 (0108.37 ms) xid:cmd 08731b23 > ffffffff S=6 s=4 (14)
+21:51:04.073682 (0107.79 ms) xid:cmd 08731b23 > ffffffff S=6 s=5 (14)
+21:51:04.181544 (0107.86 ms) xid:cmd 08731b23 > ffffffff S=6 s=* unix-Latitude-D830 hint=0400 [ Computer ] (34)
+21:51:06.605549 (2424.00 ms) xid:cmd 08731b23 > ffffffff S=6 s=0 (14)
+21:51:06.686732 (0081.18 ms) xid:rsp 08731b23 < 00047799 S=6 s=0 PM1603F_v4.972 hint=8001 [ Telephony ] (32)
+21:51:06.713524 (0026.79 ms) xid:cmd 08731b23 > ffffffff S=6 s=1 (14)
+21:51:06.821494 (0107.97 ms) xid:cmd 08731b23 > ffffffff S=6 s=2 (14)
+
+# ircp-tray discovery output
+unix@unix-Latitude-D830:~$ ircp-tray
+Waiting for incoming connection
+* Start polling of devices in range, interval 3 seconds
+* Device discovered: PM1603F_v4.972 [0x00367799]
+* Device disappeared: PM1603F_v4.972 [0x00367799]

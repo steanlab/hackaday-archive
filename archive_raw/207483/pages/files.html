@@ -147,11 +147,11 @@
 
             <h1><a href="/project/207483-zbee154">Zbee154</a></h1>
             <p class="description-title"><a href="/project/207483">Back to overview</a></p>
-            <p class="description-summary">Open Zigbee 3.0 firmware for Hanshow Nebular 154 e-paper tags: 5 layouts, on-device QR/charts, NFC toggle, OTA, Z2M &amp; Home Assistant</p>
+            <p class="description-summary">Zigbee 3.0 firmware for Hanshow Nebular, Stellar &amp; Polaris 160SQ e-paper tags: 5 layouts, QR/charts, NFC, OTA, Z2M &amp; HA</p>
 
             <div class="description-metainfo">
                 <span class="identity-card" data-id="1917002"><a href="/steanlab"><img     src="https://cdn.hackaday.io/images/resize/24x24/9917201794737289560.jpg"     alt="siarhei-besarab" />Siarhei Besarab</a></span> <!--&bull;
-                <span class='time-card' style='margin: 0' title='9 days ago'>11/30/2026 at 14:14</span>-->
+                <span class='time-card' style='margin: 0' title='11 days ago'>11/30/2026 at 14:14</span>-->
             </div>
 
         </div>
@@ -165,7 +165,7 @@
             </li>
             <li class="active">
                 
-                    <a href="/project/207483/files">Files <span>4</span></a>
+                    <a href="/project/207483/files">Files <span>5</span></a>
                 
             </li>
             <li class="">
@@ -177,7 +177,7 @@
             <li class=" hfr-is-capitalized">
                 
                     <a href="/project/207483/logs">
-                        logs <span>1</span>
+                        logs <span>2</span>
                     </a>
                 
             </li>
@@ -205,12 +205,53 @@
                 <tr class="component-">
     <td class="file-details">
         <div class="description">
+            <h3 data-href="https://cdn.hackaday.io/files/2074838876952672/flash_zbee.py">
+                flash_zbee.py
+            </h3>
+            
+                
+                <span>Bidirectional RP2040 flasher for gerard780/hanshow-rp2040-programmer v1.6 (wakes 0xAB, clears 16-bit SR1+SR2, verifies SHA-256).</span>
+            
+        </div>
+        <p>
+            x-python - 
+            7.30 kB - 
+            12/11/2026 at 16:07
+            
+        </p>
+    </td>
+    <td></td>
+    
+    <td class="file-type">
+        <a download target="_blank" href="https://cdn.hackaday.io/files/2074838876952672/flash_zbee.py">
+            
+
+
+
+
+    <div class="icon icon-download">
+        <svg width="16" height="16" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16"><path d="M7.57 8.782v-4.1a.494.494 0 0 1 .987 0V8.78l.753-.753a.5.5 0 0 1 .697 0c.192.193.198.5 0 .697l-1.58 1.58-.016.018a.487.487 0 0 1-.696 0L6.12 8.728a.5.5 0 0 1 .002-.697.487.487 0 0 1 .696 0l.753.752zm.456 5.236a6 6 0 1 0 0-12 6 6 0 0 0 0 12zm.043-3.156c.945 0 1.712-.055 1.712-.123s-.767-.123-1.713-.123c-.947 0-1.714.055-1.714.122s.767.122 1.713.122z" fill-rule="evenodd"/></svg>
+        
+    </div>
+
+
+            <span class="file-button-description">Download</span>
+        </a>
+    </td>
+    
+</tr>
+
+
+            
+                <tr class="component-">
+    <td class="file-details">
+        <div class="description">
             <h3 data-href="https://cdn.hackaday.io/files/2074838876952672/unlock_wipe.py">
                 unlock_wipe.py
             </h3>
             
                 
-                <span>Optional MicroPython helper script for Raspberry Pi Pico (RP2040). Deterministically halts the TLSR8359 CPU out of reset, clears SPI flash SR1/SR2 write-protection locks, and erases only the three boot slots (0x00000, 0x20000, 0x40000) while preserving upper-flash factory panel calibration so you can flash cleanly via USB-UART.</span>
+                <span>Fallback MicroPython unbrick script (blind TX-only); for locked 0xEB6013 tags use flash_zbee.py with gerard780/hanshow-rp2040-programmer.</span>
             
         </div>
         <p>
@@ -451,7 +492,7 @@
   gtag('config', 'G-9XKDJZELWD');
 </script>
 <script>
-    var csrftoken = 'kVnI49cO-JfwRURRZRH1NVYwAqNKzk41xj3M';
+    var csrftoken = '5bf0cjSI-bjSwOLHk1VrPDy_lWfw01cNBQWE';
 </script>
 
 
@@ -486,7 +527,7 @@
     <script src="//cdn.hackaday.io/build/BMYGeAy2cbQWKJq2%2BOUCBAVOetyg1P0mrMh7GwYaeoLfqE9LNsc1HOCGXMHbMX%2B7mrVgUJAq1wVhQbofTVkMkf5zzJMr935mf0bY4fTLnDOPMqP3ob5kuSmfIGRyPoQsuO7G4V9HO57DXFUVFXdu%2FvAlgJyzHJAS094kXQWMM1e0GcF4%2BUWNDySunpU6y76BJybFMdoyl5vbiRc92%2Fy68CDarVhP1lu%2BI70yl9ICk2u3z87F4cq4OBMF8pQkCDt4tFt8fueyF8UUkHqGBMc152ro7WakKgzn92zennDzAy8PnMUDMjg4tFFSm7W9cYvkRwjAPjNhYeUy2wTKoU6hg7LVA2RS94p0RohTMBugohQl%2FPL8aCy6A63g2v4IXThgcyTMT93HI2sGgwPHNTmEDSjQKK1dNkBXzjvJOs2uw9kV2%2FQ9BbsZAv6aXu0IPOkXPJLI4e1WGZ9FGZnHlFAKqRRn5MkhlIc1jHk%2FXEA4oLqUkv%2FOGTBOAveN1dhasC7nEDtvRaS0Ib7jdD46XNA7ouemRDnEoBv4M1de6%2BAt5Wk%3D-1.9.3.js" ></script>
 
     <script>
-        var _csrf = 'kVnI49cO-JfwRURRZRH1NVYwAqNKzk41xj3M';
+        var _csrf = '5bf0cjSI-bjSwOLHk1VrPDy_lWfw01cNBQWE';
     </script>
 </body>
 </html>

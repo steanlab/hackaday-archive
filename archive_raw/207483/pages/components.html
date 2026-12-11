@@ -149,11 +149,11 @@
 
             <h1><a href="/project/207483-zbee154">Zbee154</a></h1>
             <p class="description-title"><a href="/project/207483">Back to overview</a></p>
-            <p class="description-summary">Open Zigbee 3.0 firmware for Hanshow Nebular 154 e-paper tags: 5 layouts, on-device QR/charts, NFC toggle, OTA, Z2M &amp; Home Assistant</p>
+            <p class="description-summary">Zigbee 3.0 firmware for Hanshow Nebular, Stellar &amp; Polaris 160SQ e-paper tags: 5 layouts, QR/charts, NFC, OTA, Z2M &amp; HA</p>
 
             <div class="description-metainfo">
                 <span class="identity-card" data-id="1917002"><a href="/steanlab"><img     src="https://cdn.hackaday.io/images/resize/24x24/9917201794737289560.jpg"     alt="siarhei-besarab" />Siarhei Besarab</a></span> <!--&bull;
-                <span class='time-card' style='margin: 0' title='9 天前'>11/30/2026 at 14:14</span>-->
+                <span class='time-card' style='margin: 0' title='11 days ago'>11/30/2026 at 14:14</span>-->
             </div>
 
         </div>
@@ -167,7 +167,7 @@
             </li>
             <li class="">
                 
-                    <a href="/project/207483/files">Files <span>4</span></a>
+                    <a href="/project/207483/files">Files <span>5</span></a>
                 
             </li>
             <li class="active">
@@ -179,7 +179,7 @@
             <li class=" hfr-is-capitalized">
                 
                     <a href="/project/207483/logs">
-                        logs <span>1</span>
+                        logs <span>2</span>
                     </a>
                 
             </li>
@@ -214,7 +214,7 @@
                     <td class="quantity">1</td>
                     <td class="empty-td"><span>×</span></td>
                     <td class="component-name section-component-list">
-                        Hanshow Nebular 154 ESL (Pro 154Q-N, Plus 154Q-N, or 154R-N)
+                        Hanshow Nebular 154, Stellar Pro-154R-N-E4HW, or Polaris Pro-160SQ-NP ESL
                         <span class="component-description">Surplus 1.54-inch four-color (BWRY) e-paper shelf label with Telink TLSR8359 SoC and NFC</span>
 
                     </td>
@@ -226,7 +226,7 @@
                     <td class="empty-td"><span>×</span></td>
                     <td class="component-name section-component-list">
                         USB-to-UART adapter
-                        <span class="component-description">Used once for initial wired flashing via the SWS and NRST pads (later updates use Zigbee OTA)</span>
+                        <span class="component-description">3.3 V USB-to-UART adapter (for older Nebular 154 tags; for locked Stellar/Polaris batches use RP2040 below)</span>
 
                     </td>
                 </tr>
@@ -248,7 +248,7 @@
                     <td class="empty-td"><span>×</span></td>
                     <td class="component-name section-component-list">
                         Raspberry Pi Pico (RP2040) (Optional)
-                        <span class="component-description">Optional recovery tool running MicroPython (unlock_wipe.py) to clear SPI flash locks or unbrick tags stuck in deep sleep.</span>
+                        <span class="component-description">Recommended programmer (Waveshare RP2040-Zero / Raspberry Pi Pico) with &lt;a target=&#34;_blank&#34; rel=&#34;noopener noreferrer&#34; href=&#34;https://github.com/gerard780/hanshow-rp2040-programmer&#34;&gt;https://github.com/gerard780/hanshow-rp2040-programmer&lt;/a&gt; v1.6 + tools/flash_zbee.py for locked 0xEB6013 tags, or MicroPython unlock_wipe.py recovery.</span>
 
                     </td>
                 </tr>
@@ -259,7 +259,7 @@
                     <td class="empty-td"><span>×</span></td>
                     <td class="component-name section-component-list">
                         470–1000 ohm Resistor (Optional)
-                        <span class="component-description">Recommended in series on TXD -&amp;gt; SWS during bench testing since PA7 is shared with the active-low blue LED</span>
+                        <span class="component-description">1 kOhm resistor in series on GP0 -&amp;gt; SWS for the bidirectional RP2040 programmer (also protects PA7 when the active-low blue LED turns on).</span>
 
                     </td>
                 </tr>
@@ -335,7 +335,7 @@
   gtag('config', 'G-9XKDJZELWD');
 </script>
 <script>
-    var csrftoken = 'RXal6ogX-a5eiWzXEMngCc-f5rjYwU7yUR1Y';
+    var csrftoken = 'zZpOjrZT-WuWjfjEosIPH6CnNXVVN54yQxQY';
 </script>
 
 

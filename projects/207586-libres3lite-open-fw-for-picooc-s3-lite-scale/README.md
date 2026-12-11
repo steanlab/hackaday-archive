@@ -19,7 +19,7 @@
 
 ## Details
 
-# Project Details
+# Project 細節
 
 For [LibreS3Lite: Open FW for Picooc S3 Lite Scale](https://hackaday.io/project/207586)
 

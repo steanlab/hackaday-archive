@@ -10,9 +10,9 @@
 ### [Zbee154](projects/207483-zbee154/README.md)
 ![Zbee154](projects/207483-zbee154/assets/459be369_7181191796397025526.jpg)
 
-> ZBee154 turns surplus retail Hanshow Nebular 154 electronic shelf labels (Pro 154Q-N, Plus 154Q-N, and 154R-N) into open, cloud-free Zigbee 3.0 sleepy end devices for Home Assistant. Built on pvvx/ZigbeeTLc for the Telink TLSR8359 SoC and its 1.54" 200×200 four-color (BWRY) e-paper panel, the firmware supports five built-in layouts (classic, sensor, alert, qr, chart), dark mode, 24 pixel-art icons, multilingual UTF-8 proportional fonts, an on-device QR code generator, and sparkline charts—streamed row by row with no framebuffer in retention RAM. Standard Zigbee clusters handle battery reporting, Identify, Poll Control, OTA updates, and an outgoing On/Off Toggle command when you tap the tag with an NFC phone. Verified on live hardware with Zigbee2MQTT 2.x and Home Assistant, with ready-to-use Blueprints and a ZHA custom quirk included.
+> ZBee154 turns Hanshow 1.54"/1.60" retail price tags (Nebular 154 BWRY, Stellar Pro-154R-N BWR, and Polaris Pro-160SQ-NP BWRY) into cloud-free Zigbee 3.0 devices for Home Assistant. Built on pvvx/ZigbeeTLc for Telink TLSR8359 and 200×200 BWRY/BWR e-paper panels, it provides: - Cluster 0xFC00 with 5 layouts (classic, sensor, alert, QR, chart), 24 icons, UTF-8 DejaVu Sans fonts (Latin, Cyrillic, Polish, Lithuanian), rotation (0/90/180/270°), dark mode, and red/yellow accents. - On-device QR codes (up to 106 bytes) and 44-point sparkline charts with no bitmap transfers. - NFC tap trigger (FM11NT083V) with double blue LED flash and outgoing Zigbee On/Off Toggle. - Battery reporting, 2550 mV brownout guard, NV flash persistence, OTA, and Zigbee2MQTT / ZHA / HA Blueprints.
 
-- **ID**: `207483` | **Файлов**: 4 | **Медиа/ассетов**: 12 | **Логов**: 1 | [Оригинал на Hackaday.io](https://hackaday.io/project/207483)
+- **ID**: `207483` | **Файлов**: 5 | **Медиа/ассетов**: 14 | **Логов**: 2 | [Оригинал на Hackaday.io](https://hackaday.io/project/207483)
 
 ### [badge437](projects/207488-badge437/README.md)
 ![badge437](projects/207488-badge437/assets/46f072e1_7850131796132824154.jpg)
@@ -41,3 +41,10 @@
 > LibreS3Lite rescues Picooc S3 Lite Wi-Fi scales (ESP8266EX revision) from proprietary cloud lock-in and turns them into a fast, 100% local open-source smart scale. Unlike BLE scales needing a nearby phone or proxy, the built-in ESP8266EX talks directly to your network over Wi-Fi in ~1.2 seconds on 4 x AAA batteries using static IP and channel caching. Inside, a Holtek-class LQFP48 weighing MCU samples the load cells and 50 kHz BIA electrodes, then sends raw weight (0.1 kg) and raw impedance (1 Ohm) to the ESP8266EX over 9600 8N1 UART0 (0xAA frames, ~sum checksum, status=6 upload ACK). Includes all recovered BIA formulas (Body Fat, Muscle, Skeletal Muscle, Water, Bone, Protein, Visceral Fat, BMR, Metabolic Age, Ideal Weight) verified against the official app. Supports Home Assistant MQTT Auto-Discovery, multi-user profile matching, JSON Webhooks, openScale sync / Health Connect / Google Fit, Apple Health, CRC-protected LittleFS offline buffering, Captive Portal setup, and LAN/web OTA
 
 - **ID**: `207586` | **Файлов**: 10 | **Медиа/ассетов**: 19 | **Логов**: 0 | [Оригинал на Hackaday.io](https://hackaday.io/project/207586)
+
+### [Open1603: Polimaster PM1603 IrDA Web App](projects/207682-open1603-polimaster-pm1603-irda-web-app/README.md)
+![Open1603: Polimaster PM1603 IrDA Web App](projects/207682-open1603-polimaster-pm1603-irda-web-app/assets/386ba3ef_7769951796918627347.jpg)
+
+> The Polimaster PM1603 is a silicone-potted, IP67-rated wristwatch dosimeter built to handle anything from background radiation up to 5 or 10 Sv/h while running for months on a coin cell. Its hardware refuses to age, yet its only interface is 2000s-era IrDA locked to legacy Windows software and a MySQL server. Open1603 replaces that legacy setup with a clean IrDA TinyTP protocol reference and a single-file WebUSB app that runs directly in Android Chrome over USB-OTG (or desktop Chrome/Edge) with SigmaTel STIr4200 adapters like the WBT-3052. Features include live dose and battery diagnostics, multi-unit conversion (uSv, mSv, mrem, mR), clock sync, alarm thresholds, watch menu toggles, and 1000-record history graphing with CSV export. Notes on compatible IrDA chips and microcontroller integration are also included.
+
+- **ID**: `207682` | **Файлов**: 11 | **Медиа/ассетов**: 16 | **Логов**: 0 | [Оригинал на Hackaday.io](https://hackaday.io/project/207682)

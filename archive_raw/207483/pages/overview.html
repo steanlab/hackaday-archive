@@ -22,7 +22,7 @@
 
 
 
-        <meta name="description" content="Open Zigbee 3.0 firmware for Hanshow Nebular 154 e-paper tags: 5 layouts, on-device QR/charts, NFC toggle, OTA, Z2M &amp; Home Assistant">
+        <meta name="description" content="Zigbee 3.0 firmware for Hanshow Nebular, Stellar &amp; Polaris 160SQ e-paper tags: 5 layouts, QR/charts, NFC, OTA, Z2M &amp; HA">
         <link rel="canonical" href="https://hackaday.io/project/207483-zbee154" />
 
 
@@ -60,11 +60,13 @@
 <meta name="twitter:title" content="Zbee154">
 <meta name="twitter:image" content="https://cdn.hackaday.io/images/resize/600x600/7181191796397025526.jpg">
 
-    <meta name="twitter:description" content="ZBee154 turns surplus retail Hanshow Nebular 154 electronic shelf labels (Pro 154Q-N, Plus 154Q-N, and 154R-N) into open, cloud-free Zigbee 3.0 sleepy end devices for Home Assistant.
+    <meta name="twitter:description" content="ZBee154 turns Hanshow 1.54&amp;quot;/1.60&amp;quot; retail price tags (Nebular 154 BWRY, Stellar Pro-154R-N BWR, and Polaris Pro-160SQ-NP BWRY) into cloud-free Zigbee 3.0 devices for Home Assistant.
 
-Built on pvvx/ZigbeeTLc for the Telink TLSR8359 SoC and its 1.54&amp;quot; 200&amp;#xD7;200 four-color (BWRY) e-paper panel, the firmware supports five built-in layouts (classic, sensor, alert, qr, chart), dark mode, 24 pixel-art icons, multilingual UTF-8 proportional fonts, an on-device QR code generator, and sparkline charts&amp;#x2014;streamed row by row with no framebuffer in retention RAM.
-
-Standard Zigbee clusters handle battery reporting, Identify, Poll Control, OTA updates, and an outgoing On/Off Toggle command when you tap the tag with an NFC phone. Verified on live hardware with Zigbee2MQTT 2.x and Home Assistant, with ready-to-use Blueprints and a ZHA custom quirk included.">
+Built on pvvx/ZigbeeTLc for Telink TLSR8359 and 200&amp;#xD7;200 BWRY/BWR e-paper panels, it provides:
+- Cluster 0xFC00 with 5 layouts (classic, sensor, alert, QR, chart), 24 icons, UTF-8 DejaVu Sans fonts (Latin, Cyrillic, Polish, Lithuanian), rotation (0/90/180/270&amp;#xB0;), dark mode, and red/yellow accents.
+- On-device QR codes (up to 106 bytes) and 44-point sparkline charts with no bitmap transfers.
+- NFC tap trigger (FM11NT083V) with double blue LED flash and outgoing Zigbee On/Off Toggle.
+- Battery reporting, 2550 mV brownout guard, NV flash persistence, OTA, and Zigbee2MQTT / ZHA / HA Blueprints.">
 
 
     
@@ -76,7 +78,7 @@ Standard Zigbee clusters handle battery reporting, Identify, Poll Control, OTA u
 <meta property="og:url" content="https://hackaday.io/project/207483-zbee154">
 <meta property="og:image" content="https://cdn.hackaday.io/images/resize/600x600/7181191796397025526.jpg">
 
-    <meta property="og:description" content="ZBee154 turns surplus retail Hanshow Nebular 154 electronic shelf labels (Pro 154Q-N, Plus 154Q-N, and 154R-N) into open, cloud-free Zigbee 3.0 sleepy end devices for Home Assistant. Built on pvvx/ZigbeeTLc for the Telink TLSR8359 SoC and its 1.54&#34; 200×200 four-color (BWRY) e-paper panel, the firmware supports five built-in layouts (classic, sensor, alert, qr, chart), dark mode, 24 pixel-art icons, multilingual UTF-8 proportional fonts, an on-device QR code generator, and sparkline charts—streamed row by row with no framebuffer in retention RAM. Standard Zigbee clusters handle battery reporting, Identify, Poll Control, OTA updates, and an outgoing On/Off Toggle command when you tap the tag with an NFC phone. Verified on live hardware with Zigbee2MQTT 2.x and Home Assistant, with ready-to-use Blueprints and a ZHA custom quirk included.">
+    <meta property="og:description" content="ZBee154 turns Hanshow 1.54&#34;/1.60&#34; retail price tags (Nebular 154 BWRY, Stellar Pro-154R-N BWR, and Polaris Pro-160SQ-NP BWRY) into cloud-free Zigbee 3.0 devices for Home Assistant. Built on pvvx/ZigbeeTLc for Telink TLSR8359 and 200×200 BWRY/BWR e-paper panels, it provides: - Cluster 0xFC00 with 5 layouts (classic, sensor, alert, QR, chart), 24 icons, UTF-8 DejaVu Sans fonts (Latin, Cyrillic, Polish, Lithuanian), rotation (0/90/180/270°), dark mode, and red/yellow accents. - On-device QR codes (up to 106 bytes) and 44-point sparkline charts with no bitmap transfers. - NFC tap trigger (FM11NT083V) with double blue LED flash and outgoing Zigbee On/Off Toggle. - Battery reporting, 2550 mV brownout guard, NV flash persistence, OTA, and Zigbee2MQTT / ZHA / HA Blueprints.">
 
 
 
@@ -91,7 +93,7 @@ Standard Zigbee clusters handle battery reporting, Identify, Poll Control, OTA u
                 key: 'prize2023'
             },
             
-            _csrf: '6rhlySCB-T4NLRRGKGomnWUvzuGWo8hxIKhs'
+            _csrf: 'AE5zyAzg-ky_p5LweNg5IJ2FicDlKxB5d8FQ'
         };
     </script>
 </head>
@@ -245,7 +247,7 @@ Standard Zigbee clusters handle battery reporting, Identify, Poll Control, OTA u
         <h1>Zbee154</h1>
         
 
-<p class="description">Open Zigbee 3.0 firmware for Hanshow Nebular 154 e-paper tags: 5 layouts, on-device QR/charts, NFC toggle, OTA, Z2M &amp; Home Assistant</p>
+<p class="description">Zigbee 3.0 firmware for Hanshow Nebular, Stellar &amp; Polaris 160SQ e-paper tags: 5 layouts, QR/charts, NFC, OTA, Z2M &amp; HA</p>
         <div class="author">
             <span class="identity-card" data-id="1917002"><a href="/steanlab"><img     src="https://cdn.hackaday.io/images/resize/24x24/9917201794737289560.jpg"     alt="siarhei-besarab" />Siarhei Besarab</a></span>
         </div>
@@ -383,7 +385,7 @@ Standard Zigbee clusters handle battery reporting, Identify, Poll Control, OTA u
 
 
                                 <input id="captchaInput" type="text" class="input-field onboarding-modal-captcha" placeholder="Enter captcha" name="captcha" autocomplete="new-password" style="width: -webkit-calc(100% - 115px);"/>
-                                <img src="/captcha.jpg#1796824135612" id="captchaUrl" style="vertical-align: middle;" class="onboarding-modal-captcha"/>
+                                <img src="/captcha.jpg#1797009319927" id="captchaUrl" style="vertical-align: middle;" class="onboarding-modal-captcha"/>
                                 <div class="signin-control">
                                     <button
                                         class="input-field gold-gold-button button-signin"
@@ -406,7 +408,7 @@ Standard Zigbee clusters handle battery reporting, Identify, Poll Control, OTA u
                             <input 
                                 type="hidden" 
                                 name="_csrf" 
-                                value="6rhlySCB-T4NLRRGKGomnWUvzuGWo8hxIKhs" 
+                                value="AE5zyAzg-ky_p5LweNg5IJ2FicDlKxB5d8FQ" 
                             />
                             <input 
                                 type="hidden" 
@@ -602,7 +604,7 @@ Standard Zigbee clusters handle battery reporting, Identify, Poll Control, OTA u
 
 
     <div class="stat-one view-count">
-        <span title="View Count">233</span>
+        <span title="View Count">284</span>
         <small>views</small>
     </div>
 
@@ -680,7 +682,7 @@ Standard Zigbee clusters handle battery reporting, Identify, Poll Control, OTA u
 
 <li>
     
-        <a href="#menu-files" class="menu-add-content menu-scroll">Files <span>4</span></a>
+        <a href="#menu-files" class="menu-add-content menu-scroll">Files <span>5</span></a>
         <ul class="menu-add-content-dropdown">
             
             <li><a href="/project/207483/files" class="grey-gold-button very-small-button">View all</a></li>
@@ -708,7 +710,7 @@ Standard Zigbee clusters handle battery reporting, Identify, Poll Control, OTA u
 
 <li>
     
-        <a href="#menu-logs" class="menu-add-content menu-scroll">Logs <span>1</span></a>
+        <a href="#menu-logs" class="menu-add-content menu-scroll">Logs <span>2</span></a>
         <ul class="menu-add-content-dropdown">
             
             <li>
@@ -874,7 +876,7 @@ Standard Zigbee clusters handle battery reporting, Identify, Poll Control, OTA u
     </div>
 
 
-            <span class="view_count">233</span>
+            <span class="view_count">284</span>
         </div>
     
     <div class="action-comment-with-hover" title="Comments">
@@ -1080,6 +1082,57 @@ Standard Zigbee clusters handle battery reporting, Identify, Poll Control, OTA u
                     </a>
                 </li>
             
+                <li class="links-item">
+                    <a href="https://koennig.de/zbee154-alte-preisschilder-als-zigbee-anzeige-mit-grenzen/" target="_blank" rel="nofollow noopener">
+                        
+
+
+
+
+    <div class="icon icon-other">
+        <svg width="16" height="16" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16"><path d="M8 11.019 4.475 12.87 5.225 9 2.252 6.169l3.995-.607L8 2.007l1.73 3.555 4.04.607L10.835 9l.75 3.87z"/></svg>
+        
+    </div>
+
+
+                        <span>ZBee154: Alte Preisschilder als Zigbee-Anzeige – m</span>
+                    </a>
+                </li>
+            
+                <li class="links-item">
+                    <a href="https://www.hackster.io/news/the-price-is-right-for-these-zigbee-displays-355e16c6c3db" target="_blank" rel="nofollow noopener">
+                        
+
+
+
+
+    <div class="icon icon-other">
+        <svg width="16" height="16" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16"><path d="M8 11.019 4.475 12.87 5.225 9 2.252 6.169l3.995-.607L8 2.007l1.73 3.555 4.04.607L10.835 9l.75 3.87z"/></svg>
+        
+    </div>
+
+
+                        <span>Hackster.io — The Price Is Right for These Zigbee </span>
+                    </a>
+                </li>
+            
+                <li class="links-item">
+                    <a href="https://noticias.mechatronicstore.cl/robotica/zbee154-convierte-etiquetas-de-precio-e-paper-en-pantallas-zigbee" target="_blank" rel="nofollow noopener">
+                        
+
+
+
+
+    <div class="icon icon-other">
+        <svg width="16" height="16" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16"><path d="M8 11.019 4.475 12.87 5.225 9 2.252 6.169l3.995-.607L8 2.007l1.73 3.555 4.04.607L10.835 9l.75 3.87z"/></svg>
+        
+    </div>
+
+
+                        <span>MechaNoticias — ZBee154 convierte etiquetas de pre</span>
+                    </a>
+                </li>
+            
         </ul>
     </aside>
 
@@ -1199,7 +1252,7 @@ Standard Zigbee clusters handle battery reporting, Identify, Poll Control, OTA u
             
                 created on 11/30/2026
                 
-                     and last updated 21 hours ago.
+                     and last updated an hour ago.
                 
             
     </p>
@@ -1223,11 +1276,13 @@ Standard Zigbee clusters handle battery reporting, Identify, Poll Control, OTA u
 
     <section class="section section-description">
         <h2 id="menu-description" class="section-title">Description</h2>
-        <div class="description" style="white-space: pre-wrap;">ZBee154 turns surplus retail Hanshow Nebular 154 electronic shelf labels (Pro 154Q-N, Plus 154Q-N, and 154R-N) into open, cloud-free Zigbee 3.0 sleepy end devices for Home Assistant.
+        <div class="description" style="white-space: pre-wrap;">ZBee154 turns Hanshow 1.54&#34;/1.60&#34; retail price tags (Nebular 154 BWRY, Stellar Pro-154R-N BWR, and Polaris Pro-160SQ-NP BWRY) into cloud-free Zigbee 3.0 devices for Home Assistant.
 
-Built on pvvx/ZigbeeTLc for the Telink TLSR8359 SoC and its 1.54&#34; 200×200 four-color (BWRY) e-paper panel, the firmware supports five built-in layouts (classic, sensor, alert, qr, chart), dark mode, 24 pixel-art icons, multilingual UTF-8 proportional fonts, an on-device QR code generator, and sparkline charts—streamed row by row with no framebuffer in retention RAM.
-
-Standard Zigbee clusters handle battery reporting, Identify, Poll Control, OTA updates, and an outgoing On/Off Toggle command when you tap the tag with an NFC phone. Verified on live hardware with Zigbee2MQTT 2.x and Home Assistant, with ready-to-use Blueprints and a ZHA custom quirk included.</div>
+Built on pvvx/ZigbeeTLc for Telink TLSR8359 and 200×200 BWRY/BWR e-paper panels, it provides:
+- Cluster 0xFC00 with 5 layouts (classic, sensor, alert, QR, chart), 24 icons, UTF-8 DejaVu Sans fonts (Latin, Cyrillic, Polish, Lithuanian), rotation (0/90/180/270°), dark mode, and red/yellow accents.
+- On-device QR codes (up to 106 bytes) and 44-point sparkline charts with no bitmap transfers.
+- NFC tap trigger (FM11NT083V) with double blue LED flash and outgoing Zigbee On/Off Toggle.
+- Battery reporting, 2550 mV brownout guard, NV flash persistence, OTA, and Zigbee2MQTT / ZHA / HA Blueprints.</div>
     </section>
 
     
@@ -1241,7 +1296,7 @@ Standard Zigbee clusters handle battery reporting, Identify, Poll Control, OTA u
 
         
             <div class="post-content details-content">
-                <p><p>I turned discarded 1.54-inch Hanshow Nebular retail price tags into open, cloud-free Zigbee 3.0 smart-home displays for Home Assistant&#x2014;complete with five built-in layouts, on-device QR codes and sparkline charts, multilingual UTF-8 fonts, RGB LED alerts, OTA updates, and phone-tap NFC triggers.</p><h2>Why Zigbee on a price tag</h2><p>I like cheap, ultra-low-power hardware; it fits a sustainable view of electronics. Because e-paper is bistable, it only draws power when the screen updates, making surplus retail electronic shelf labels (ESLs) ideal for glanceable room dashboards and status indicators.</p><p>Previously, I built BLE slideshow firmware for this same tag (<a href="https://github.com/steanlab/badge154">badge154</a>), which works well for manual uploads from a browser. For home automation&#x2014;like showing live room temperatures, door alerts, or guest Wi-Fi QR codes&#x2014;Bluetooth is awkward compared to a mesh network. Zigbee 3.0 fits Home Assistant far better: deep-sleep battery life, mesh routing, standard clusters, queued commands on check-in, and wireless OTA upgrades.</p><h2>Inside the hardware</h2><p>The Hanshow Nebular 154 (Pro 154Q-N, Plus 154Q-N, and 154R-N) packs a neat set of peripherals onto a coin-cell board:</p><p>&#x2022; SoC: Telink TLSR8359 (TLSR8258 family, 64 KB SRAM with 32 KB deep-sleep retention)<br>&#x2022; Display: 1.54&quot; 200&#xD7;200 four-color e-paper panel (Black, White, Red, Yellow &#x2014; BWRY), full refresh in ~25 seconds<br>&#x2022; NFC: FM11NT083V over I2C, used as a button-free tap/wake trigger<br>&#x2022; Indicator: Active-low RGB LED<br>&#x2022; Battery sensing: SoC VBAT ADC (PB3)<br>&#x2022; Debug / Flashing: Exposed SWS, NRST, VCC, and GND pads on the PCB</p><h2>Display engine and layouts</h2><p>Instead of eating 10 KB of retention RAM with a full framebuffer, ZBee154 renders the 200&#xD7;200 four-color display on the fly, row by row (50 bytes per row). Through custom cluster 0xFC00 (using no manufacturer ID so any Zigbee library can write to it cleanly), the tag supports:</p><p>Five built-in layouts:<br>&#xA0; &#x2013; classic: 4 lines of text with automatic word-wrap<br>&#xA0; &#x2013; sensor: top icon + header, large 34 px bold readout, and two subtitle lines<br>&#xA0; &#x2013; alert: full-width colored top banner (normal, yellow, or red) + icon + message body<br>&#xA0; &#x2013; qr: on-device QR code generator (Versions 1&#x2013;5 EC-L, up to 106 bytes&#x2014;great for guest Wi-Fi or Home&#xA0;</p><p>Assistant links without transferring bitmaps over Zigbee)<br>&#xA0; &#x2013; chart: header, big current value, and up to a 44-point bar/sparkline plot</p><p>Dark theme &amp; accents: invert flag swaps light/dark backgrounds, paired with normal, yellow, or red color accents.</p><p>24 built-in icons: 16&#xD7;16 pixel-art icons (scaled 2&#xD7; to 32&#xD7;32) covering sensors, doors/windows, locks, weather, trash, washer, alerts, Wi-Fi, and more (mapped to mdi: names in Zigbee2MQTT).</p><p>Multilingual UTF-8 fonts: Proportional DejaVu Sans bitmap fonts (13 px regular, 14 px bold, 34 px bold digits) supporting English, Russian, Ukrainian, Belarusian, Polish, Lithuanian, basic German/French, and UI/currency symbols (&#xB0; &#x2116; &#xB1; &#xD7; &#x20AC; &#xA3; &#x20B4; &#x20BD; &#x2191; &#x2193; &#x2190; &#x2192; &#x2713; &#x2715; &#x2022; &#xAB; &#xBB;).</p><h2>Zigbee 3.0, NFC taps, and Home Assistant</h2><p>ZBee154 runs as a Zigbee 3.0 Sleepy End Device on top of pvvx/ZigbeeTLc (https://github.com/pvvx/ZigbeeTLc), implementing Power Configuration (voltage &amp; battery %), Identify (green LED blink), Scenes, Poll Control, Diagnostics, and ZCL OTA upgrades.</p><p>NFC tap = wake + smart-home button: Tapping the tag with an NFC-enabled phone gives a crisp, battery-friendly double blue flash (~370 ms) and wakes the radio. If joined, the tag opens a 30-second fast-poll window, sends a Poll Control check-in to flush queued updates, and fires a standard Zigbee On/Off Toggle (0x0006 client cluster) so you can trigger Home Assistant automations or bind the tag directly to a Zigbee light or switch. If disconnected, a tap triggers an immediate rejoin.</p><p>RGB LED alerts: Cluster 0xFC00 includes a notify_led command for low-duty pulse-blinking (60 ms ON / 440 ms OFF, 5 seconds default in red, green, blue, or yellow) to draw attention...</p>
+                <p><p>I turned discarded 1.54-inch and 1.60-inch Hanshow retail price tags (Nebular 154, Stellar Pro-154R-N, and Polaris Pro-160SQ-NP) into open-source Zigbee 3.0 displays for Home Assistant &#x2014; no cloud, no proprietary base station, no custom image servers.</p><h2>Why Zigbee on a price tag</h2><p>I like cheap, ultra-low-power hardware; it fits a sustainable view of electronics. Because e-paper is bistable, it only draws power when the screen updates, making surplus retail electronic shelf labels (ESLs) ideal for glanceable room dashboards and status indicators.</p><p>Previously, I built BLE slideshow firmware for this same tag (<a href="https://github.com/steanlab/badge154">badge154</a>), which works well for manual uploads from a browser. For home automation&#x2014;like showing live room temperatures, door alerts, or guest Wi-Fi QR codes&#x2014;Bluetooth is awkward compared to a mesh network. Zigbee 3.0 fits Home Assistant far better: deep-sleep battery life, mesh routing, standard clusters, queued commands on check-in, and wireless OTA upgrades.</p><h2>Inside the hardware</h2><p>All three supported lineups are built around the Telink TLSR8359 (TLSR8258 family) SoC with 64 KB SRAM (32 KB deep-sleep retention), an FM11NT083V NFC tag chip over hardware I2C (PC0/PC1, CS=PC6, IRQ=PC4), an active-low RGB LED, and SoC VBAT monitoring on PB3:</p><p>- Nebular 154 (Pro 154Q-N, Plus 154Q-N, 154R-N, IMAGE_TYPE 0x8154) and Polaris Pro-160SQ-NP (1.60&quot; square, IMAGE_TYPE 0x8156): 200x200 four-color (BWRY) &quot;JD&quot;-family e-paper controller (BUSY=PA1 active-low, RESET=PD4, DC=PB7, CS=PD2, CLK=PD7, MOSI=PB6, ENABLE=PB5, LED_RED=PB4).<br>- Stellar Pro-154R-N-E4HW (IMAGE_TYPE 0x8155): 1.54&quot; 200x200 three-color (BWR) SSD1680 controller (BUSY=PA1 active-high, RESET=PD4, DC=PD7, CS=PB4, CLK=PB5, MOSI=PB6, ENABLE=PC5, LED_RED=PB7)</p><h2>Display engine and layouts</h2><p>Instead of eating 10 KB of retention RAM with a full framebuffer, ZBee154 renders the 200&#xD7;200 four-color display on the fly, row by row (50 bytes per row). Through custom cluster 0xFC00 (using no manufacturer ID so any Zigbee library can write to it cleanly), the tag supports:</p><p><span class="router-outlet-wrapper ng-tns-c2687264234-0">- 5 built-in layouts: classic (4 wrapped UTF-8 lines), sensor (32x32 icon + title + 34 px large value + subtitles), alert (colored banner + icon + message), qr (on-device Version 1-5 EC-L QR encoder up to 106 bytes), and chart (bar/sparkline plot up to 44 points).<br></span></p><p>- Color, rotation &amp; theming: supports normal, yellow, or red accents (yellow falls back to red on 3-color Stellar Pro BWR), display rotation (0/90/180/270 deg), and dark mode (invert: true).</p><p>Assistant links without transferring bitmaps over Zigbee)<br>&#xA0; &#x2013; chart: header, big current value, and up to a 44-point bar/sparkline plot</p><p>Dark theme &amp; accents: invert flag swaps light/dark backgrounds, paired with normal, yellow, or red color accents.</p><p>24 built-in icons: 16&#xD7;16 pixel-art icons (scaled 2&#xD7; to 32&#xD7;32) covering sensors, doors/windows, locks, weather, trash, washer, alerts, Wi-Fi, and more (mapped to mdi: names in Zigbee2MQTT).</p><p>Multilingual UTF-8 fonts: Proportional DejaVu Sans bitmap fonts (13 px regular, 14 px bold, 34 px bold digits) supporting English, Russian, Ukrainian, Belarusian, Polish, Lithuanian, basic German/French, and UI/currency symbols (&#xB0; &#x2116; &#xB1; &#xD7; &#x20AC; &#xA3; &#x20B4; &#x20BD; &#x2191; &#x2193; &#x2190; &#x2192; &#x2713; &#x2715; &#x2022; &#xAB; &#xBB;).</p><h2>Zigbee 3.0, NFC taps, and Home Assistant</h2><p>ZBee154 runs as a Zigbee 3.0 Sleepy End Device on top of pvvx/ZigbeeTLc (https://github.com/pvvx/ZigbeeTLc), implementing Power Configuration (voltage &amp; battery %), Identify (green LED blink), Scenes, Poll Control, Diagnostics, and ZCL OTA upgrades.</p><p>NFC tap = wake + smart-home button: Tapping the tag with an NFC-enabled phone gives a crisp, battery-friendly double blue flash (~370 ms) and wakes the radio. If joined, the tag opens a 30-second fast-poll window, sends a Poll Control check-in to flush queued updates, and fires a standard Zigbee On/Off Toggle (0x0006 client cluster) so you can trigger Home Assistant automations or bind the tag directly to a Zigbee light or switch....</p>
                     
                         <a class="readmore" href="/project/207483-zbee154/details">Read more &raquo;</a>
                     
@@ -1275,8 +1330,43 @@ Standard Zigbee clusters handle battery reporting, Identify, Poll Control, OTA u
                         <tr class="component-">
                             <td class="file-details">
                                 <div class="description">
+                                    <h3 data-href="https://cdn.hackaday.io/files/2074838876952672/flash_zbee.py">flash_zbee.py</h3>
+                                    <span>Bidirectional RP2040 flasher for gerard780/hanshow-rp2040-programmer v1.6 (wakes 0xAB, clears 16-bit SR1+SR2, verifies SHA-256).</span>
+                                </div>
+                                <p>
+                                    x-python -
+                                    7.30 kB -
+                                    12/11/2026 at 16:07
+                                    
+                                </p>
+                            </td>
+                            <td></td>
+                            
+                            <td class="file-type">
+                                <a download target="_blank" href="https://cdn.hackaday.io/files/2074838876952672/flash_zbee.py">
+                                    
+
+
+
+
+    <div class="icon icon-download">
+        <svg width="16" height="16" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16"><path d="M7.57 8.782v-4.1a.494.494 0 0 1 .987 0V8.78l.753-.753a.5.5 0 0 1 .697 0c.192.193.198.5 0 .697l-1.58 1.58-.016.018a.487.487 0 0 1-.696 0L6.12 8.728a.5.5 0 0 1 .002-.697.487.487 0 0 1 .696 0l.753.752zm.456 5.236a6 6 0 1 0 0-12 6 6 0 0 0 0 12zm.043-3.156c.945 0 1.712-.055 1.712-.123s-.767-.123-1.713-.123c-.947 0-1.714.055-1.714.122s.767.122 1.713.122z" fill-rule="evenodd"/></svg>
+        
+    </div>
+
+
+                                    <span class="file-button-description">Download</span>
+                                </a>
+                            </td>
+                            
+                        </tr>
+                        
+                    
+                        <tr class="component-">
+                            <td class="file-details">
+                                <div class="description">
                                     <h3 data-href="https://cdn.hackaday.io/files/2074838876952672/unlock_wipe.py">unlock_wipe.py</h3>
-                                    <span>Optional MicroPython helper script for Raspberry Pi Pico (RP2040). Deterministically halts the TLSR8359 CPU out of reset, clears SPI flash SR1/SR2 write-protection locks, and erases only the three boot slots (0x00000, 0x20000, 0x40000) while preserving upper-flash factory panel calibration so you can flash cleanly via USB-UART.</span>
+                                    <span>Fallback MicroPython unbrick script (blind TX-only); for locked 0xEB6013 tags use flash_zbee.py with gerard780/hanshow-rp2040-programmer.</span>
                                 </div>
                                 <p>
                                     x-python -
@@ -1448,7 +1538,7 @@ Standard Zigbee clusters handle battery reporting, Identify, Poll Control, OTA u
         <span class="component-number">1</span>
         <span class="component-x">×</span>
         <span class="component-content">
-            Hanshow Nebular 154 ESL (Pro 154Q-N, Plus 154Q-N, or 154R-N)
+            Hanshow Nebular 154, Stellar Pro-154R-N-E4HW, or Polaris Pro-160SQ-NP ESL
             <span class="component-description">Surplus 1.54-inch four-color (BWRY) e-paper shelf label with Telink TLSR8359 SoC and NFC</span>
        </span>
     </li>
@@ -1458,7 +1548,7 @@ Standard Zigbee clusters handle battery reporting, Identify, Poll Control, OTA u
         <span class="component-x">×</span>
         <span class="component-content">
             USB-to-UART adapter
-            <span class="component-description">Used once for initial wired flashing via the SWS and NRST pads (later updates use Zigbee OTA)</span>
+            <span class="component-description">3.3 V USB-to-UART adapter (for older Nebular 154 tags; for locked Stellar/Polaris batches use RP2040 below)</span>
        </span>
     </li>
 
@@ -1476,7 +1566,7 @@ Standard Zigbee clusters handle battery reporting, Identify, Poll Control, OTA u
         <span class="component-x">×</span>
         <span class="component-content">
             Raspberry Pi Pico (RP2040) (Optional)
-            <span class="component-description">Optional recovery tool running MicroPython (unlock_wipe.py) to clear SPI flash locks or unbrick tags stuck in deep sleep.</span>
+            <span class="component-description">Recommended programmer (Waveshare RP2040-Zero / Raspberry Pi Pico) with https://github.com/gerard780/hanshow-rp2040-programmer v1.6 + tools/flash_zbee.py for locked 0xEB6013 tags, or MicroPython unlock_wipe.py recovery.</span>
        </span>
     </li>
 
@@ -1485,7 +1575,7 @@ Standard Zigbee clusters handle battery reporting, Identify, Poll Control, OTA u
         <span class="component-x">×</span>
         <span class="component-content">
             470–1000 ohm Resistor (Optional)
-            <span class="component-description">Recommended in series on TXD -&gt; SWS during bench testing since PA7 is shared with the active-low blue LED</span>
+            <span class="component-description">1 kOhm resistor in series on GP0 -&gt; SWS for the bidirectional RP2040 programmer (also protects PA7 when the active-low blue LED turns on).</span>
        </span>
     </li>
 
@@ -1538,14 +1628,33 @@ Standard Zigbee clusters handle battery reporting, Identify, Poll Control, OTA u
         
         <ul class="buildlogs-list j-buildlogs-list post-content details-content">
         
-            <li  data-order="0" data-id="253823">
+            <li  data-order="0" data-id="253964">
+                <h3 class="element-title">
+                    <a href="/project/207483/log/253964-polaris-pro-160sq-np-rp2040-flashing-fix">Polaris Pro-160SQ-NP &amp; RP2040 Flashing Fix</a>
+                    
+                </h3>
+                <small class="authorship">
+                    <span class="gray-link"><span class="identity-card" data-id="1917002"><a href="/hacker/1917002-siarhei-besarab">Siarhei Besarab</a></span></span> &bull;
+                    <span class='time-card' style='margin: 0' title='12/11/2026 at 16:21'>an hour ago</span>  &bull;
+                    <a class="gray-link" href="/project/207483/log/253964-polaris-pro-160sq-np-rp2040-flashing-fix#discussion-list">
+                        0 comments
+                    </a>
+                </small>
+                <div class="summary">
+                    <p><p>ZBee154 now supports a third Hanshow hardware model: the Hanshow Polaris Pro-160SQ-NP (1.60&quot; square, 200x200, 4-color BWRY), alongside live hardware verification of both Polaris Pro-160SQ-NP (ZBee154-PolarisPro160SQ, IMAGE_TYPE 0x8156) and Stellar Pro-154R-N-E4HW (ZBee154-StellarPro154R, IMAGE_TYPE 0x8155).</p><figure><img data-src="https://cdn.hackaday.io/images/4783741797006090410.jpg" class="lazy"></figure><p>How Polaris Pro-160SQ-NP compares to earlier models:<br>- vs. Nebular 154 BWRY (0x8154): Polaris Pro-160SQ-NP uses the same Telink TLSR8359 SoC, 200x200 4-color BWRY JD-family controller (2 bpp, active-low BUSY on PA1), and identical GPIO mapping (PD4 RESET, PB7 DC, PD2 CS, PD7 CLK, PB6 MOSI, PB5 active-low ENABLE, PB4/PD3/PA7 RGB LED, PC0/PC1/PC6/PC4 NFC, PB3 VBAT). The hardware difference is the 1.60&quot; square glass (183 DPI) and its own IMAGE_TYPE (0x8156) for clean OTA updates.<br>- vs. Stellar Pro-154R-N-E4HW (0x8155): Stellar Pro uses a 3-color BWR SSD1680 controller (active-high BUSY, yellow accents map to red) and different SPI/power/red-LED pins (DC=PD7, CS=PB4, CLK=PB5, ENABLE=PC5, LED_RED=PB7).</p><p>All three boards share the same Zigbee2MQTT external converter, ZHA quirk, and Home Assistant Blueprints with no changes required.</p><p>Important note on WebSerial flashing failures (and the fix):</p><p>While bringing up factory Stellar Pro-154R-N-E4HW and Polaris Pro-160SQ-NP units, browser-based WebSerial flashers (ATC_BLE_OEPL_Image_Upload.html and ATC_TLSR_Paper_UART_Flasher.html) repeatedly reported &quot;Done&quot; without writing anything to flash &#x2014; leaving the tags completely unresponsive even after running the blind unlock_wipe.py script.</p><p>Root cause:<br>1. WebSerial flashers are unidirectional (TX -&gt; SWS only, no RX readback), so they report success even when every SPI flash command is ignored.<br>2. Newer Hanshow tags use SPI flash chips (such as 0xEB6013) that stay in Deep Power-Down if CPU Stop (0x0602=0x05) halts the MCU before 0xAB is issued, and ship with 16-bit SR1+SR2 write protection (0x407C, CMP + BP) enabled.</p><p>Working solution: Flash using the bidirectional RP2040 SWire programmer (<a href="https://github.com/gerard780/hanshow-rp2040-programmer">https://github.com/gerard780/hanshow-rp2040-programmer</a> v1.6 + tools/flash_zbee.py in https://github.com/steanlab/ZBee154), which wakes flash with 0xAB, clears SR1+SR2 (0x407C) with status verification, and verifies the written image via SHA-256. Updated guides are in docs/FLASHING.md, docs/RECOVERY.md, docs/HARDWARE.md, and firmware/README.md.</p>
+                        
+                    </p>
+                </div>
+            </li>
+        
+            <li  data-order="1" data-id="253823">
                 <h3 class="element-title">
                     <a href="/project/207483/log/253823-update-added-hanshow-stellar-pro-154r-n-e4hw-bwr-support">Update: Added Hanshow Stellar Pro-154R-N-E4HW (BWR) support</a>
                     
                 </h3>
                 <small class="authorship">
                     <span class="gray-link"><span class="identity-card" data-id="1917002"><a href="/hacker/1917002-siarhei-besarab">Siarhei Besarab</a></span></span> &bull;
-                    <span class='time-card' style='margin: 0' title='12/08/2026 at 16:41'>21 hours ago</span>  &bull;
+                    <span class='time-card' style='margin: 0' title='12/08/2026 at 16:41'>3 days ago</span>  &bull;
                     <a class="gray-link" href="/project/207483/log/253823-update-added-hanshow-stellar-pro-154r-n-e4hw-bwr-support#discussion-list">
                         0 comments
                     </a>
@@ -1563,7 +1672,7 @@ Standard Zigbee clusters handle battery reporting, Identify, Poll Control, OTA u
             
                 <a href="/project/207483/logs" class="grey-gold-button medium-button show">
                 
-                    View project log
+                    View all 2 project logs
                 
                 </a>
             
@@ -1620,7 +1729,7 @@ Standard Zigbee clusters handle battery reporting, Identify, Poll Control, OTA u
                                     <!-- Default to step number if no title -->
                                     
                                     <div class="instruction-list-title">Open the tag and locate the programming pads</div>
-                                    <div class="instruction-list-item"><p>Remove the coin-cell battery first to prevent parasitic powering through the debug pin during flashing. Open the Hanshow Nebular 154 enclosure and locate the four exposed PCB test pads: VCC (3.3 V), GND, SWS, and NRST.</p></div>
+                                    <div class="instruction-list-item"><p>Locate the 4 programming pads: VCC, GND, SWS, and NRST (accessible under the battery cover on Stellar Pro-154R-N, or inside the enclosure on Nebular 154 / Polaris Pro-160SQ-NP). Remove the coin-cell battery before connecting any wires.</p></div>
                                 </div>
                             </div>
                         </li>
@@ -1634,9 +1743,9 @@ Standard Zigbee clusters handle battery reporting, Identify, Poll Control, OTA u
                                     <!-- Default to step number if no title -->
                                     
                                     <div class="instruction-list-title">Connect a 3.3 V USB-to-UART adapter</div>
-                                    <div class="instruction-list-item"><p>Wire the tag pads to your 3.3 V USB-to-UART adapter as follows:</p><p>&#x2022; SWS -&gt; TXD<br>&#x2022; NRST -&gt; DTR<br>&#x2022; GND -&gt; GND<br>&#x2022; VCC -&gt; 3.3 V (only while the coin-cell battery is removed)</p>
+                                    <div class="instruction-list-item"><p>Option A (Recommended &#x2014; required for Stellar Pro-154R-N, Polaris Pro-160SQ-NP, and locked 0xEB6013 flash): Wire an RP2040-Zero flashed with <a href="https://github.com/gerard780/hanshow-rp2040-programmer">https://github.com/gerard780/hanshow-rp2040-programmer</a> v1.6:<br>- GP0 (via 1 kOhm resistor) -&gt; SWS<br>- GP1 (direct, tag side of resistor) -&gt; SWS<br>- GP2 -&gt; NRST<br>- 3V3 -&gt; VCC (never 5V, battery removed)<br>- GND -&gt; GND</p>
 
-<blockquote>Tip: If you leave wires attached during testing, place a 470&#x2013;1000 ohm resistor in series on TXD -&gt; SWS. The SWS pin (PA7) is shared with the active-low blue LED, so a direct idle-high TXD line can short to GND when the LED flashes.</blockquote></div>
+<p>Option B (Older unlocked Nebular 154 tags via 3.3 V USB-UART):<br>- TXD (via 470-1000 Ohm resistor) -&gt; SWS<br>- DTR -&gt; NRST<br>- GND -&gt; GND<br>- 3.3V -&gt; VCC</p></div>
                                 </div>
                             </div>
                         </li>
@@ -1650,11 +1759,11 @@ Standard Zigbee clusters handle battery reporting, Identify, Poll Control, OTA u
                                     <!-- Default to step number if no title -->
                                     
                                     <div class="instruction-list-title">Flash the initial ZBee154 firmware binary</div>
-                                    <div class="instruction-list-item"><p>Download the latest ZBee154 release binary (.bin) from the <a href="https://github.com/steanlab/ZBee154/releases">GitHub repository</a>.</p>
+                                    <div class="instruction-list-item"><p>Back up the stock flash first, and pick the .bin matching your hardware (ZBee154-Nebular154-v*.bin, ZBee154-StellarPro154R-v*.bin, or ZBee154-PolarisPro160SQ-v*.bin). Never run &quot;Erase All&quot; (factory calibration/MAC data is in upper flash sectors).</p>
 
-<p>Open the <a href="https://atc1441.github.io/ATC_BLE_OEPL_Image_Upload.html">WebSerial flasher</a> in Chrome or Edge, then flash ZBee154.bin using Write Firmware only. Do NOT run Erase All, because upper flash sectors store factory e-paper calibration and MAC data.</p>
+<p>- Recommended (Option A): run &quot;sudo .venv/bin/python tools/flash_zbee.py -p /dev/ttyACM0 &lt;firmware&gt;.bin&quot; (wakes flash, clears SR1+SR2 lock, and verifies SHA-256).<br>- Browser WebSerial (Option B, older Nebular only): flash via ATC_BLE_OEPL_Image_Upload.html (&quot;Write Firmware&quot; only). Note: WebSerial is TX-only and silently reports &quot;Done&quot; without writing on newer locked tags &#x2014; use Option A if the tag does not boot.</p>
 
-<p>Disconnect the SWS wire and reinsert the coin-cell battery. On first boot, the e-paper screen will display the ZBee154 Waiting splash screen.</p></div>
+<p>Disconnect SWS and 3.3V before inserting a fresh 3.0 V battery (~25 s first boot splash).</p></div>
                                 </div>
                             </div>
                         </li>
@@ -1735,7 +1844,7 @@ Standard Zigbee clusters handle battery reporting, Identify, Poll Control, OTA u
 
         <input type="hidden" name="categoryId" value="207483" />
         <input type="hidden" name="category" value="project" />
-        <input type="hidden" name="_csrf" value="6rhlySCB-T4NLRRGKGomnWUvzuGWo8hxIKhs" />
+        <input type="hidden" name="_csrf" value="AE5zyAzg-ky_p5LweNg5IJ2FicDlKxB5d8FQ" />
         <input type="hidden" name="replyTo" value="0" />
 
         <input type="submit" class="button-grey-gold-medium" value="Post comment" />
@@ -1816,12 +1925,12 @@ Standard Zigbee clusters handle battery reporting, Identify, Poll Control, OTA u
                 <input type="password" class="input-field" placeholder="Pick a secure password" required name="password"  />
                 
                 <input id="captchaInput" type="text" class="input-field onboarding-modal-captcha" placeholder="Enter captcha" name="captcha" autocomplete="new-password" style="width: -webkit-calc(100% - 115px);"/>
-                <img src="/captcha.jpg#1796824135634" id="captchaUrl" style="vertical-align: middle;" class="onboarding-modal-captcha"/>
+                <img src="/captcha.jpg#1797009319966" id="captchaUrl" style="vertical-align: middle;" class="onboarding-modal-captcha"/>
                 <input type="hidden" name="okay_to_redirect" value="true" />
 
                 <input type="hidden" name="source" value="/project : alternate modal" />
                 <button class="gold-gold-button button-signin" type="submit">Sign up</button>
-                <input type="hidden" name="_csrf" value="6rhlySCB-T4NLRRGKGomnWUvzuGWo8hxIKhs" />
+                <input type="hidden" name="_csrf" value="AE5zyAzg-ky_p5LweNg5IJ2FicDlKxB5d8FQ" />
                 <input 
                     type="hidden" 
                     class="input-field" 
@@ -1870,188 +1979,6 @@ Standard Zigbee clusters handle battery reporting, Identify, Poll Control, OTA u
 
 
 
-    <div class="container">
-        <section class="section-recommendations">
-            <h2 class="section-title">Similar Projects</h2>
-            <div class="hfr-card-list">
-                
-                    
-
-<div class="hfr-card-list-item">
-
-    <div class="hfr-card-item">
-
-        
-
-        <a href="/project/205505-lumiband-gen3-wireless-dmx-led-wristband-esp32" title="LumiBand Gen3 - Wireless DMX LED wristband ESP32 by Markus Loeffler">
-
-            <div class="hfr-card-img hfr-card-img-landscape ">
-                
-                    <picture>
-                        <source srcset="https://cdn.hackaday.io/images/resize/600x400/7036231776084832924.jpg" media="(-webkit-min-device-pixel-ratio: 1.5), (min--moz-device-pixel-ratio: 1.5), (-o-min-device-pixel-ratio: 3/2), (min-device-pixel-ratio: 1.5), (min-resolution: 1.5dppx)">
-                        <source srcset="https://cdn.hackaday.io/images/resize/300x200/7036231776084832924.jpg">
-                        <img src="https://cdn.hackaday.io/images/resize/300x200/7036231776084832924.jpg">
-                    </picture>
-                
-            </div>
-
-            <div class="hfr-card-meta ">
-                <div class="hfr-card-summary">A wearable LED fixture that receives wireless DMX512 over WiFi. Because why should the lighting rig stop at the stage edge.</div>
-            </div>
-
-        </a>
-
-    </div>
-
-    <div class="project-item-headline">
-        <span class="project-owner hide">Project Owner</span>
-        <span class="project-owner hide">Contributor</span>
-        <h3 class="element-title">
-            <a href="/project/205505-lumiband-gen3-wireless-dmx-led-wristband-esp32" title="LumiBand Gen3 - Wireless DMX LED wristband ESP32">LumiBand Gen3 - Wireless DMX LED wristband ESP32</a>
-        </h3>
-        <p><span class="identity-card" data-id="53635"><a href="/MEL"><img     src="https://cdn.hackaday.io/images/resize/24x24/1670911734621349912.jpg"     alt="markus-loeffler" />Markus Loeffler</a></span></p>
-    </div>
-
-</div>
-
-
-                
-                    
-
-<div class="hfr-card-list-item">
-
-    <div class="hfr-card-item">
-
-        
-
-        <a href="/project/207488-badge437" title="badge437 by Siarhei Besarab">
-
-            <div class="hfr-card-img hfr-card-img-landscape ">
-                
-                    <picture>
-                        <source srcset="https://cdn.hackaday.io/images/resize/600x400/7850131796132824154.jpg" media="(-webkit-min-device-pixel-ratio: 1.5), (min--moz-device-pixel-ratio: 1.5), (-o-min-device-pixel-ratio: 3/2), (min-device-pixel-ratio: 1.5), (min-resolution: 1.5dppx)">
-                        <source srcset="https://cdn.hackaday.io/images/resize/300x200/7850131796132824154.jpg">
-                        <img src="https://cdn.hackaday.io/images/resize/300x200/7850131796132824154.jpg">
-                    </picture>
-                
-            </div>
-
-            <div class="hfr-card-meta ">
-                <div class="hfr-card-summary">Custom BLE firmware &amp; Web Bluetooth PWA for a 4.37&#34; BWRY e-ink tag Hanshow Nebular Pro 437QN: 24 slides, 8 colors, NFC tap, OpenDisplay, OTA</div>
-            </div>
-
-        </a>
-
-    </div>
-
-    <div class="project-item-headline">
-        <span class="project-owner hide">Project Owner</span>
-        <span class="project-owner hide">Contributor</span>
-        <h3 class="element-title">
-            <a href="/project/207488-badge437" title="badge437">badge437</a>
-        </h3>
-        <p><span class="identity-card" data-id="1917002"><a href="/steanlab"><img     src="https://cdn.hackaday.io/images/resize/24x24/9917201794737289560.jpg"     alt="siarhei-besarab" />Siarhei Besarab</a></span></p>
-    </div>
-
-</div>
-
-
-                
-                    
-
-<div class="hfr-card-list-item">
-
-    <div class="hfr-card-item">
-
-        
-
-        <a href="/project/204840-build-your-own-ultra-low-power-e-ink-dashboard" title="Build Your Own Ultra-Low-Power E-Ink Dashboard by Doctor Volt">
-
-            <div class="hfr-card-img hfr-card-img-landscape ">
-                
-                    <picture>
-                        <source srcset="https://cdn.hackaday.io/images/resize/600x400/5214791768066165448.jpg" media="(-webkit-min-device-pixel-ratio: 1.5), (min--moz-device-pixel-ratio: 1.5), (-o-min-device-pixel-ratio: 3/2), (min-device-pixel-ratio: 1.5), (min-resolution: 1.5dppx)">
-                        <source srcset="https://cdn.hackaday.io/images/resize/300x200/5214791768066165448.jpg">
-                        <img src="https://cdn.hackaday.io/images/resize/300x200/5214791768066165448.jpg">
-                    </picture>
-                
-            </div>
-
-            <div class="hfr-card-meta ">
-                <div class="hfr-card-summary">If you love to be always up-to date but hate blinking LEDs, ads, notifications, and constant power draw, his project is for you!</div>
-            </div>
-
-        </a>
-
-    </div>
-
-    <div class="project-item-headline">
-        <span class="project-owner hide">Project Owner</span>
-        <span class="project-owner hide">Contributor</span>
-        <h3 class="element-title">
-            <a href="/project/204840-build-your-own-ultra-low-power-e-ink-dashboard" title="Build Your Own Ultra-Low-Power E-Ink Dashboard">Build Your Own Ultra-Low-Power E-Ink Dashboard</a>
-        </h3>
-        <p><span class="identity-card" data-id="879239"><a href="/Drvolt"><img     src="https://cdn.hackaday.io/images/resize/24x24/9817541594205429672.png"     alt="doctor-volt" />Doctor Volt</a></span></p>
-    </div>
-
-</div>
-
-
-                
-                    
-
-<div class="hfr-card-list-item">
-
-    <div class="hfr-card-item">
-
-        
-            <div class="hfr-card-flags">
-                
-                
-                    
-                
-            </div>
-        
-
-        <a href="/project/188075-home-buttons" title="Home Buttons by Matej Planinšek">
-
-            <div class="hfr-card-img hfr-card-img-landscape ">
-                
-                    <picture>
-                        <source srcset="https://cdn.hackaday.io/images/resize/600x400/8673561667316400875.jpeg" media="(-webkit-min-device-pixel-ratio: 1.5), (min--moz-device-pixel-ratio: 1.5), (-o-min-device-pixel-ratio: 3/2), (min-device-pixel-ratio: 1.5), (min-resolution: 1.5dppx)">
-                        <source srcset="https://cdn.hackaday.io/images/resize/300x200/8673561667316400875.jpeg">
-                        <img src="https://cdn.hackaday.io/images/resize/300x200/8673561667316400875.jpeg">
-                    </picture>
-                
-            </div>
-
-            <div class="hfr-card-meta ">
-                <div class="hfr-card-summary">An open source device for controlling your smart home.
-Works seamlessly with Home Assistant</div>
-            </div>
-
-        </a>
-
-    </div>
-
-    <div class="project-item-headline">
-        <span class="project-owner hide">Project Owner</span>
-        <span class="project-owner hide">Contributor</span>
-        <h3 class="element-title">
-            <a href="/project/188075-home-buttons" title="Home Buttons">Home Buttons</a>
-        </h3>
-        <p><span class="identity-card" data-id="152793"><a href="/mrmp17"><img     src="https://cdn.hackaday.io/images/resize/24x24/default-avatar.png"     alt="matej-planinek" />Matej Planinšek</a></span></p>
-    </div>
-
-</div>
-
-
-                
-            </div>
-        </section>
-
-    </div>
-
     
 
 
@@ -2064,7 +1991,7 @@ Works seamlessly with Home Assistant</div>
 
 <div class="signup-holder">
     <form id="onboarding-ga-footer" method="POST" action="/signup?returnUrl=/project/207483-zbee154">
-        <input type="hidden" name="_csrf" value="6rhlySCB-T4NLRRGKGomnWUvzuGWo8hxIKhs" />
+        <input type="hidden" name="_csrf" value="AE5zyAzg-ky_p5LweNg5IJ2FicDlKxB5d8FQ" />
 
         
         <input
@@ -2182,7 +2109,7 @@ Works seamlessly with Home Assistant</div>
   gtag('config', 'G-9XKDJZELWD');
 </script>
 <script>
-    var csrftoken = '6rhlySCB-T4NLRRGKGomnWUvzuGWo8hxIKhs';
+    var csrftoken = 'AE5zyAzg-ky_p5LweNg5IJ2FicDlKxB5d8FQ';
 </script>
 
 
@@ -2263,7 +2190,7 @@ Works seamlessly with Home Assistant</div>
 
         <textarea name="comment" class="j-report-comment" placeholder="Why do you report the project as inappropriate"></textarea>
 
-        <input type="hidden" name="_csrf" value="6rhlySCB-T4NLRRGKGomnWUvzuGWo8hxIKhs" />
+        <input type="hidden" name="_csrf" value="AE5zyAzg-ky_p5LweNg5IJ2FicDlKxB5d8FQ" />
         
             <input type="hidden" name="projectId" value="207483" />
         
@@ -2302,7 +2229,7 @@ Hello,
 I really like your project and I think I have skills to help you.
         </textarea>
         <p class="application-success">Your application has been submitted.</p>
-        <input type="hidden" name="_csrf" value="6rhlySCB-T4NLRRGKGomnWUvzuGWo8hxIKhs" />
+        <input type="hidden" name="_csrf" value="AE5zyAzg-ky_p5LweNg5IJ2FicDlKxB5d8FQ" />
         <input type="hidden" name="projectId" value="207483" />
 
         <div class="modal-footer">
@@ -2336,7 +2263,7 @@ I really like your project and I think I have skills to help you.
             a member for this project?
         </p>
         <p>Project owner will be notified upon removal.</p>
-        <input type="hidden" name="_csrf" value="6rhlySCB-T4NLRRGKGomnWUvzuGWo8hxIKhs" />
+        <input type="hidden" name="_csrf" value="AE5zyAzg-ky_p5LweNg5IJ2FicDlKxB5d8FQ" />
         <input type="hidden" name="projectId" value="207483" />
         <input type="hidden" name="remove_contributor_id" id="remove_contributor_id"/>
 

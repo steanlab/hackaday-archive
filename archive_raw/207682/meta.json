@@ -1,0 +1,35 @@
+{
+  "links": [
+    {
+      "title": "Live Web App (GitHub Pages)",
+      "url": "https://steanlab.github.io/open-pm1603/"
+    },
+    {
+      "title": "GitHub Repo & Protocol Spec",
+      "url": "https://github.com/steanlab/open-pm1603"
+    },
+    {
+      "title": "Tech review (in Russian)",
+      "url": "https://habr.com/ru/articles/467661/"
+    },
+    {
+      "title": "Reddit Discussion (r/Radiation)",
+      "url": "https://www.reddit.com/r/Radiation/comments/1yhkme9/giving_a_20yearold_ip67_radiation_watch_a_second/"
+    }
+  ],
+  "tags": [
+    "Software",
+    "ongoing project",
+    "Open1603",
+    "Polimaster",
+    "PM1603",
+    "dosimeter",
+    "Geiger counter",
+    "radiation",
+    "irda",
+    "WEBUSB",
+    "STIr4200",
+    "TinyTP",
+    "Android"
+  ]
+}

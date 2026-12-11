@@ -50,7 +50,7 @@
 <meta name="twitter:site" content="@hackadayio">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content=" | Details | Hackaday.io">
-<meta name="twitter:description" content="&lt;p&gt;I turned discarded 1.54-inch Hanshow Nebular retail price tags into open, cloud-free Zigbee 3.0 smart-home displays for Home Assistant&amp;#x2014;complete with five built-in layouts, on-device QR codes and sparkline charts, multilingual UTF-8 fonts, RGB LED alerts, OTA updates, and phone-tap NFC triggers.&lt;/p&gt;
+<meta name="twitter:description" content="&lt;p&gt;I turned discarded 1.54-inch and 1.60-inch Hanshow retail price tags (Nebular 154, Stellar Pro-154R-N, and Polaris Pro-160SQ-NP) into open-source Zigbee 3.0 displays for Home Assistant &amp;#x2014; no cloud, no proprietary base station, no custom image servers.&lt;/p&gt;
 
 &lt;h2&gt;Why Zigbee on a price tag&lt;/h2&gt;
 
@@ -61,13 +61,9 @@
 &lt;p&gt;Previously, I built BLE slideshow firmware for this same tag (&lt;a href=&#34;https://github.com/steanlab/badge154&#34;&gt;badge154&lt;/a&gt;), which works well for manual uploads from a browser. For home automation&amp;#x2014;like showing live room temperatures, door alerts, or guest Wi-Fi QR codes&amp;#x2014;Bluetooth is awkward compared to a mesh network. Zigbee 3.0 fits Home Assistant far better: deep-sleep battery life, mesh routing, standard clusters, queued commands on check-in, and wireless OTA upgrades.&lt;/p&gt;
 
 
-&lt;h2&gt;Inside the hardware&lt;/h2&gt;
+&lt;h2&gt;Inside the hardware&lt;/h2&gt;&lt;p&gt;All three supported lineups are built around the Telink TLSR8359 (TLSR8258 family) SoC with 64 KB SRAM (32 KB deep-sleep retention), an FM11NT083V NFC tag chip over hardware I2C (PC0/PC1, CS=PC6, IRQ=PC4), an active-low RGB LED, and SoC VBAT monitoring on PB3:&lt;/p&gt;
 
-
-&lt;p&gt;The Hanshow Nebular 154 (Pro 154Q-N, Plus 154Q-N, and 154R-N) packs a neat set of peripherals onto a coin-cell board:&lt;/p&gt;
-
-
-&lt;p&gt;&amp;#x2022; SoC: Telink TLSR8359 (TLSR8258 family, 64 KB SRAM with 32 KB deep-sleep retention)&lt;br&gt;&amp;#x2022; Display: 1.54&amp;quot; 200&amp;#xD7;200 four-color e-paper panel (Black, White, Red, Yellow &amp;#x2014; BWRY), full refresh in ~25 seconds&lt;br&gt;&amp;#x2022; NFC: FM11NT083V">
+&lt;p&gt;- Nebular 154 (Pro 154Q-N, Plus 154Q-N, 154R-N, IMAGE_TYPE 0x8154) and Polaris Pro-160SQ-NP (1.60&amp;quot; square, IMAGE_TYPE">
 <meta name="twitter:image" content="https://cdn.hackaday.io/images/7181191796397025526.jpg">
 
 <!-- Open Graph data -->
@@ -77,7 +73,7 @@
     <meta property="og:url" content="https://hackaday.io/project/project/207483-zbee154/log/undefined-">
 
 <meta property="og:title" content=" | Details | Hackaday.io">
-<meta property="og:description" content="&lt;p&gt;I turned discarded 1.54-inch Hanshow Nebular retail price tags into open, cloud-free Zigbee 3.0 smart-home displays for Home Assistant&amp;#x2014;complete with five built-in layouts, on-device QR codes and sparkline charts, multilingual UTF-8 fonts, RGB LED alerts, OTA updates, and phone-tap NFC triggers.&lt;/p&gt;
+<meta property="og:description" content="&lt;p&gt;I turned discarded 1.54-inch and 1.60-inch Hanshow retail price tags (Nebular 154, Stellar Pro-154R-N, and Polaris Pro-160SQ-NP) into open-source Zigbee 3.0 displays for Home Assistant &amp;#x2014; no cloud, no proprietary base station, no custom image servers.&lt;/p&gt;
 
 &lt;h2&gt;Why Zigbee on a price tag&lt;/h2&gt;
 
@@ -88,13 +84,9 @@
 &lt;p&gt;Previously, I built BLE slideshow firmware for this same tag (&lt;a href=&#34;https://github.com/steanlab/badge154&#34;&gt;badge154&lt;/a&gt;), which works well for manual uploads from a browser. For home automation&amp;#x2014;like showing live room temperatures, door alerts, or guest Wi-Fi QR codes&amp;#x2014;Bluetooth is awkward compared to a mesh network. Zigbee 3.0 fits Home Assistant far better: deep-sleep battery life, mesh routing, standard clusters, queued commands on check-in, and wireless OTA upgrades.&lt;/p&gt;
 
 
-&lt;h2&gt;Inside the hardware&lt;/h2&gt;
+&lt;h2&gt;Inside the hardware&lt;/h2&gt;&lt;p&gt;All three supported lineups are built around the Telink TLSR8359 (TLSR8258 family) SoC with 64 KB SRAM (32 KB deep-sleep retention), an FM11NT083V NFC tag chip over hardware I2C (PC0/PC1, CS=PC6, IRQ=PC4), an active-low RGB LED, and SoC VBAT monitoring on PB3:&lt;/p&gt;
 
-
-&lt;p&gt;The Hanshow Nebular 154 (Pro 154Q-N, Plus 154Q-N, and 154R-N) packs a neat set of peripherals onto a coin-cell board:&lt;/p&gt;
-
-
-&lt;p&gt;&amp;#x2022; SoC: Telink TLSR8359 (TLSR8258 family, 64 KB SRAM with 32 KB deep-sleep retention)&lt;br&gt;&amp;#x2022; Display: 1.54&amp;quot; 200&amp;#xD7;200 four-color e-paper panel (Black, White, Red, Yellow &amp;#x2014; BWRY), full refresh in ~25 seconds&lt;br&gt;&amp;#x2022; NFC: FM11NT083V">
+&lt;p&gt;- Nebular 154 (Pro 154Q-N, Plus 154Q-N, 154R-N, IMAGE_TYPE 0x8154) and Polaris Pro-160SQ-NP (1.60&amp;quot; square, IMAGE_TYPE">
 <meta property="og:image" content="https://cdn.hackaday.io/images/7181191796397025526.jpg">
 
 </head>
@@ -231,10 +223,10 @@
             <p class="description-title">
                 For <a href="/project/207483">Zbee154</a>
             </p>
-            <p class="description-summary">Open Zigbee 3.0 firmware for Hanshow Nebular 154 e-paper tags: 5 layouts, on-device QR/charts, NFC toggle, OTA, Z2M &amp; Home Assistant</p>
+            <p class="description-summary">Zigbee 3.0 firmware for Hanshow Nebular, Stellar &amp; Polaris 160SQ e-paper tags: 5 layouts, QR/charts, NFC, OTA, Z2M &amp; HA</p>
             <div class="description-metainfo">
                 <span class="identity-card" data-id="1917002"><a href="/steanlab"><img     src="https://cdn.hackaday.io/images/resize/24x24/9917201794737289560.jpg"     alt="siarhei-besarab" />Siarhei Besarab</a></span>
-                <span class="bull">&bull;</span><span class='time-card' style='margin: 0' title='9 days ago'>11/30/2026 at 14:17</span>
+                <span class="bull">&bull;</span><span class='time-card' style='margin: 0' title='11 days ago'>11/30/2026 at 14:17</span>
             </div>
 
         
@@ -244,7 +236,7 @@
 
 
         <div class="container post-content ">
-            <p>I turned discarded 1.54-inch Hanshow Nebular retail price tags into open, cloud-free Zigbee 3.0 smart-home displays for Home Assistant&#x2014;complete with five built-in layouts, on-device QR codes and sparkline charts, multilingual UTF-8 fonts, RGB LED alerts, OTA updates, and phone-tap NFC triggers.</p>
+            <p>I turned discarded 1.54-inch and 1.60-inch Hanshow retail price tags (Nebular 154, Stellar Pro-154R-N, and Polaris Pro-160SQ-NP) into open-source Zigbee 3.0 displays for Home Assistant &#x2014; no cloud, no proprietary base station, no custom image servers.</p>
 
 <h2>Why Zigbee on a price tag</h2>
 
@@ -255,28 +247,19 @@
 <p>Previously, I built BLE slideshow firmware for this same tag (<a href="https://github.com/steanlab/badge154">badge154</a>), which works well for manual uploads from a browser. For home automation&#x2014;like showing live room temperatures, door alerts, or guest Wi-Fi QR codes&#x2014;Bluetooth is awkward compared to a mesh network. Zigbee 3.0 fits Home Assistant far better: deep-sleep battery life, mesh routing, standard clusters, queued commands on check-in, and wireless OTA upgrades.</p>
 
 
-<h2>Inside the hardware</h2>
+<h2>Inside the hardware</h2><p>All three supported lineups are built around the Telink TLSR8359 (TLSR8258 family) SoC with 64 KB SRAM (32 KB deep-sleep retention), an FM11NT083V NFC tag chip over hardware I2C (PC0/PC1, CS=PC6, IRQ=PC4), an active-low RGB LED, and SoC VBAT monitoring on PB3:</p>
+
+<p>- Nebular 154 (Pro 154Q-N, Plus 154Q-N, 154R-N, IMAGE_TYPE 0x8154) and Polaris Pro-160SQ-NP (1.60&quot; square, IMAGE_TYPE 0x8156): 200x200 four-color (BWRY) &quot;JD&quot;-family e-paper controller (BUSY=PA1 active-low, RESET=PD4, DC=PB7, CS=PD2, CLK=PD7, MOSI=PB6, ENABLE=PB5, LED_RED=PB4).<br>- Stellar Pro-154R-N-E4HW (IMAGE_TYPE 0x8155): 1.54&quot; 200x200 three-color (BWR) SSD1680 controller (BUSY=PA1 active-high, RESET=PD4, DC=PD7, CS=PB4, CLK=PB5, MOSI=PB6, ENABLE=PC5, LED_RED=PB7)</p><h2>Display engine and layouts</h2>
 
 
-<p>The Hanshow Nebular 154 (Pro 154Q-N, Plus 154Q-N, and 154R-N) packs a neat set of peripherals onto a coin-cell board:</p>
+<p>Instead of eating 10 KB of retention RAM with a full framebuffer, ZBee154 renders the 200&#xD7;200 four-color display on the fly, row by row (50 bytes per row). Through custom cluster 0xFC00 (using no manufacturer ID so any Zigbee library can write to it cleanly), the tag supports:</p><p><span class="router-outlet-wrapper ng-tns-c2687264234-0">- 5 built-in layouts: classic (4 wrapped UTF-8 lines), sensor (32x32 icon + title + 34 px large value + subtitles), alert (colored banner + icon + message), qr (on-device Version 1-5 EC-L QR encoder up to 106 bytes), and chart (bar/sparkline plot up to 44 points).<br></span></p><p>- Color, rotation &amp; theming: supports normal, yellow, or red accents (yellow falls back to red on 3-color Stellar Pro BWR), display rotation (0/90/180/270 deg), and dark mode (invert: true).</p><p>Assistant links without transferring bitmaps over Zigbee)<br>&#xA0; &#x2013; chart: header, big current value, and up to a 44-point bar/sparkline plot</p>
 
-
-<p>&#x2022; SoC: Telink TLSR8359 (TLSR8258 family, 64 KB SRAM with 32 KB deep-sleep retention)<br>&#x2022; Display: 1.54&quot; 200&#xD7;200 four-color e-paper panel (Black, White, Red, Yellow &#x2014; BWRY), full refresh in ~25 seconds<br>&#x2022; NFC: FM11NT083V over I2C, used as a button-free tap/wake trigger<br>&#x2022; Indicator: Active-low RGB LED<br>&#x2022; Battery sensing: SoC VBAT ADC (PB3)<br>&#x2022; Debug / Flashing: Exposed SWS, NRST, VCC, and GND pads on the PCB</p>
-
-
-<h2>Display engine and layouts</h2>
-
-
-<p>Instead of eating 10 KB of retention RAM with a full framebuffer, ZBee154 renders the 200&#xD7;200 four-color display on the fly, row by row (50 bytes per row). Through custom cluster 0xFC00 (using no manufacturer ID so any Zigbee library can write to it cleanly), the tag supports:</p>
-
-
-<p>Five built-in layouts:<br>&#xA0; &#x2013; classic: 4 lines of text with automatic word-wrap<br>&#xA0; &#x2013; sensor: top icon + header, large 34 px bold readout, and two subtitle lines<br>&#xA0; &#x2013; alert: full-width colored top banner (normal, yellow, or red) + icon + message body<br>&#xA0; &#x2013; qr: on-device QR code generator (Versions 1&#x2013;5 EC-L, up to 106 bytes&#x2014;great for guest Wi-Fi or Home&#xA0;</p>
-
-<p>Assistant links without transferring bitmaps over Zigbee)<br>&#xA0; &#x2013; chart: header, big current value, and up to a 44-point bar/sparkline plot</p>
 
 <p>Dark theme &amp; accents: invert flag swaps light/dark backgrounds, paired with normal, yellow, or red color accents.</p>
 
+
 <p>24 built-in icons: 16&#xD7;16 pixel-art icons (scaled 2&#xD7; to 32&#xD7;32) covering sensors, doors/windows, locks, weather, trash, washer, alerts, Wi-Fi, and more (mapped to mdi: names in Zigbee2MQTT).</p>
+
 
 <p>Multilingual UTF-8 fonts: Proportional DejaVu Sans bitmap fonts (13 px regular, 14 px bold, 34 px bold digits) supporting English, Russian, Ukrainian, Belarusian, Polish, Lithuanian, basic German/French, and UI/currency symbols (&#xB0; &#x2116; &#xB1; &#xD7; &#x20AC; &#xA3; &#x20B4; &#x20BD; &#x2191; &#x2193; &#x2190; &#x2192; &#x2713; &#x2715; &#x2022; &#xAB; &#xBB;).</p>
 
@@ -289,9 +272,12 @@
 
 <p>NFC tap = wake + smart-home button: Tapping the tag with an NFC-enabled phone gives a crisp, battery-friendly double blue flash (~370 ms) and wakes the radio. If joined, the tag opens a 30-second fast-poll window, sends a Poll Control check-in to flush queued updates, and fires a standard Zigbee On/Off Toggle (0x0006 client cluster) so you can trigger Home Assistant automations or bind the tag directly to a Zigbee light or switch. If disconnected, a tap triggers an immediate rejoin.</p>
 
+
 <p>RGB LED alerts: Cluster 0xFC00 includes a notify_led command for low-duty pulse-blinking (60 ms ON / 440 ms OFF, 5 seconds default in red, green, blue, or yellow) to draw attention to critical alerts without draining the coin cell.</p>
 
+
 <p>Zigbee2MQTT 2.x &amp; Home Assistant: Verified on live hardware with the included zbee154.mjs external converter (with automatic payload chunking and active check-in queuing) plus three Home Assistant Blueprints for sensor dashboards (with refresh throttling), alert banners, and NFC tap actions.</p>
+
 
 <p>ZHA support: A quirks v2 custom quirk (quirk_zbee154.py) is also included in the repository (live ZHA testing is still pending).</p>
 
@@ -305,7 +291,9 @@
 <h2>Tools and current status</h2>
 
 
-<p>Tested live against Home Assistant and Zigbee2MQTT 2.x using an ESP32-C6 coordinator running busware firmware (pressed into service after the NAND flash on my Perenio PEJIR01 router died mid-project). Text/layout updates, QR codes, sparkline charts, NFC toggle actions, LED notifications, diagnostics, and Zigbee OTA updates are all verified on physical tags; live testing of the ZHA quirk is next.</p>
+<p>Tested live against Home Assistant and Zigbee2MQTT 2.x using an ESP32-C6 coordinator running busware firmware (pressed into service after the NAND flash on my Perenio PEJIR01 router died mid-project). Text/layout updates, QR codes, sparkline charts, NFC toggle actions, LED notifications, diagnostics, and Zigbee OTA updates are all verified on physical tags; live testing of the ZHA quirk is next.</p><h2>Flashing &amp; SPI Flash Lock</h2>
+
+<p>Browser WebSerial flashers (ATC_BLE_OEPL_Image_Upload.html, ATC_TLSR_Paper_UART_Flasher.html) are TX-only with no readback verification. On newer tags (Stellar Pro-154R-N, Polaris Pro-160SQ-NP, 0xEB6013 SPI flash), the flash chip can remain in Deep Power-Down on reset and ships with 16-bit SR1+SR2 (0x407C, CMP + BP) write protection, causing WebSerial tools to report &quot;Done&quot; without writing anything. Use the bidirectional RP2040 programmer (<a href="https://github.com/gerard780/hanshow-rp2040-programmer">https://github.com/gerard780/hanshow-rp2040-programmer</a> v1.6 + tools/flash_zbee.py from the repo), which issues 0xAB, clears SR1+SR2, and verifies SHA-256.</p>
         </div>
 
         
@@ -347,7 +335,7 @@
 
 
     <script>
-  window.geoRegion = "EMEA";
+  window.geoRegion = "AMER";
   window.env       = "prod";
 </script>
 
@@ -376,7 +364,7 @@
     <a href="https://supplyframe.com/company/privacy">Privacy Policy</a>
     <a href="https://dev.hackaday.io/" target="_blank" rel="noopener noreferrer">Hackaday API</a>
     
-    <a id="cookie-management-link" href="#">Cookie Management</a>
+    <a id="do-not-sell-link" href="#">Do not sell or share my personal information</a>
     
   </p>
   
@@ -411,7 +399,7 @@
   gtag('config', 'G-9XKDJZELWD');
 </script>
 <script>
-    var csrftoken = '7uX4eZof-EAhvc48GPsuMW3IjgccZC5MR-10';
+    var csrftoken = 'UHe17jlW-HDmvkOTYnRfXn4AdYw5NvH1ITCE';
 </script>
 
 

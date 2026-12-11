@@ -4,8 +4,8 @@
 
 | component |
 |---|
-| 1 \| × \| Hanshow Nebular 154 ESL (Pro 154Q-N, Plus 154Q-N, or 154R-N) \| Surplus 1.54-inch four-color (BWRY) e-paper shelf label with Telink TLSR8359 SoC and NFC |
-| 1 \| × \| USB-to-UART adapter \| Used once for initial wired flashing via the SWS and NRST pads (later updates use Zigbee OTA) |
+| 1 \| × \| Hanshow Nebular 154, Stellar Pro-154R-N-E4HW, or Polaris Pro-160SQ-NP ESL \| Surplus 1.54-inch four-color (BWRY) e-paper shelf label with Telink TLSR8359 SoC and NFC |
+| 1 \| × \| USB-to-UART adapter \| 3.3 V USB-to-UART adapter (for older Nebular 154 tags; for locked Stellar/Polaris batches use RP2040 below) |
 | 1 \| × \| Zigbee 3.0 Coordinator \| Any ZHA or Zigbee2MQTT coordinator (tested with an ESP32-C6 running busware firmware) |
-| 1 \| × \| Raspberry Pi Pico (RP2040) (Optional) \| Optional recovery tool running MicroPython (unlock_wipe.py) to clear SPI flash locks or unbrick tags stuck in deep sleep. |
-| 1 \| × \| 470–1000 ohm Resistor (Optional) \| Recommended in series on TXD -&gt; SWS during bench testing since PA7 is shared with the active-low blue LED |
+| 1 \| × \| Raspberry Pi Pico (RP2040) (Optional) \| Recommended programmer (Waveshare RP2040-Zero / Raspberry Pi Pico) with <a target="_blank" rel="noopener noreferrer" href="https://github.com/gerard780/hanshow-rp2040-programmer">https://github.com/gerard780/hanshow-rp2040-programmer</a> v1.6 + tools/flash_zbee.py for locked 0xEB6013 tags, or MicroPython unlock_wipe.py recovery. |
+| 1 \| × \| 470–1000 ohm Resistor (Optional) \| 1 kOhm resistor in series on GP0 -&gt; SWS for the bidirectional RP2040 programmer (also protects PA7 when the active-low blue LED turns on). |

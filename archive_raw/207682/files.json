@@ -1,0 +1,68 @@
+[
+  {
+    "name": "README.md",
+    "description": "Project overview, compatible and counterfeit IrDA adapter chipset guide, watch pairing steps, microcontroller and Flipper Zero transceiver notes, and GPLv3 disclaimer. md - 5.09 kB - 12/10/2026 at 15:57",
+    "meta": "",
+    "url": "https://cdn.hackaday.io/files/2076828885466688/README.md"
+  },
+  {
+    "name": "PROTOCOL.md",
+    "description": "Complete technical specification of the Polimaster PM1603 IrDA TinyTP binary protocol, including packet framing, state rules, swapped Microchip AN575 floating-point encoding, UTC timestamp format, full register map, and 1000-record history structure. md - 15.37 kB - 12/10/2026 at 15:57",
+    "meta": "",
+    "url": "https://cdn.hackaday.io/files/2076828885466688/PROTOCOL.md"
+  },
+  {
+    "name": "LICENSE.txt",
+    "description": "GNU General Public License v3.0 governing the Open1603 source files and materials. plain - 34.33 kB - 12/10/2026 at 15:56",
+    "meta": "",
+    "url": "https://cdn.hackaday.io/files/2076828885466688/LICENSE.txt"
+  },
+  {
+    "name": "index.zip",
+    "description": "Standalone single-file WebUSB web app for SigmaTel STIr4200 USB-to-IrDA adapters (VID 0x066F, PID 0x4200). Runs in Android Chrome via USB-OTG or desktop Chrome/Edge to read telemetry, sync the clock, configure thresholds and watch screens, and export 1000-record history to CSV. Includes EN/RU UI and uSv, mSv, mrem, and mR unit conversion. x-zip-compressed - 17.52 kB - 12/10/2026 at 15:55",
+    "meta": "",
+    "url": "https://cdn.hackaday.io/files/2076828885466688/index.zip"
+  },
+  {
+    "name": "irdadump.txt",
+    "description": "Sample Linux irdadump and ircp-tray discovery capture from a PM1603F_v4.972 watch showing 6-slot XID frames, device ID, and Telephony hint bits (0x8001). plain - 1.96 kB - 12/10/2026 at 15:53",
+    "meta": "",
+    "url": "https://cdn.hackaday.io/files/2076828885466688/irdadump.txt"
+  },
+  {
+    "name": "PM1603-Operation-Manual.pdf",
+    "description": "Operation manual for PM1603A/1603B Adobe Portable Document Format - 1.50 MB - 12/10/2026 at 15:48",
+    "meta": "",
+    "url": "https://cdn.hackaday.io/files/2076828885466688/PM1603-Operation-Manual.pdf"
+  },
+  {
+    "name": "05-diagnostics-console.jpg",
+    "description": "Extended watch parameters and live IrDA/STIr4200 console with clipboard export JPEG Image - 618.33 kB - 12/10/2026 at 15:44",
+    "meta": "",
+    "url": "https://cdn.hackaday.io/files/2076828885466688/05-diagnostics-console.jpg"
+  },
+  {
+    "name": "04-history-chart.jpg",
+    "description": "1000-record history viewer with dose-rate chart, event filtering, and CSV export JPEG Image - 668.34 kB - 12/10/2026 at 15:44",
+    "meta": "",
+    "url": "https://cdn.hackaday.io/files/2076828885466688/04-history-chart.jpg"
+  },
+  {
+    "name": "02-dashboard-telemetry.jpg",
+    "description": "Live telemetry dashboard showing device ID, battery percentage, multi-unit dose readout, and local/UTC clock sync JPEG Image - 548.39 kB - 12/10/2026 at 15:44",
+    "meta": "",
+    "url": "https://cdn.hackaday.io/files/2076828885466688/02-dashboard-telemetry.jpg"
+  },
+  {
+    "name": "03-watch-settings.jpg",
+    "description": "Full watch configuration: LCD units, alarm thresholds, logging interval, cyclic/linear mode, and menu screen toggles JPEG Image - 832.83 kB - 12/10/2026 at 15:44",
+    "meta": "",
+    "url": "https://cdn.hackaday.io/files/2076828885466688/03-watch-settings.jpg"
+  },
+  {
+    "name": "Sigmatel STIr4200.jpg",
+    "description": "JPEG Image - 1.34 MB - 12/10/2026 at 15:15",
+    "meta": "",
+    "url": "https://cdn.hackaday.io/files/2076828885466688/Sigmatel STIr4200.jpg"
+  }
+]

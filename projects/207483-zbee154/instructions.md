@@ -4,7 +4,7 @@
 
 # [Zbee154](https://hackaday.io/project/207483-zbee154)
 
-Open Zigbee 3.0 firmware for Hanshow Nebular 154 e-paper tags: 5 layouts, on-device QR/charts, NFC toggle, OTA, Z2M & Home Assistant
+Zigbee 3.0 firmware for Hanshow Nebular, Stellar & Polaris 160SQ e-paper tags: 5 layouts, QR/charts, NFC, OTA, Z2M & HA
 
 [Siarhei Besarab](https://hackaday.io/steanlab)
 
@@ -12,28 +12,33 @@ Open Zigbee 3.0 firmware for Hanshow Nebular 154 e-paper tags: 5 layouts, on-dev
 
   Open the tag and locate the programming pads
 
-  Remove the coin-cell battery first to prevent parasitic powering through the debug pin during flashing. Open the Hanshow Nebular 154 enclosure and locate the four exposed PCB test pads: VCC (3.3 V), GND, SWS, and NRST.
+  Locate the 4 programming pads: VCC, GND, SWS, and NRST (accessible under the battery cover on Stellar Pro-154R-N, or inside the enclosure on Nebular 154 / Polaris Pro-160SQ-NP). Remove the coin-cell battery before connecting any wires.
 * 2
 
   Connect a 3.3 V USB-to-UART adapter
 
-  Wire the tag pads to your 3.3 V USB-to-UART adapter as follows:
+  Option A (Recommended — required for Stellar Pro-154R-N, Polaris Pro-160SQ-NP, and locked 0xEB6013 flash): Wire an RP2040-Zero flashed with <https://github.com/gerard780/hanshow-rp2040-programmer> v1.6:  
+  - GP0 (via 1 kOhm resistor) -> SWS  
+  - GP1 (direct, tag side of resistor) -> SWS  
+  - GP2 -> NRST  
+  - 3V3 -> VCC (never 5V, battery removed)  
+  - GND -> GND
 
-  • SWS -> TXD  
-  • NRST -> DTR  
-  • GND -> GND  
-  • VCC -> 3.3 V (only while the coin-cell battery is removed)
-
-  > Tip: If you leave wires attached during testing, place a 470–1000 ohm resistor in series on TXD -> SWS. The SWS pin (PA7) is shared with the active-low blue LED, so a direct idle-high TXD line can short to GND when the LED flashes.
+  Option B (Older unlocked Nebular 154 tags via 3.3 V USB-UART):  
+  - TXD (via 470-1000 Ohm resistor) -> SWS  
+  - DTR -> NRST  
+  - GND -> GND  
+  - 3.3V -> VCC
 * 3
 
   Flash the initial ZBee154 firmware binary
 
-  Download the latest ZBee154 release binary (.bin) from the [GitHub repository](https://github.com/steanlab/ZBee154/releases).
+  Back up the stock flash first, and pick the .bin matching your hardware (ZBee154-Nebular154-v\*.bin, ZBee154-StellarPro154R-v\*.bin, or ZBee154-PolarisPro160SQ-v\*.bin). Never run "Erase All" (factory calibration/MAC data is in upper flash sectors).
 
-  Open the [WebSerial flasher](https://atc1441.github.io/ATC_BLE_OEPL_Image_Upload.html) in Chrome or Edge, then flash ZBee154.bin using Write Firmware only. Do NOT run Erase All, because upper flash sectors store factory e-paper calibration and MAC data.
+  - Recommended (Option A): run "sudo .venv/bin/python tools/flash\_zbee.py -p /dev/ttyACM0 <firmware>.bin" (wakes flash, clears SR1+SR2 lock, and verifies SHA-256).  
+  - Browser WebSerial (Option B, older Nebular only): flash via ATC\_BLE\_OEPL\_Image\_Upload.html ("Write Firmware" only). Note: WebSerial is TX-only and silently reports "Done" without writing on newer locked tags — use Option A if the tag does not boot.
 
-  Disconnect the SWS wire and reinsert the coin-cell battery. On first boot, the e-paper screen will display the ZBee154 Waiting splash screen.
+  Disconnect SWS and 3.3V before inserting a fresh 3.0 V battery (~25 s first boot splash).
 * 4
 
   Optional: Unlock or recover a sleeping tag with a Raspberry Pi Pico

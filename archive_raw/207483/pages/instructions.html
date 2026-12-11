@@ -172,11 +172,11 @@
 
             <h1><a href="/project/207483-zbee154">Zbee154</a></h1>
             <p class="description-title"><a href="/project/207483">Back to overview</a></p>
-            <p class="description-summary">Open Zigbee 3.0 firmware for Hanshow Nebular 154 e-paper tags: 5 layouts, on-device QR/charts, NFC toggle, OTA, Z2M &amp; Home Assistant</p>
+            <p class="description-summary">Zigbee 3.0 firmware for Hanshow Nebular, Stellar &amp; Polaris 160SQ e-paper tags: 5 layouts, QR/charts, NFC, OTA, Z2M &amp; HA</p>
 
             <div class="description-metainfo">
                 <span class="identity-card" data-id="1917002"><a href="/steanlab"><img     src="https://cdn.hackaday.io/images/resize/24x24/9917201794737289560.jpg"     alt="siarhei-besarab" />Siarhei Besarab</a></span> <!--&bull;
-                <span class='time-card' style='margin: 0' title='9 days ago'>11/30/2026 at 14:14</span>-->
+                <span class='time-card' style='margin: 0' title='11 days ago'>11/30/2026 at 14:14</span>-->
             </div>
 
         </div>
@@ -190,7 +190,7 @@
             </li>
             <li class="">
                 
-                    <a href="/project/207483/files">Files <span>4</span></a>
+                    <a href="/project/207483/files">Files <span>5</span></a>
                 
             </li>
             <li class="">
@@ -202,7 +202,7 @@
             <li class=" hfr-is-capitalized">
                 
                     <a href="/project/207483/logs">
-                        logs <span>1</span>
+                        logs <span>2</span>
                     </a>
                 
             </li>
@@ -235,7 +235,7 @@
                         </div>
                         <div class="instruction-content-box">
                             <div class="instruction-list-title">Open the tag and locate the programming pads</div>
-                            <div class="instruction-list-item"><p>Remove the coin-cell battery first to prevent parasitic powering through the debug pin during flashing. Open the Hanshow Nebular 154 enclosure and locate the four exposed PCB test pads: VCC (3.3 V), GND, SWS, and NRST.</p></div>
+                            <div class="instruction-list-item"><p>Locate the 4 programming pads: VCC, GND, SWS, and NRST (accessible under the battery cover on Stellar Pro-154R-N, or inside the enclosure on Nebular 154 / Polaris Pro-160SQ-NP). Remove the coin-cell battery before connecting any wires.</p></div>
                         </div>
                     </div>
                 </li>
@@ -247,9 +247,9 @@
                         </div>
                         <div class="instruction-content-box">
                             <div class="instruction-list-title">Connect a 3.3 V USB-to-UART adapter</div>
-                            <div class="instruction-list-item"><p>Wire the tag pads to your 3.3 V USB-to-UART adapter as follows:</p><p>&#x2022; SWS -&gt; TXD<br>&#x2022; NRST -&gt; DTR<br>&#x2022; GND -&gt; GND<br>&#x2022; VCC -&gt; 3.3 V (only while the coin-cell battery is removed)</p>
+                            <div class="instruction-list-item"><p>Option A (Recommended &#x2014; required for Stellar Pro-154R-N, Polaris Pro-160SQ-NP, and locked 0xEB6013 flash): Wire an RP2040-Zero flashed with <a href="https://github.com/gerard780/hanshow-rp2040-programmer">https://github.com/gerard780/hanshow-rp2040-programmer</a> v1.6:<br>- GP0 (via 1 kOhm resistor) -&gt; SWS<br>- GP1 (direct, tag side of resistor) -&gt; SWS<br>- GP2 -&gt; NRST<br>- 3V3 -&gt; VCC (never 5V, battery removed)<br>- GND -&gt; GND</p>
 
-<blockquote>Tip: If you leave wires attached during testing, place a 470&#x2013;1000 ohm resistor in series on TXD -&gt; SWS. The SWS pin (PA7) is shared with the active-low blue LED, so a direct idle-high TXD line can short to GND when the LED flashes.</blockquote></div>
+<p>Option B (Older unlocked Nebular 154 tags via 3.3 V USB-UART):<br>- TXD (via 470-1000 Ohm resistor) -&gt; SWS<br>- DTR -&gt; NRST<br>- GND -&gt; GND<br>- 3.3V -&gt; VCC</p></div>
                         </div>
                     </div>
                 </li>
@@ -261,11 +261,11 @@
                         </div>
                         <div class="instruction-content-box">
                             <div class="instruction-list-title">Flash the initial ZBee154 firmware binary</div>
-                            <div class="instruction-list-item"><p>Download the latest ZBee154 release binary (.bin) from the <a href="https://github.com/steanlab/ZBee154/releases">GitHub repository</a>.</p>
+                            <div class="instruction-list-item"><p>Back up the stock flash first, and pick the .bin matching your hardware (ZBee154-Nebular154-v*.bin, ZBee154-StellarPro154R-v*.bin, or ZBee154-PolarisPro160SQ-v*.bin). Never run &quot;Erase All&quot; (factory calibration/MAC data is in upper flash sectors).</p>
 
-<p>Open the <a href="https://atc1441.github.io/ATC_BLE_OEPL_Image_Upload.html">WebSerial flasher</a> in Chrome or Edge, then flash ZBee154.bin using Write Firmware only. Do NOT run Erase All, because upper flash sectors store factory e-paper calibration and MAC data.</p>
+<p>- Recommended (Option A): run &quot;sudo .venv/bin/python tools/flash_zbee.py -p /dev/ttyACM0 &lt;firmware&gt;.bin&quot; (wakes flash, clears SR1+SR2 lock, and verifies SHA-256).<br>- Browser WebSerial (Option B, older Nebular only): flash via ATC_BLE_OEPL_Image_Upload.html (&quot;Write Firmware&quot; only). Note: WebSerial is TX-only and silently reports &quot;Done&quot; without writing on newer locked tags &#x2014; use Option A if the tag does not boot.</p>
 
-<p>Disconnect the SWS wire and reinsert the coin-cell battery. On first boot, the e-paper screen will display the ZBee154 Waiting splash screen.</p></div>
+<p>Disconnect SWS and 3.3V before inserting a fresh 3.0 V battery (~25 s first boot splash).</p></div>
                         </div>
                     </div>
                 </li>
@@ -279,7 +279,10 @@
                             <div class="instruction-list-title">Optional: Unlock or recover a sleeping tag with a Raspberry Pi Pico</div>
                             <div class="instruction-list-item"><p>Because sleepy Zigbee firmware powers down SWS rapidly after boot and some chips ship with SPI flash write-protection (SR2) enabled, unidirectional web flashers can occasionally miss the wake window.</p>
 
-<p>If flashing fails, remove the coin-cell battery and wire a Raspberry Pi Pico running MicroPython to the tag:</p><p>&#x2022; GP0 (UART0 TX) -&gt; SWS<br>&#x2022; GP3 -&gt; NRST<br>&#x2022; 3V3(OUT) -&gt; VCC<br>&#x2022; GND -&gt; GND</p>
+<p>If flashing fails, remove the coin-cell battery and wire a Raspberry Pi Pico running MicroPython to the tag:</p>
+
+<p>&#x2022; GP0 (UART0 TX) -&gt; SWS<br>&#x2022; GP3 -&gt; NRST<br>&#x2022; 3V3(OUT) -&gt; VCC<br>&#x2022; GND -&gt; GND</p>
+
 
 <p>Run the unlock_wipe.py helper script (available in the Files section of this project. It halts the CPU immediately out of reset, clears SR1/SR2 flash locks, and erases only the three Telink boot slots (0x00000, 0x20000, 0x40000) while preserving upper-flash factory calibration. Power-cycle VCC, then flash normally with your USB-UART adapter at 921600 baud (Write Firmware only).</p></div>
                         </div>
@@ -319,7 +322,7 @@
 
         <input type="hidden" name="categoryId" value="207483" />
         <input type="hidden" name="category" value="instruction" />
-        <input type="hidden" name="_csrf" value="q3nMS5pE-v56lqWCef2wXeCpTjzmZBhOUPis" />
+        <input type="hidden" name="_csrf" value="WNirUJuG-jisI1c9q48v3YfGcNz0RCweRv2g" />
         <input type="hidden" name="replyTo" value="0" />
 
         <input type="submit" class="button-grey-gold-medium" value="Post comment" />
@@ -400,12 +403,12 @@
                 <input type="password" class="input-field" placeholder="Pick a secure password" required name="password"  />
                 
                 <input id="captchaInput" type="text" class="input-field onboarding-modal-captcha" placeholder="Enter captcha" name="captcha" autocomplete="new-password" style="width: -webkit-calc(100% - 115px);"/>
-                <img src="/captcha.jpg#1796824152182" id="captchaUrl" style="vertical-align: middle;" class="onboarding-modal-captcha"/>
+                <img src="/captcha.jpg#1797009329412" id="captchaUrl" style="vertical-align: middle;" class="onboarding-modal-captcha"/>
                 <input type="hidden" name="okay_to_redirect" value="true" />
 
                 <input type="hidden" name="source" value="/user : alternate modal" />
                 <button class="gold-gold-button button-signin" type="submit">Sign up</button>
-                <input type="hidden" name="_csrf" value="q3nMS5pE-v56lqWCef2wXeCpTjzmZBhOUPis" />
+                <input type="hidden" name="_csrf" value="WNirUJuG-jisI1c9q48v3YfGcNz0RCweRv2g" />
                 <input 
                     type="hidden" 
                     class="input-field" 
@@ -512,7 +515,7 @@
   gtag('config', 'G-9XKDJZELWD');
 </script>
 <script>
-    var csrftoken = 'q3nMS5pE-v56lqWCef2wXeCpTjzmZBhOUPis';
+    var csrftoken = 'WNirUJuG-jisI1c9q48v3YfGcNz0RCweRv2g';
 </script>
 
 
