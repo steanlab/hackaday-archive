@@ -1,9 +1,9 @@
 [
   {
-    "component": "1 | × | Hanshow Nebular 154, Stellar Pro-154R-N-E4HW, or Polaris Pro-160SQ-NP ESL | Surplus 1.54-inch four-color (BWRY) e-paper shelf label with Telink TLSR8359 SoC and NFC"
+    "component": "1 | × | Hanshow Nebular 154/154R-N, Stellar Pro-154R-N-E4HW, or Polaris Pro-160SQ-NP ESL Surplus 1.54-inch or 1.60-inch (BWRY or BWR) e- | Surplus 1.54-inch four-color (BWRY) e-paper shelf label with Telink TLSR8359 SoC and NFC"
   },
   {
-    "component": "1 | × | USB-to-UART adapter | 3.3 V USB-to-UART adapter (for older Nebular 154 tags; for locked Stellar/Polaris batches use RP2040 below)"
+    "component": "1 | × | USB-to-UART adapter | 3.3 V USB-to-UART adapter (for older Nebular 154 tags, while locked Stellar/Polaris/Nebular 154R-N batches need the RP2040 programmer below)"
   },
   {
     "component": "1 | × | Zigbee 3.0 Coordinator | Any ZHA or Zigbee2MQTT coordinator (tested with an ESP32-C6 running busware firmware)"

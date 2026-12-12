@@ -151,7 +151,7 @@
 
             <div class="description-metainfo">
                 <span class="identity-card" data-id="1917002"><a href="/steanlab"><img     src="https://cdn.hackaday.io/images/resize/24x24/9917201794737289560.jpg"     alt="siarhei-besarab" />Siarhei Besarab</a></span> <!--&bull;
-                <span class='time-card' style='margin: 0' title='11 days ago'>11/30/2026 at 14:14</span>-->
+                <span class='time-card' style='margin: 0' title='12 天前'>11/30/2026 at 14:14</span>-->
             </div>
 
         </div>
@@ -177,7 +177,7 @@
             <li class="active hfr-is-capitalized">
                 
                     <a href="/project/207483/logs">
-                        logs <span>2</span>
+                        logs <span>3</span>
                     </a>
                 
             </li>
@@ -220,10 +220,32 @@
         
         <li>
             <h3 class="element-title">
+                <a href="/project/207483/log/253983-v035-added-nebular-154r-n-bwr-fixed-stellar-pro-154r-n-powerled-pinout">v0.3.5: Added Nebular 154R-N (BWR) &amp; Fixed Stellar Pro-154R-N Power/LED Pinout</a>
+                
+            </h3>
+            <small class="authorship"><span class='time-card' style='margin: 0' title='12/11/2026 at 21:21'>19 小時前</span>  &bull;
+                <a class="gray-link" href="/project/207483/log/253983#discussion-list">
+                    0 comments
+                </a>
+                </small>
+            <div style="position:relative">
+                <div id="post-body-253983"><p>Release v0.3.5 adds support for a fourth hardware variant, the Hanshow Nebular 154R-N (1.54-inch, 200x200, 3-color BWR, IMAGE_TYPE 0x8157, ZBee154-Nebular154R). This addition came directly from hardware notes shared by user bob2345 on the <a href="https://community.home-assistant.io/t/zbee154-turn-hanshow-nebular-154-pro-plus-qn-e-ink-price-tags-into-zigbee-3-0-displays-z2m-zha-blueprints/1037947/6">Home Assistant Community forum</a>&#xA0;while bringing up a Type 18 (&quot;154 HS BWR H SSD&quot;) tag.</p>
+
+<p>Hardware-wise, the Nebular 154R-N turned out to be the exact same platform as our Stellar Pro-154R-N-E4HW (0x8155). Both use the Telink TLSR8359 SoC, the same FM11NT083V NFC wiring (PC0/PC1, CS=PC6, IRQ=PC4), PB3 VBAT monitoring, and an SSD1675/SSD1680 3-color BWR controller with active-high BUSY on PA1 and identical SPI/reset/DC pins (PD4, PD7, PB4, PB5, PB6, ENABLE=PC5). It differs completely from the 4-color BWRY Nebular 154Q-N (0x8154) and Polaris Pro-160SQ-NP (0x8156) tags, which use a &quot;JD&quot;-family BWRY controller with active-low BUSY and different GPIO assignments.</p>
+
+<p>The key discovery from bob2345&apos;s readout was a hidden power-rail detail on these BWR boards: PB7 is not the red LED, it is a second panel power enable pin (ENABLE1, active-high), while the actual red LED sits on PD2. On Stellar Pro-154R-N, the display had only worked previously because LED_RED was mapped to PB7 with an idle-high output, meaning any red or yellow LED alert would have pulled PB7 low and cut power to the e-paper panel. Release v0.3.5 fixes this across both BWR targets by adding explicit EPD_ENABLE1 (PB7) power and sleep pull-down control in the EPD driver and moving LED_RED to PD2.</p>
+
+<p>Release v0.3.5 also fixes yellow-to-red accent color mapping on BWR panels (including alert banners, icons, and charts) and resets NFC debounce state before deep sleep. Live hardware feedback from bob2345 on the Nebular 154R-N build is now pending, while all four boards continue to share the exact same Zigbee2MQTT converter, ZHA quirk, and Home Assistant Blueprints.</p></div>
+            </div>
+        </li>
+    
+        
+        <li>
+            <h3 class="element-title">
                 <a href="/project/207483/log/253964-polaris-pro-160sq-np-rp2040-flashing-fix">Polaris Pro-160SQ-NP &amp; RP2040 Flashing Fix</a>
                 
             </h3>
-            <small class="authorship"><span class='time-card' style='margin: 0' title='12/11/2026 at 16:21'>an hour ago</span>  &bull;
+            <small class="authorship"><span class='time-card' style='margin: 0' title='12/11/2026 at 16:21'>1 天前</span>  &bull;
                 <a class="gray-link" href="/project/207483/log/253964#discussion-list">
                     0 comments
                 </a>
@@ -249,7 +271,7 @@
                 <a href="/project/207483/log/253823-update-added-hanshow-stellar-pro-154r-n-e4hw-bwr-support">Update: Added Hanshow Stellar Pro-154R-N-E4HW (BWR) support</a>
                 
             </h3>
-            <small class="authorship"><span class='time-card' style='margin: 0' title='12/08/2026 at 16:41'>3 days ago</span>  &bull;
+            <small class="authorship"><span class='time-card' style='margin: 0' title='12/08/2026 at 16:41'>4 天前</span>  &bull;
                 <a class="gray-link" href="/project/207483/log/253823#discussion-list">
                     0 comments
                 </a>
@@ -336,7 +358,7 @@
   gtag('config', 'G-9XKDJZELWD');
 </script>
 <script>
-    var csrftoken = '89qOfMZj-wQQaR4HY2Zksf5NdEiiA9VtboVA';
+    var csrftoken = 'QTmPplCd-MEcITIKcKb4vOzm_EBaC1jmoPRU';
 </script>
 
 

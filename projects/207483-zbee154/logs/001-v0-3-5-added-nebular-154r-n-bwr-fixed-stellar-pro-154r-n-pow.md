@@ -1,0 +1,11 @@
+[← К проекту](../README.md)
+
+# v0.3.5: Added Nebular 154R-N (BWR) & Fixed Stellar Pro-154R-N Power/LED Pinout
+
+Release v0.3.5 adds support for a fourth hardware variant, the Hanshow Nebular 154R-N (1.54-inch, 200x200, 3-color BWR, IMAGE\_TYPE 0x8157, ZBee154-Nebular154R). This addition came directly from hardware notes shared by user bob2345 on the [Home Assistant Community forum](https://community.home-assistant.io/t/zbee154-turn-hanshow-nebular-154-pro-plus-qn-e-ink-price-tags-into-zigbee-3-0-displays-z2m-zha-blueprints/1037947/6) while bringing up a Type 18 ("154 HS BWR H SSD") tag.
+
+Hardware-wise, the Nebular 154R-N turned out to be the exact same platform as our Stellar Pro-154R-N-E4HW (0x8155). Both use the Telink TLSR8359 SoC, the same FM11NT083V NFC wiring (PC0/PC1, CS=PC6, IRQ=PC4), PB3 VBAT monitoring, and an SSD1675/SSD1680 3-color BWR controller with active-high BUSY on PA1 and identical SPI/reset/DC pins (PD4, PD7, PB4, PB5, PB6, ENABLE=PC5). It differs completely from the 4-color BWRY Nebular 154Q-N (0x8154) and Polaris Pro-160SQ-NP (0x8156) tags, which use a "JD"-family BWRY controller with active-low BUSY and different GPIO assignments.
+
+The key discovery from bob2345's readout was a hidden power-rail detail on these BWR boards: PB7 is not the red LED, it is a second panel power enable pin (ENABLE1, active-high), while the actual red LED sits on PD2. On Stellar Pro-154R-N, the display had only worked previously because LED\_RED was mapped to PB7 with an idle-high output, meaning any red or yellow LED alert would have pulled PB7 low and cut power to the e-paper panel. Release v0.3.5 fixes this across both BWR targets by adding explicit EPD\_ENABLE1 (PB7) power and sleep pull-down control in the EPD driver and moving LED\_RED to PD2.
+
+Release v0.3.5 also fixes yellow-to-red accent color mapping on BWR panels (including alert banners, icons, and charts) and resets NFC debounce state before deep sleep. Live hardware feedback from bob2345 on the Nebular 154R-N build is now pending, while all four boards continue to share the exact same Zigbee2MQTT converter, ZHA quirk, and Home Assistant Blueprints.

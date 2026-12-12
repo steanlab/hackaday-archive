@@ -10,9 +10,9 @@
 ### [Zbee154](projects/207483-zbee154/README.md)
 ![Zbee154](projects/207483-zbee154/assets/459be369_7181191796397025526.jpg)
 
-> ZBee154 turns Hanshow 1.54"/1.60" retail price tags (Nebular 154 BWRY, Stellar Pro-154R-N BWR, and Polaris Pro-160SQ-NP BWRY) into cloud-free Zigbee 3.0 devices for Home Assistant. Built on pvvx/ZigbeeTLc for Telink TLSR8359 and 200×200 BWRY/BWR e-paper panels, it provides: - Cluster 0xFC00 with 5 layouts (classic, sensor, alert, QR, chart), 24 icons, UTF-8 DejaVu Sans fonts (Latin, Cyrillic, Polish, Lithuanian), rotation (0/90/180/270°), dark mode, and red/yellow accents. - On-device QR codes (up to 106 bytes) and 44-point sparkline charts with no bitmap transfers. - NFC tap trigger (FM11NT083V) with double blue LED flash and outgoing Zigbee On/Off Toggle. - Battery reporting, 2550 mV brownout guard, NV flash persistence, OTA, and Zigbee2MQTT / ZHA / HA Blueprints.
+> ZBee154 turns Hanshow 1.54"/1.60" retail price tags (Nebular 154 BWRY, Nebular 154R-N BWR, Stellar Pro-154R-N BWR, and Polaris Pro-160SQ-NP BWRY) into cloud-free Zigbee 3.0 devices for Home Assistant. Built on pvvx/ZigbeeTLc for Telink TLSR8359 and 200×200 BWRY/BWR e-paper panels, it provides: - Cluster 0xFC00 with 5 layouts (classic, sensor, alert, QR, chart), 24 icons, UTF-8 DejaVu Sans fonts (Latin, Cyrillic, Polish, Lithuanian), rotation (0/90/180/270°), dark mode, and red/yellow accents. - On-device QR codes (up to 106 bytes) and 44-point sparkline charts with no bitmap transfers. - NFC tap trigger (FM11NT083V) with double blue LED flash and outgoing Zigbee On/Off Toggle. - Battery reporting, 2550 mV brownout guard, NV flash persistence, OTA, and Zigbee2MQTT / ZHA / HA Blueprints.
 
-- **ID**: `207483` | **Файлов**: 5 | **Медиа/ассетов**: 14 | **Логов**: 2 | [Оригинал на Hackaday.io](https://hackaday.io/project/207483)
+- **ID**: `207483` | **Файлов**: 5 | **Медиа/ассетов**: 14 | **Логов**: 3 | [Оригинал на Hackaday.io](https://hackaday.io/project/207483)
 
 ### [badge437](projects/207488-badge437/README.md)
 ![badge437](projects/207488-badge437/assets/46f072e1_7850131796132824154.jpg)
