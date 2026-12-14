@@ -1,0 +1,40 @@
+{
+  "links": [
+    {
+      "title": "Public Repo",
+      "url": "https://github.com/steanlab/ZBee213"
+    },
+    {
+      "title": "Zbee154 on Hackster.io",
+      "url": "https://www.hackster.io/news/the-price-is-right-for-these-zigbee-displays-355e16c6c3db."
+    },
+    {
+      "title": "Sibling Project (Zbee437)",
+      "url": "https://github.com/steanlab/ZBEE437"
+    },
+    {
+      "title": "Hackster.io Guide & Pogo Jig STLs",
+      "url": "https://www.hackster.io/steanlab/zbee213-zigbee-3-0-firmware-for-2-13-e-ink-esls-54de19"
+    }
+  ],
+  "tags": [
+    "hardware",
+    "ongoing project",
+    "ZIGBEE",
+    "Zigbee2mqtt",
+    "homeassistant",
+    "hanshow",
+    "e-ink",
+    "tlsr8359",
+    "tlsr8258",
+    "RP2040",
+    "nfc",
+    "ota",
+    "iot",
+    "Stellar Pro 213rn",
+    "Stellar Pro m3n@",
+    "e4lw",
+    "e31ha",
+    "electronic shelf label"
+  ]
+}

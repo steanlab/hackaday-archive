@@ -1,0 +1,411 @@
+<!doctype html>
+<!--[if lt IE 7]> <html class="no-js lt-ie9 lt-ie8 lt-ie7" lang="en"> <![endif]-->
+<!--[if IE 7]>    <html class="no-js lt-ie9 lt-ie8" lang="en"> <![endif]-->
+<!--[if IE 8]>    <html class="no-js lt-ie9" lang="en"> <![endif]-->
+<!--[if IE 9]>    <html class="no-js ie9" lang="en"> <![endif]-->
+<!--[if gt IE 9]><!--> <html class="no-js" lang="en"> <!--<![endif]-->
+
+<head>
+    
+    
+
+<title>ZBee213: Zigbee 3.0 for Hanshow Stellar 2.13 ESL | Details | Hackaday.io</title>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#333333">
+<link rel="apple-touch-icon-precomposed" href="/apple-touch-icon.png">
+<link rel="stylesheet" href="//cdn.hackaday.io/css/style.css?version=1.9.3" />
+<script type="text/plain" data-usercentrics="Adobe Fonts" src="//use.typekit.net/ymb0lgk.js"></script>
+<script type="text/plain" data-usercentrics="Adobe Fonts">try{Typekit.load({ async: true });}catch(e){}</script>
+        <script type="text/javascript">
+        function getCommentIdFromUrl() {
+            if(window.location.hash) {
+                var hash = window.location.hash.substring(1);
+                var commentId = parseInt(hash.replace('j-discussion-', ''));
+                if (commentId) {
+                    return commentId;
+                }
+            }
+            return null;
+        }
+
+        var commentId = getCommentIdFromUrl();
+        if (commentId) {
+            var url = window.location.href;
+            if (url.indexOf('?') > -1) {
+                url = url.substring(0, url.indexOf('?'));
+            }
+            if (url.indexOf('#') > -1) {
+                url = url.substring(0, url.indexOf('#'));
+            }
+            url += '/discussion-' + commentId;
+            window.location.href = url;
+        }
+    </script>
+    
+
+
+
+<!-- Twitter Card data -->
+<meta name="twitter:site" content="@hackadayio">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content=" | Details | Hackaday.io">
+<meta name="twitter:description" content="&lt;p&gt;Surplus 2.13-inch electronic shelf labels from Hanshow (such as Stellar Pro-213R-N and Stellar-M3N@) are among the most widely available e-paper tags on the maker market, often bought in packs of 10 to 50 from store liquidations and eBay. A large share of discussions and &lt;a href=&#34;https://github.com/atc1441/ATC_TLSR_Paper/issues/40&#34;&gt;open issues&lt;/a&gt; in atc1441&amp;apos;s ATC_TLSR_Paper and &lt;a href=&#34;https://github.com/OpenEPaperLink/OpenEPaperLink&#34;&gt;OpenEPaperLink&lt;/a&gt; revolves around these exact Hanshow models, fueled by browser BLE flashing on older unlocked batches. However, most of that ecosystem locks users into either Bluetooth proxies or building and maintaining a dedicated ESP32 OpenEPaperLink access point just to drive a couple of room displays in Home Assistant. At the same time, makers who already own wired RP2040 programmers or pre-soldered tags still lack a drop-in native Zigbee 3.0 firmware that joins an existing Zigbee2MQTT or ZHA coordinator directly without extra bridges. ZBee213 fills this gap as part of the unified ZBee firmware family alongside ZBee154 (1.54-inch tags, covered on Hackster News at &lt;a href=&#34;https://www.hackster.io/news/the-price-is-right-for-these-zigbee-displays-355e16c6c3db&#34;&gt;https://www.hackster.io/news/the-price-is-right-for-these-zigbee-displays-355e16c6c3db&lt;/a&gt; and Hackaday at https://hackaday.io/project/207483-zbee154) and ZBEE437 (4.37-inch tags at https://github.com/steanlab/ZBEE437).&lt;br&gt;&lt;br&gt;&lt;/p&gt;&lt;p&gt;EXISTING PROBLEMS WITH HANSHOW STELLAR 2.13 TAGS&lt;/p&gt;
+
+&lt;p&gt;Repurposing 2.13-inch (250x122) Hanshow Stellar Pro-213R-N-E4LW, Stellar-M3N-E31HA, and Stellar-MN@ electronic shelf labels has historically run into four major obstacles.&lt;/p&gt;
+
+
+&lt;p&gt;First, stock tags use a proprietary low-power RF protocol that">
+<meta name="twitter:image" content="https://cdn.hackaday.io/images/5030321797252230606.jpg">
+
+<!-- Open Graph data -->
+<meta property="og:type" content="website" />
+
+
+    <meta property="og:url" content="https://hackaday.io/project/project/207733-zbee213-zigbee-30-for-hanshow-stellar-213-esl/log/undefined-">
+
+<meta property="og:title" content=" | Details | Hackaday.io">
+<meta property="og:description" content="&lt;p&gt;Surplus 2.13-inch electronic shelf labels from Hanshow (such as Stellar Pro-213R-N and Stellar-M3N@) are among the most widely available e-paper tags on the maker market, often bought in packs of 10 to 50 from store liquidations and eBay. A large share of discussions and &lt;a href=&#34;https://github.com/atc1441/ATC_TLSR_Paper/issues/40&#34;&gt;open issues&lt;/a&gt; in atc1441&amp;apos;s ATC_TLSR_Paper and &lt;a href=&#34;https://github.com/OpenEPaperLink/OpenEPaperLink&#34;&gt;OpenEPaperLink&lt;/a&gt; revolves around these exact Hanshow models, fueled by browser BLE flashing on older unlocked batches. However, most of that ecosystem locks users into either Bluetooth proxies or building and maintaining a dedicated ESP32 OpenEPaperLink access point just to drive a couple of room displays in Home Assistant. At the same time, makers who already own wired RP2040 programmers or pre-soldered tags still lack a drop-in native Zigbee 3.0 firmware that joins an existing Zigbee2MQTT or ZHA coordinator directly without extra bridges. ZBee213 fills this gap as part of the unified ZBee firmware family alongside ZBee154 (1.54-inch tags, covered on Hackster News at &lt;a href=&#34;https://www.hackster.io/news/the-price-is-right-for-these-zigbee-displays-355e16c6c3db&#34;&gt;https://www.hackster.io/news/the-price-is-right-for-these-zigbee-displays-355e16c6c3db&lt;/a&gt; and Hackaday at https://hackaday.io/project/207483-zbee154) and ZBEE437 (4.37-inch tags at https://github.com/steanlab/ZBEE437).&lt;br&gt;&lt;br&gt;&lt;/p&gt;&lt;p&gt;EXISTING PROBLEMS WITH HANSHOW STELLAR 2.13 TAGS&lt;/p&gt;
+
+&lt;p&gt;Repurposing 2.13-inch (250x122) Hanshow Stellar Pro-213R-N-E4LW, Stellar-M3N-E31HA, and Stellar-MN@ electronic shelf labels has historically run into four major obstacles.&lt;/p&gt;
+
+
+&lt;p&gt;First, stock tags use a proprietary low-power RF protocol that">
+<meta property="og:image" content="https://cdn.hackaday.io/images/5030321797252230606.jpg">
+
+</head>
+<body>
+    
+
+<div class="header hfr-has-background-black" id="header">
+    
+    <div class="hfr-container hfr-is-max-widescreen">
+        <nav class="hfr-navbar" role="navigation" aria-label="main navigation">
+            <div class="hfr-navbar-brand">
+                <a href="/" title="Hackaday.io" class="hfr-navbar-item logo">
+                    <img src="/img/logo-squares.png" width="33px" height="23px" alt="Hackaday.io" class="hfr-is-hidden-touch hfr-is-hidden-widescreen">
+                    <img src="/img/hackaday-logo.svg" width="138px" height="17px" alt="Hackaday.io" class="hfr-is-hidden-desktop-only">
+                </a>
+                <a role="button" class="hfr-navbar-burger hfr-burger" aria-label="menu" aria-expanded="false" data-target="navbarBasicExample">
+                    <span aria-hidden="true"></span>
+                    <span aria-hidden="true"></span>
+                    <span aria-hidden="true"></span>
+                </a>
+            </div>
+
+            <div class="hfr-navbar-menu">
+                <div class="hfr-navbar-start">
+                    <div class="hfr-navbar-item hfr-has-dropdown hfr-is-hoverable">
+                        
+                            <a href="/projects" class="hfr-navbar-item hfr-is-family-secondary ">Projects</a>
+                        
+                    </div>
+                    <a href="/discover" class="hfr-navbar-item hfr-is-family-secondary ">Discover</a>
+                    <a href="/contests" class="hfr-navbar-item hfr-is-family-secondary ">Contests</a>
+                    <a href="/courses" class="hfr-navbar-item hfr-is-family-secondary hfr-is-hidden-desktop-only ">Courses</a>
+                    <a href="/stack" class="hfr-navbar-item hfr-is-family-secondary ">Stack</a>
+                    <div class="hfr-navbar-item hfr-has-dropdown hfr-is-hoverable">
+                        <a class="hfr-navbar-link hfr-is-arrowless hfr-is-family-secondary">More 
+
+
+
+
+    <div class="icon hfr-icon hfr-ml-3 hfr-has-text-grey hfr-is-hidden-touch">
+        <svg width="16" height="16" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16"><path d="m8 9.702 4.79-4.79a.707.707 0 1 1 1 .999l-5.14 5.14a.705.705 0 0 1-.652.197.712.712 0 0 1-.646-.196l-5.14-5.14a.703.703 0 0 1-.004-1.002.708.708 0 0 1 1.003.004L8 9.702z" fill-rule="evenodd"/></svg>
+        
+    </div>
+
+</a>
+                        <div class="hfr-navbar-dropdown">
+                            <a href="/courses" class="hfr-navbar-item hfr-is-hidden-touch hfr-is-hidden-widescreen">Courses</a>
+                            <a href="/list/159729" class="hfr-navbar-item">Tutorials</a>
+                            <a href="/events" class="hfr-navbar-item">Events</a>
+                            <a href="/hackerspaces" class="hfr-navbar-item">Hackerspaces</a>
+                            
+                            <a href="https://hackaday.com/" target="_blank" rel="noopener noreferrer" class="hfr-navbar-item">Hackaday.com</a>
+                            <a href="https://www.tindie.com/" target="_blank" rel="noopener noreferrer" class="hfr-navbar-item j-store-tracking">Tindie Marketplace</a>
+                        </div>
+                    </div>
+                    <div class="hfr-navbar-item nav search-holder" style="border-left: 1px solid #272727;">
+                        
+<form id="search-form" class="hfr-field hfr-has-addons" action="/search" onsubmit="return submitSearch();" method="GET">
+    <div class="hfr-control">
+        <input type="text" placeholder="Find projects and more" name="term" class="hfr-input hfr-is-static j-add-search t-input-search" id="add-search" value="" autocomplete="off" pattern=".{2,}" required title="Two characters minimum"  />
+    </div>
+    <div class="control">
+        <button type="submit" class="hfr-button button-search" title="Search">
+            
+
+
+
+
+    <div class="icon hfr-icon hfr-is-medium">
+        <svg width="16" height="16" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16"><path d="M10.542 9.368a4.547 4.547 0 1 0-1.015 1.079c.04.086.094.166.165.237l2.727 2.727a.8.8 0 0 0 1.137.006.801.801 0 0 0-.006-1.136l-2.726-2.727a.812.812 0 0 0-.282-.185zm-1.72-.473a2.91 2.91 0 1 0-4.114-4.116 2.91 2.91 0 0 0 4.114 4.117z" fill-rule="evenodd"/></svg>
+        
+    </div>
+
+
+        </button>
+    </div>
+</form>
+
+                    </div>
+                </div>
+
+                
+                    <div class="hfr-navbar-end">
+                        <div class="hfr-navbar-item">
+                            <div class="hfr-buttons">
+                                <a href="/signup" class="hfr-button hfr-is-primary hfr-is-outlined">Sign up</a>
+                                <a href="/signin?returnUrl=%2Fproject%2F207733-zbee213-zigbee-30-for-hanshow-stellar-213-esl%2Fdetails" class="hfr-button hfr-is-text">Log in</a>
+                            </div>
+                        </div>
+                    </div>
+                
+            </div>
+        </nav>
+    </div>
+</div>
+
+<div id="topMessage" class="alert small hide">
+    <span class="j-top-content"></span>
+    <a
+        href="javascript:void(0);"
+        class="alert-close j-top-message-close"
+        title="Close"
+    >
+        
+
+
+
+
+    <div class="icon icon-close-circle">
+        <svg width="16" height="16" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16"><path d="M10.047 10.658a.562.562 0 0 1-.398-.165L7.984 8.828 6.32 10.493a.562.562 0 0 1-.961-.398.56.56 0 0 1 .164-.398L7.19 8.033 5.523 6.368a.561.561 0 1 1 .795-.796l1.665 1.665L9.65 5.572a.563.563 0 0 1 .795.796L8.78 8.033l1.665 1.664a.562.562 0 0 1-.398.961zm-2.062-7.5a4.875 4.875 0 1 0 .002 9.75 4.875 4.875 0 0 0-.004-9.75zm0 10.875a6 6 0 1 1 0-12 6 6 0 0 1 0 12z" fill-rule="evenodd"/></svg>
+        
+    </div>
+
+ Close
+    </a>
+</div>
+
+
+
+
+<script>
+    var HIO = HIO || {};
+</script>
+
+    
+
+    
+        <div class="headline">
+    <div class="container">
+        
+            
+
+            <h1>Project Details</h1>
+            <p class="description-title">
+                For <a href="/project/207733">ZBee213: Zigbee 3.0 for Hanshow Stellar 2.13 ESL</a>
+            </p>
+            <p class="description-summary">Native Zigbee 3.0 firmware for Hanshow Stellar 2.13 e-paper tags (JD79656, SSD1680, UC) with dashboards, LZ4 images, and NFC tap.</p>
+            <div class="description-metainfo">
+                <span class="identity-card" data-id="1917002"><a href="/steanlab"><img     src="https://cdn.hackaday.io/images/resize/24x24/9917201794737289560.jpg"     alt="siarhei-besarab" />Siarhei Besarab</a></span>
+                <span class="bull">&bull;</span><span class='time-card' style='margin: 0' title='12/12/2026 at 10:11'>2 days ago</span>
+            </div>
+
+        
+
+    </div>
+</div>
+
+
+        <div class="container post-content ">
+            <p>Surplus 2.13-inch electronic shelf labels from Hanshow (such as Stellar Pro-213R-N and Stellar-M3N@) are among the most widely available e-paper tags on the maker market, often bought in packs of 10 to 50 from store liquidations and eBay. A large share of discussions and <a href="https://github.com/atc1441/ATC_TLSR_Paper/issues/40">open issues</a> in atc1441&apos;s ATC_TLSR_Paper and <a href="https://github.com/OpenEPaperLink/OpenEPaperLink">OpenEPaperLink</a> revolves around these exact Hanshow models, fueled by browser BLE flashing on older unlocked batches. However, most of that ecosystem locks users into either Bluetooth proxies or building and maintaining a dedicated ESP32 OpenEPaperLink access point just to drive a couple of room displays in Home Assistant. At the same time, makers who already own wired RP2040 programmers or pre-soldered tags still lack a drop-in native Zigbee 3.0 firmware that joins an existing Zigbee2MQTT or ZHA coordinator directly without extra bridges. ZBee213 fills this gap as part of the unified ZBee firmware family alongside ZBee154 (1.54-inch tags, covered on Hackster News at <a href="https://www.hackster.io/news/the-price-is-right-for-these-zigbee-displays-355e16c6c3db">https://www.hackster.io/news/the-price-is-right-for-these-zigbee-displays-355e16c6c3db</a> and Hackaday at https://hackaday.io/project/207483-zbee154) and ZBEE437 (4.37-inch tags at https://github.com/steanlab/ZBEE437).<br><br></p><p>EXISTING PROBLEMS WITH HANSHOW STELLAR 2.13 TAGS</p>
+
+<p>Repurposing 2.13-inch (250x122) Hanshow Stellar Pro-213R-N-E4LW, Stellar-M3N-E31HA, and Stellar-MN@ electronic shelf labels has historically run into four major obstacles.</p>
+
+
+<p>First, stock tags use a proprietary low-power RF protocol that cannot join standard smart home networks. While projects like OpenEPaperLink work well, they require building and maintaining a dedicated ESP32 access point rather than joining an existing Zigbee 3.0 mesh.</p>
+
+
+<p>Second, although Stellar Pro-213R-N, Stellar-M3N@, and Stellar-MN@ share the same TLSR8359 base PCB layout, production batches ship with incompatible e-paper glass controllers and different power switching pins regardless of the case sticker. Most public pinouts assume an SSD1680 or UC8151 controller powered via PC5 with PB7 unused. In reality, both Stellar Pro-213R-N and many Stellar-M3N@ units use a Fitipower JD79656 controller powered active-low through PB7, with active-low BUSY on PA1 and PC5 wired as a pulled-up input. Flashing an SSD1680 build onto a JD79656 tag drives PB7 HIGH, keeping the panel completely unpowered: the radio pairs and LEDs blink normally, while the screen never updates. Older Stellar-MFN@ units also exist with 212x104 panels that are physically incompatible with 250x122 drivers.</p>
+
+
+<p>Third, wired flashing is full of silent failure traps. Browser TX-only WebSerial tools lack readback verification and report success even when every SPI write is ignored. Newer internal flash chips (such as 0xEB6013 and 0x681013) remain in Deep Power-Down until command 0xAB is issued, arrive with 16-bit SR1+SR2 (0x407C, BP + CMP) write protection that ignores 8-bit unlock commands, and boot from an uncalibrated ~16-22 MHz RC clock that breaks fixed 24 MHz SWire timing if CPU halt is not re-verified after auto-speed detection. Worse, running a full chip erase (0x60) destroys factory panel configuration (0x7A000), serial data (0x7D000), and RF crystal calibration (0x7F000), while leaving stock bytes in 0x34000..0x41FFF breaks Zigbee NV initialization on cold boot.</p>
+
+
+<p>Fourth, the 250x122 display controller maps each 122-pixel active row inside a 16-byte (128-bit) memory stride with 6 unused padding bits per scanline, so naive byte-reversed framebuffers shift the rendered image by 6 pixels. On top of that, aging coin cells sag sharply under e-paper charge-pump pulses, causing brownout bootloops unless protected in software, and PA7 shares the blue LED with hardware SWire (SWS), which blocks wired recovery if left driven as a GPIO.</p>
+
+
+<p>THE ZBEE213 SOLUTION</p>
+
+
+<p>ZBee213 is a native Zigbee 3.0 Sleepy End Device firmware built as the 2.13-inch sibling to ZBee154 (https://github.com/steanlab/ZBee154) and ZBEE437 (https://github.com/steanlab/ZBEE437). It pairs directly with Zigbee2MQTT and Home Assistant ZHA, combining the TLSR8359 hardware layer and RP2040 verification workflow from ZBee154 with the adaptive rectangular UI engine, custom LZ4 image streaming, and upper-flash protection architecture from ZBEE437.</p>
+
+
+<p>Three dedicated firmware targets are provided:<br>- ZBee213-Pro-JD79656 (OTA Image Type 0x8213) for JD79656 Stellar Pro-213R-N and Stellar-M3N@ batches (PB7 active-low enable, PA1 active-low busy)<br>- ZBee213-SSD1680 (OTA Image Type 0x8214) for SSD1680 Stellar-M3N/MN@ tags (PC5+PB7 enable, PA1 active-high busy)<br>- ZBee213-UC (OTA Image Type 0x8215) for UC8151/UC8252 revisions (PC5 enable, PA1 active-low busy)</p>
+
+
+<p>KEY HARDWARE AND FIRMWARE FEATURES</p>
+
+
+<p>Zero-Framebuffer Streaming and Clean 122-in-128 Bit Packing: Pixel rows are rendered on the fly in retention RAM and packed across bits 0..121 of each 16-byte row without shifting.</p>
+
+
+<p>Seven Built-In Layouts on ZCL Cluster 0xFC00: Classic (4 lines with Key|Value alignment), Sensor (large hero numeric value with separated unit and inline secondary icon), Alert (full-width red or black header banner), QR (on-device Versions 1 to 5 EC-L QR encoder up to 106 bytes), Chart (up to 44 bar points), Adaptive Dashboard (1 to 4 dynamic tiles with inline icons and Key|Value pairs), and Custom Image (compressed 250x122 BWR bitmaps streamed over Zigbee into a dedicated 12 KiB flash slot at 0x2E000..0x30FFF using LZ4 with per-scanline XOR and CRC-32 verification).</p>
+
+
+<p>Runtime Rotation and Rich Typography: Supports 0, 90, 180, and 270 degree orientation over Zigbee, 32 native 32x32 pixel-art icons, and tightly bit-packed DejaVu Sans fonts (11 px, 15 px bold, 26 px bold, and 38 px bold numerals) covering English, Polish, Lithuanian, German, French, and Russian/Ukrainian/Belarusian Cyrillic plus UI symbols.</p>
+
+
+<p>NFC Tap Action and Low-Power Guardrails: An FM11NT083V-class NFC interface on I2C (PC0/PC1/PC4/PC6) uses volatile IRQ arming (avoiding EEPROM wear) to trigger a 30-second Zigbee fast-poll window, double-flash the green LED, and send an outgoing On/Off Toggle command (0x0006) to Zigbee2MQTT or ZHA. Before any display refresh, battery ADC (PB3) checks voltage and skips refreshes below 2550 mV to prevent brownouts. PA7 stays in AS_SWIRE mode during boot, idle, and deep sleep so wired SWire access always remains open.</p>
+
+
+<p>Verified Flashing with Automatic Variant Detection: The included Python RP2040 programmer (flash_zbee213.py) enforces a mandatory dual 512 KiB readback backup, inspects the dump to detect JD79656, SSD1680, or UC signatures, rejects incompatible 212x104 hardware, wakes SPI flash via MSPI (0xAB), unlocks 16-bit SR1+SR2, clears stale NV regions below 0x78000, preserves 0x78000..0x7FFFF factory calibration, writes sector 0 last, and verifies full 512 KiB readback.</p>
+
+
+<p>Links to related projects in the ZBee family:<br><a href="https://github.com/steanlab/ZBee213">https://github.com/steanlab/ZBee213</a> (2.13-inch 250x122 BWR Stellar tags)<br><a href="https://github.com/steanlab/ZBee154">https://github.com/steanlab/ZBee154</a> (1.54-inch and 1.60-inch TLSR8359 tags)<br><a href="https://github.com/steanlab/ZBEE437">https://github.com/steanlab/ZBEE437</a> (4.37-inch 4-color BWRY TLSR8258 tags)</p>
+        </div>
+
+        
+
+
+        
+    
+
+    
+<div class="j-modal-confirmation modal-background"></div>
+<div class="j-modal-confirmation modal-content-holder">
+    <div class="close"><a href="" id="modal-cancel" title="Close"><span class="modal-close">
+        
+
+
+
+
+    <div class="icon icon-close">
+        <svg width="16" height="16" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16"><path d="M8 6.99 4.767 3.76a.714.714 0 1 0-1.01 1.01L6.992 8 3.76 11.233a.714.714 0 1 0 1.01 1.01L8 9.008l3.233 3.232a.714.714 0 1 0 1.01-1.01L9.008 8l3.232-3.233a.714.714 0 1 0-1.01-1.01L8 6.992z" fill-rule="evenodd"/></svg>
+        
+    </div>
+
+
+    </span></a></div>
+    <p class="text-center" id="modal-message"></p>
+    <p class="text-center">
+        <a class="grey-grey-button" id="modal-yes" href="javascript:void(0);" data-projecttype="project" data-projectid="207733" data-pageid="254006" data-pagetype="">Yes, delete it</a>
+        <a class="gold-gold-button" id="modal-cancel" href="">Cancel</a>
+    </p>
+</div>
+
+    
+
+
+    <script>
+        var usersFromComments = '[]';
+    </script>
+
+
+
+    <script>
+  window.geoRegion = "AMER";
+  window.env       = "prod";
+</script>
+
+<div id="footer" class="footer">
+  
+    <a href="#header" class="back-to-top">
+      
+
+
+
+
+    <div class="icon icon-long-arrow-up">
+        <svg width="16" height="16" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16"><path d="M8.023 2.03 4.78 5.26h2.688v1.11h1.11V5.26h2.688L8.023 2.03zm-.555 5.505V8.92h1.11V7.534H7.47zm0 2.56v1.383h1.11v-1.384H7.47zm0 2.55v1.384h1.11v-1.385H7.47z" fill-rule="evenodd"/></svg>
+        
+    </div>
+
+ Going up?
+    </a>
+  
+
+  <p>
+    <a href="https://hackaday.com/about/">About Us</a>
+    <a href="mailto:projects-contact@hackaday.com">Contact Hackaday.io</a>
+    <a href="/project/37">Give Feedback</a>
+    <a href="/tos">Terms of Use</a>
+    <a href="https://supplyframe.com/company/privacy">Privacy Policy</a>
+    <a href="https://dev.hackaday.io/" target="_blank" rel="noopener noreferrer">Hackaday API</a>
+    
+    <a id="do-not-sell-link" href="#">Do not sell or share my personal information</a>
+    
+  </p>
+  
+  <p><a id="footer--home" href="/">&copy; 2026 Hackaday</a></p>
+
+  
+</div>
+
+
+<script type="text/plain" data-usercentrics="Google Analytics">
+    (function(i,s,o,g,r,a,m){i['GoogleAnalyticsObject']=r;i[r]=i[r]||function(){
+    (i[r].q=i[r].q||[]).push(arguments)},i[r].l=1*new Date();a=s.createElement(o),
+    m=s.getElementsByTagName(o)[0];a.async=1;a.src=g;m.parentNode.insertBefore(a,m)
+    })(window,document,'script','//www.google-analytics.com/analytics.js','ga');
+
+    ga('create', 'UA-47229708-1', 'auto');
+
+    var dimensionValue = 'nonregistered';
+    ga('set', 'dimension1', dimensionValue);
+    ga('require', 'displayfeatures');
+
+    ga('send', 'pageview');
+</script>
+
+<!-- Google tag (gtag.js) -->
+<script type="text/plain" data-usercentrics="Google Analytics" async src="https://www.googletagmanager.com/gtag/js?id=G-9XKDJZELWD"></script>
+<script type="text/plain" data-usercentrics="Google Analytics">
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+
+  gtag('config', 'G-9XKDJZELWD');
+</script>
+<script>
+    var csrftoken = 'OtHVNs33-kO_kFVh_h6M0w3bPzWbHH_R73D8';
+</script>
+
+
+<img
+    src="//analytics.supplyframe.com/trackingservlet/impression?action=pageImpression&amp;zone=HIO_post&amp;extra=logged%3Dfalse%7ChaveAccountCookie%3D0%7C&amp;ab=undefined"
+    alt=""
+    class="sf-impression"
+/>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+    
+    
+    
+    
+    
+    
+    
+    <script src="//cdn.hackaday.io/build/BMYGeAy2cbQWKJq2%2BOUCBAVOetyg1P0mrMh7GwYaeoLfqE9LNsc1HOCGXMHbMX%2B7mrVgUJAq1wVhQbofTVkMkf5zzJMr935mf0bY4fTLnDOPMqP3ob5kuSmfIGRyPoQsuO7G4V9HO57DXFUVFXdu%2FvAlgJyzHJAS094kXQWMM1e0GcF4%2BUWNDySunpU6y76BJybFMdoyl5vbiRc92%2Fy68CDarVhP1lu%2BI70yl9ICk2u3z87F4cq4OBMF8pQkCDt4tFt8fueyF8UUkHqGBMc152ro7WakKgzn92zennDzAy8PnMUDMjg4tFFSm7W9cYvkRwjAPjNhYeUy2wTKoU6hg7LVA2RS94p0RohTMBugohQl%2FPL8aCy6A63g2v4IXThgcyTMT93HI2sGgwPHNTmEDSjQKK1dNkBXzjvJOs2uw9kV2%2FQ9BbsZAv6aXu0IPOkXPJLI4e1WGZ9FGZnHlFAKqR1Q2fc1j8aTtgsss%2BROiNUIpnT28Q0nfINURpi40O2KUJGAvA%2Bec2AaWxVOp1oiC4hmjCeUWkR9A12JsWHWTAGQBQuF3zpOTPb2pjCXYGoswuA78BhFT9IDZZYZzd5l8EH78sNgBpav%2FcdkAYQWhFCP%2Bix5fSVezYwePtc9YbSFFHJbQ1M%2BS6aq3k8ybyr8Kg%3D%3D-1.9.3.js" ></script>
+</body>
+</html>
