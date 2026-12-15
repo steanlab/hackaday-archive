@@ -14,6 +14,8 @@
 - [Zbee154 on Hackster.io](https://www.hackster.io/news/the-price-is-right-for-these-zigbee-displays-355e16c6c3db.)
 - [Sibling Project (Zbee437)](https://github.com/steanlab/ZBEE437)
 - [Hackster.io Guide & Pogo Jig STLs](https://www.hackster.io/steanlab/zbee213-zigbee-3-0-firmware-for-2-13-e-ink-esls-54de19)
+- [Сommunity.home-assistant.io](https://community.home-assistant.io/t/zbee213-using-2-13-hanshow-stellar-price-tags-directly-over-zigbee-3-0-z2m-zha-nfc-tap/1039811)
+- [Reddit Discussion (r/homeassistant)](https://www.reddit.com/r/homeassistant/comments/1yld09r/everyone_bought_cheap_213_hanshow_price_tags_and/)
 
 **Разделы**: [Инструкции по сборке](instructions.md) | [Компоненты (BOM)](bom.md) | [Файлы и медиа](files.md)
 
@@ -72,6 +74,15 @@ Links to related projects in the ZBee family:
 ![](./assets/2182984e_16781797095841730.jpg)
 ![](./assets/c86174d6_2473871797251789915.jpg)
 ![](./assets/b338cde7_3410111797095311673.png)
+![](./assets/87862088_4297611797352076142.jpg)
 ![](./assets/fe3be8e4_4792831797253116183.jpg)
 ![](./assets/4f118519_5030321797252230606.jpg)
+![](./assets/a4ee99c2_5718461797351660008.jpg)
+![](./assets/ba067037_6168861797272234254.jpg)
+![](./assets/fe9fd82e_6456091797272121134.png)
 ![](./assets/6bb23ca3_8768471797252854097.jpg)
+
+
+## Project Logs
+
+- [Solderless Flashing: 3D-Printed Pogo-Pin Jig for Hanshow 2.13" ESLs](logs/001-solderless-flashing-3d-printed-pogo-pin-jig-for-hanshow-2-13.md)

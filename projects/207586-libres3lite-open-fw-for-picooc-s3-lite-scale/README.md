@@ -14,6 +14,8 @@
 - [Reddit Discussion (r/homeassistant)](https://www.reddit.com/r/homeassistant/comments/1yfusr3/my_clouddead_picooc_s3_lite_scale_now_reports/)
 - [New Firmware Keeps A Smart Scale Off The Cloud](https://www.electronicsforu.com/news/new-firmware-keeps-a-smart-scale-off-the-cloud)
 - [Home Assistant Community - Share your Projects](https://community.home-assistant.io/t/libres3lite-cloud-free-esp8266-firmware-local-bia-math-for-picooc-s3-lite-scales-mqtt-yaml/1038477)
+- [LibreS3Lite Evicts the Cloud From Picooc S3 Lite S](https://lockergnome.com/libres3lite-evicts-cloud-picooc-s3-lite-smart-scales/)
+- [Open-Source Firmware Brings Local Control To Picoo](https://www.opensourceforu.com/2026/12/open-source-firmware-brings-local-control-to-picooc-smart-scales/)
 
 **Разделы**: [Инструкции по сборке](instructions.md) | [Компоненты (BOM)](bom.md) | [Файлы и медиа](files.md)
 

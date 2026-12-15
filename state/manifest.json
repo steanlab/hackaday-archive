@@ -16,7 +16,7 @@
       "name": "badge437",
       "summary": "badge437 turns a discarded 4.37-inch four-color electronic shelf label Hanshow Nebular Pro 437Q-N (480×176 pixels, Telink TLSR8258) into a wireless picture frame and e-paper badge controlled straight from Chrome or Edge over Web Bluetooth—no vendor gateway or app store needed. The custom firmware stores up to 24 compressed slides in flash, supports 4-color and 8-color dithering from an installable offline PWA control page, cycles slides on a timer or on an NFC phone tap, supports OpenDisplay direct writes, and handles Bluetooth OTA updates with automatic trial-and-rollback protection. Stage 1 requires a one-time wired flash using an RP2040 programmer bridge (backing up the tag's factory flash first); after that, every picture, setting, and firmware update runs wirelessly over Bluetooth. Released binaries, web console, tools, and documentation are free for personal, non-commercial use (source code for the firmware remains closed).",
       "cover_path": "./assets/46f072e1_7850131796132824154.jpg",
-      "updated": "",
+      "updated": "1797013931",
       "slug": "207488-badge437",
       "files_count": 4,
       "assets_count": 10,
@@ -38,7 +38,7 @@
       "name": "Moonlight: ESPHome Firmware for Yeelight W4L",
       "summary": "Cloud-free ESPHome firmware for the Yeelight Smart LED Bulb W4L Multicolor (YLQPD-0011, ESP-WROOM-32D, 4 MB flash). Teardown & quirks: Dumping stock flash/eFuses revealed a single-core ESP32 (DISABLE_APP_CPU) with an invalid factory MAC CRC8 in eFuse, requiring unicore mode and MAC CRC bypass in ESP-IDF 5.x. Bottom-side UART pads give wire access without desoldering. Warning: non-isolated mains PSU, flash at 3.3 V only. Features: A custom w4l_light component replicates Yeelight's extracted 14-point CCT curve (2700-6500 K), 3x3 CIE XYZ matrix, PWM floors, and a raw 468 nm blue bypass. Works standalone (web UI) or with Home Assistant: circadian adaptive light (solar + passive BLE Mi Flora lux), wind-down, 3 schedules, sunrise alarm, quick mains power-cycle gestures, encrypted UDP leader/follower sync, and an RTC event log. Drives 5 PWM channels (12-bit, 5 kHz) on GPIO19/21/23/26/27, leaves ~140 KB free heap, and builds factory/OTA images via GitHub Actions.",
       "cover_path": "./assets/7b44e2cb_5052111796141587571.jpg",
-      "updated": "1797013931",
+      "updated": "",
       "slug": "207503-moonlight-esphome-firmware-for-yeelight-w4l",
       "files_count": 10,
       "assets_count": 13,
@@ -73,9 +73,9 @@
       "cover_path": "./assets/4f118519_5030321797252230606.jpg",
       "updated": "",
       "slug": "207733-zbee213-zigbee-3-0-for-hanshow-stellar-2-13-esl",
-      "files_count": 8,
-      "assets_count": 14,
-      "logs_count": 0
+      "files_count": 11,
+      "assets_count": 21,
+      "logs_count": 1
     }
   },
   "assets_cache": {
@@ -924,6 +924,69 @@
       "name": "8768471797252854097.jpg",
       "sha256": "468ae9638eaa11878383966566c08fdccd2d192d4c8b84aa7a835b4a84cd3f05",
       "size": 195196
+    },
+    "207733:https://cdn.hackaday.io/files/2077338887648672/CR2450_ZBEE213.jpg": {
+      "url": "https://cdn.hackaday.io/files/2077338887648672/CR2450_ZBEE213.jpg",
+      "downloaded_from": "https://cdn.hackaday.io/files/2077338887648672/CR2450_ZBEE213.jpg",
+      "storage": "git",
+      "path": "assets/42c90352_CR2450_ZBEE213.jpg",
+      "name": "CR2450_ZBEE213.jpg",
+      "sha256": "e4806caefcdfe3e9e85c1414ef2d7b0c3f4cb1b43f69fb88aea80d6d74402d18",
+      "size": 558201
+    },
+    "207733:https://cdn.hackaday.io/files/2077338887648672/ZBee213-Exposes.png": {
+      "url": "https://cdn.hackaday.io/files/2077338887648672/ZBee213-Exposes.png",
+      "downloaded_from": "https://cdn.hackaday.io/files/2077338887648672/ZBee213-Exposes.png",
+      "storage": "git",
+      "path": "assets/d9847570_ZBee213-Exposes.png",
+      "name": "ZBee213-Exposes.png",
+      "sha256": "e8971cdb6950583d1c816996d4e2aa0ecd016af462cd956d78356c109ef35d0d",
+      "size": 7148873
+    },
+    "207733:https://cdn.hackaday.io/files/2077338887648672/zbee213_pogo_jig_stl.zip": {
+      "url": "https://cdn.hackaday.io/files/2077338887648672/zbee213_pogo_jig_stl.zip",
+      "downloaded_from": "https://cdn.hackaday.io/files/2077338887648672/zbee213_pogo_jig_stl.zip",
+      "storage": "git",
+      "path": "assets/78966c24_zbee213_pogo_jig_stl.zip",
+      "name": "zbee213_pogo_jig_stl.zip",
+      "sha256": "a10668412c9353bbc9ffe777e66d28e1048a14d4aebdca15bf0fd6e9a11d7ffe",
+      "size": 83025
+    },
+    "207733:https://cdn.hackaday.io/images/4297611797352076142.jpg": {
+      "url": "https://cdn.hackaday.io/images/4297611797352076142.jpg",
+      "downloaded_from": "https://cdn.hackaday.io/images/4297611797352076142.jpg",
+      "storage": "git",
+      "path": "assets/87862088_4297611797352076142.jpg",
+      "name": "4297611797352076142.jpg",
+      "sha256": "2eed0b0bf616e33f24d4c8e5585d58a910a3a115f62f7fea8c3f57ac1d5d3fd4",
+      "size": 247546
+    },
+    "207733:https://cdn.hackaday.io/images/5718461797351660008.jpg": {
+      "url": "https://cdn.hackaday.io/images/5718461797351660008.jpg",
+      "downloaded_from": "https://cdn.hackaday.io/images/5718461797351660008.jpg",
+      "storage": "git",
+      "path": "assets/a4ee99c2_5718461797351660008.jpg",
+      "name": "5718461797351660008.jpg",
+      "sha256": "01316728eb0012e9909c81fc3c4c312115c49f1cd5cc304a34ffcc492f29b763",
+      "size": 218860
+    },
+    "207733:https://cdn.hackaday.io/images/6168861797272234254.jpg": {
+      "url": "https://cdn.hackaday.io/images/6168861797272234254.jpg",
+      "downloaded_from": "https://cdn.hackaday.io/images/6168861797272234254.jpg",
+      "storage": "git",
+      "path": "assets/ba067037_6168861797272234254.jpg",
+      "name": "6168861797272234254.jpg",
+      "sha256": "6c92349c4490014b2264f92d091e3c288f40c24189ca6372587203c9c8ff7ab4",
+      "size": 53039
+    },
+    "207733:https://cdn.hackaday.io/images/6456091797272121134.png": {
+      "url": "https://cdn.hackaday.io/images/6456091797272121134.png",
+      "downloaded_from": "https://cdn.hackaday.io/images/6456091797272121134.png",
+      "storage": "git",
+      "path": "assets/fe9fd82e_6456091797272121134.png",
+      "name": "6456091797272121134.png",
+      "sha256": "23424f67ca29c61d82ba0e28d34b528f0fd4bbdcb8009d57fb3bbe53cb1fcd1d",
+      "size": 907283
     }
   }
 }

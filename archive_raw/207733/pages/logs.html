@@ -151,7 +151,7 @@
 
             <div class="description-metainfo">
                 <span class="identity-card" data-id="1917002"><a href="/steanlab"><img     src="https://cdn.hackaday.io/images/resize/24x24/9917201794737289560.jpg"     alt="siarhei-besarab" />Siarhei Besarab</a></span> <!--&bull;
-                <span class='time-card' style='margin: 0' title='12/12/2026 at 09:29'>2 days ago</span>-->
+                <span class='time-card' style='margin: 0' title='12/12/2026 at 09:29'>3 days ago</span>-->
             </div>
 
         </div>
@@ -165,7 +165,7 @@
             </li>
             <li class="">
                 
-                    <a href="/project/207733/files">Files <span>8</span></a>
+                    <a href="/project/207733/files">Files <span>11</span></a>
                 
             </li>
             <li class="">
@@ -176,7 +176,9 @@
             </li>
             <li class="active hfr-is-capitalized">
                 
-                    logs <span>0</span>
+                    <a href="/project/207733/logs">
+                        logs <span>1</span>
+                    </a>
                 
             </li>
             <li class="">
@@ -213,7 +215,46 @@
 
         <div class="section section-buildlogs last">
             
-                There are no logs for this project.
+                <ul class="buildlogs-list">
+    
+        
+        <li>
+            <h3 class="element-title">
+                <a href="/project/207733/log/254105-solderless-flashing-3d-printed-pogo-pin-jig-for-hanshow-213-esls">Solderless Flashing: 3D-Printed Pogo-Pin Jig for Hanshow 2.13&#34; ESLs</a>
+                
+            </h3>
+            <small class="authorship"><span class='time-card' style='margin: 0' title='12/14/2026 at 18:06'>a day ago</span>  &bull;
+                <a class="gray-link" href="/project/207733/log/254105#discussion-list">
+                    0 comments
+                </a>
+                </small>
+            <div style="position:relative">
+                <div id="post-body-254105"><p>To make flashing multiple Hanshow Stellar Pro-213R-N and Stellar-M3N@ tags easier without soldering fine wires to every PCB, I put together a two-part 3D-printed pogo-pin programming fixture, available as zbee213_pogo_jig_stl.zip in the project Files. To see how the individual parts look and rotate them in interactive 3D before downloading, check the <a href="https://www.hackster.io/steanlab/zbee213-zigbee-3-0-firmware-for-2-13-e-ink-esls-54de19">Custom parts and enclosures section on the companion Hackster.io project page</a>.</p>
+
+<p>The tray holds the bare housing PCB-side up after removing the dual CR2450 battery cradle, keyed by a corner chamfer near the antenna end (crossed-out Pb and + markings) so the tag cannot be rotated 180 degrees. A snap-over cap carries five P75-E2 spring-loaded pogo pins and a stepped pocket for a Waveshare RP2040-Zero.&#xA0;</p>
+
+<figure><img class="lazy" data-src="https://cdn.hackaday.io/images/6168861797272234254.jpg"></figure>
+
+<p>Because P75-E2 pins have a 1.30 mm conical tip and a 1.02 mm barrel while the printed bores are 1.15 mm, the pins are inserted bottom-up (tail first from the boss side), set to 2.5 mm protrusion below the boss, and secured on top with a tiny drop of epoxy.</p>
+
+<figure><img class="lazy" data-src="https://cdn.hackaday.io/images/6456091797272121134.png"></figure>
+
+<p>Wiring inside the cap matches the bidirectional SWire setup required by hanshow-rp2040-programmer v1.6: SWS goes to GP0 through a 1 kOhm series resistor plus directly to GP1 on the pogo-pin side, RST goes to GP2, GND to GND, VCC strictly to 3V3, and optional TX logging to GP5. Two standard rubber bands across the end grooves hold the cap down against the spring preload.</p>
+
+
+<p>The video below shows a layer-by-layer 3D print simulation of the assembled fixture (sliced with <a href="https://grid.space/kiri/">Kiri:Moto</a> using gyroid infill on a Bambu Lab A1 profile, rendered via <a href="https://obloid.app/tools/print-timelapse">Obloid</a>). Remember to print the separate tray and cap STLs in PETG (0.16 mm layers, no supports) and start with the included tray_test and calib verification prints to confirm pad alignment with a marker before assembling the final cap.<br></p>
+
+
+<div class="video-container"><iframe style="width: 500px; height: 281px;" src="//player.vimeo.com/video/1255181003" frameborder="0" allowfullscreen></iframe></div></div>
+            </div>
+        </li>
+    
+</ul>
+
+                
+
+
+
             
         </div>
     </div>
@@ -283,7 +324,7 @@
   gtag('config', 'G-9XKDJZELWD');
 </script>
 <script>
-    var csrftoken = 'T6PchxtZ-xnBvlO-KY2TwrTYbWkaHIZsp9IY';
+    var csrftoken = 'Nw80VFNB-ZBfG65WSEiKPD5fRruAj8rsgrCg';
 </script>
 
 

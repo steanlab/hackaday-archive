@@ -176,7 +176,7 @@
 
             <div class="description-metainfo">
                 <span class="identity-card" data-id="1917002"><a href="/steanlab"><img     src="https://cdn.hackaday.io/images/resize/24x24/9917201794737289560.jpg"     alt="siarhei-besarab" />Siarhei Besarab</a></span> <!--&bull;
-                <span class='time-card' style='margin: 0' title='12/12/2026 at 09:29'>2 days ago</span>-->
+                <span class='time-card' style='margin: 0' title='12/12/2026 at 09:29'>3 days ago</span>-->
             </div>
 
         </div>
@@ -190,7 +190,7 @@
             </li>
             <li class="">
                 
-                    <a href="/project/207733/files">Files <span>8</span></a>
+                    <a href="/project/207733/files">Files <span>11</span></a>
                 
             </li>
             <li class="">
@@ -201,7 +201,9 @@
             </li>
             <li class=" hfr-is-capitalized">
                 
-                    logs <span>0</span>
+                    <a href="/project/207733/logs">
+                        logs <span>1</span>
+                    </a>
                 
             </li>
             <li class="active">
@@ -245,7 +247,15 @@
                         </div>
                         <div class="instruction-content-box">
                             <div class="instruction-list-title">Remove the Tag Battery and Wire the Programming Pads</div>
-                            <div class="instruction-list-item"><p>Remove the coin-cell batteries from the tag before touching any pads. Wire RP2040-Zero GND to tag GND, 3V3 to tag VCC (never 5 V), GP2 to NRST, GP1 directly to SWS, and GP0 through a 1 kOhm resistor to SWS. Keep wires short for clean SWire signaling (add -b 460800 if jumper wires are noisy).</p></div>
+                            <div class="instruction-list-item"><p>Remove the coin-cell batteries from the tag before touching any pads.&#xA0;o do this, press both plastic clips at the same time on the (+) side of the cover (marked on the cover) using tweezers or scissors. The cover will pop off with a click<br></p>
+
+<figure><img style="width: 467px; height: 304.483px;" width="467" height="304.48299999999995" class="lazy" data-src="https://cdn.hackaday.io/images/5718461797351660008.jpg"></figure>
+
+
+<p>Wire RP2040-Zero GND to tag GND, 3V3 to tag VCC (never 5 V), GP2 to NRST, GP1 directly to SWS, and GP0 through a 1 kOhm resistor to SWS.&#xA0;</p><figure><img style="width: 443px; height: 215.583px;" width="443" height="215.58300000000003" data-src="https://cdn.hackaday.io/images/4297611797352076142.jpg" class="lazy">Keep wires short for clean SWire signaling (add -b 460800 if jumper wires are noisy).</figure>
+
+
+<blockquote>Solderless alternative: if you do not want to solder five fine wires directly to each tag, download zbee213_pogo_jig_stl.zip from the Files section. Print the tray_test and calib check pieces first in PETG (0.16 mm layers, no supports), insert five P75-E2 pogo pins bottom-up (tail first from the boss side, 2.5 mm tip protrusion), verify pad alignment with marker ink, then wire an RP2040-Zero into the final cap (SWS to GP0 via a 1 kOhm resistor plus direct GP1 on the pogo side, RST to GP2, GND to GND, VCC to 3V3, optional TX to GP5) and clamp with two rubber bands.</blockquote></div>
                         </div>
                     </div>
                 </li>
@@ -317,7 +327,7 @@
 
         <input type="hidden" name="categoryId" value="207733" />
         <input type="hidden" name="category" value="instruction" />
-        <input type="hidden" name="_csrf" value="NvqZ938V-_NxGrv8LUpV352J282sa4WC19VU" />
+        <input type="hidden" name="_csrf" value="zaB70Pmz-ONJ7nsTHwGvQAXi7Th9gNONE2dw" />
         <input type="hidden" name="replyTo" value="0" />
 
         <input type="submit" class="button-grey-gold-medium" value="Post comment" />
@@ -398,12 +408,12 @@
                 <input type="password" class="input-field" placeholder="Pick a secure password" required name="password"  />
                 
                 <input id="captchaInput" type="text" class="input-field onboarding-modal-captcha" placeholder="Enter captcha" name="captcha" autocomplete="new-password" style="width: -webkit-calc(100% - 115px);"/>
-                <img src="/captcha.jpg#1797265658702" id="captchaUrl" style="vertical-align: middle;" class="onboarding-modal-captcha"/>
+                <img src="/captcha.jpg#1797368147638" id="captchaUrl" style="vertical-align: middle;" class="onboarding-modal-captcha"/>
                 <input type="hidden" name="okay_to_redirect" value="true" />
 
                 <input type="hidden" name="source" value="/user : alternate modal" />
                 <button class="gold-gold-button button-signin" type="submit">Sign up</button>
-                <input type="hidden" name="_csrf" value="NvqZ938V-_NxGrv8LUpV352J282sa4WC19VU" />
+                <input type="hidden" name="_csrf" value="zaB70Pmz-ONJ7nsTHwGvQAXi7Th9gNONE2dw" />
                 <input 
                     type="hidden" 
                     class="input-field" 
@@ -510,7 +520,7 @@
   gtag('config', 'G-9XKDJZELWD');
 </script>
 <script>
-    var csrftoken = 'NvqZ938V-_NxGrv8LUpV352J282sa4WC19VU';
+    var csrftoken = 'zaB70Pmz-ONJ7nsTHwGvQAXi7Th9gNONE2dw';
 </script>
 
 

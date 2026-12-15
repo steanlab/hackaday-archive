@@ -17,7 +17,14 @@ Native Zigbee 3.0 firmware for Hanshow Stellar 2.13 e-paper tags (JD79656, SSD16
 
   Remove the Tag Battery and Wire the Programming Pads
 
-  Remove the coin-cell batteries from the tag before touching any pads. Wire RP2040-Zero GND to tag GND, 3V3 to tag VCC (never 5 V), GP2 to NRST, GP1 directly to SWS, and GP0 through a 1 kOhm resistor to SWS. Keep wires short for clean SWire signaling (add -b 460800 if jumper wires are noisy).
+  Remove the coin-cell batteries from the tag before touching any pads. o do this, press both plastic clips at the same time on the (+) side of the cover (marked on the cover) using tweezers or scissors. The cover will pop off with a click
+
+  ![](./assets/a4ee99c2_5718461797351660008.jpg)
+
+  Wire RP2040-Zero GND to tag GND, 3V3 to tag VCC (never 5 V), GP2 to NRST, GP1 directly to SWS, and GP0 through a 1 kOhm resistor to SWS.
+
+  ![](./assets/87862088_4297611797352076142.jpg)Keep wires short for clean SWire signaling (add -b 460800 if jumper wires are noisy).
+  > Solderless alternative: if you do not want to solder five fine wires directly to each tag, download zbee213\_pogo\_jig\_stl.zip from the Files section. Print the tray\_test and calib check pieces first in PETG (0.16 mm layers, no supports), insert five P75-E2 pogo pins bottom-up (tail first from the boss side, 2.5 mm tip protrusion), verify pad alignment with marker ink, then wire an RP2040-Zero into the final cap (SWS to GP0 via a 1 kOhm resistor plus direct GP1 on the pogo side, RST to GP2, GND to GND, VCC to 3V3, optional TX to GP5) and clamp with two rubber bands.
 * 3
 
   Capture a 512 KiB Factory Backup and Auto-Detect the Panel Variant
