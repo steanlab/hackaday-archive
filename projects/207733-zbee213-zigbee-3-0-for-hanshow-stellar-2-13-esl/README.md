@@ -71,18 +71,21 @@ Links to related projects in the ZBee family:
 
 ## Gallery
 
-![](./assets/2182984e_16781797095841730.jpg)
 ![](./assets/c86174d6_2473871797251789915.jpg)
-![](./assets/b338cde7_3410111797095311673.png)
+![](./assets/c4df3ed3_2610351797449800635.jpg)
 ![](./assets/87862088_4297611797352076142.jpg)
+![](./assets/90c62758_4780051797428165383.jpg)
 ![](./assets/fe3be8e4_4792831797253116183.jpg)
 ![](./assets/4f118519_5030321797252230606.jpg)
 ![](./assets/a4ee99c2_5718461797351660008.jpg)
+![](./assets/1208dbdf_6114881797428381710.jpg)
 ![](./assets/ba067037_6168861797272234254.jpg)
 ![](./assets/fe9fd82e_6456091797272121134.png)
+![](./assets/5311b1b4_8767021797449815041.jpg)
 ![](./assets/6bb23ca3_8768471797252854097.jpg)
 
 
 ## Project Logs
 
-- [Solderless Flashing: 3D-Printed Pogo-Pin Jig for Hanshow 2.13" ESLs](logs/001-solderless-flashing-3d-printed-pogo-pin-jig-for-hanshow-2-13.md)
+- [Cracking the Hybrid Stellar-MFN@-E31A (HS_EL5102_1FM_60_00): Adding 212x104 Freezer Tag Support](logs/001-cracking-the-hybrid-stellar-mfn--e31a-hs_el5102_1fm_60_00-ad.md)
+- [Solderless Flashing: 3D-Printed Pogo-Pin Jig for Hanshow 2.13" ESLs](logs/002-solderless-flashing-3d-printed-pogo-pin-jig-for-hanshow-2-13.md)

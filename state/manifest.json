@@ -5,7 +5,7 @@
       "name": "Zbee154",
       "summary": "ZBee154 turns Hanshow 1.54\"/1.60\" retail price tags (Nebular 154 BWRY, Nebular 154R-N BWR, Stellar Pro-154R-N BWR, and Polaris Pro-160SQ-NP BWRY) into cloud-free Zigbee 3.0 devices for Home Assistant. Built on pvvx/ZigbeeTLc for Telink TLSR8359 and 200×200 BWRY/BWR e-paper panels, it provides: - Cluster 0xFC00 with 5 layouts (classic, sensor, alert, QR, chart), 24 icons, UTF-8 DejaVu Sans fonts (Latin, Cyrillic, Polish, Lithuanian), rotation (0/90/180/270°), dark mode, and red/yellow accents. - On-device QR codes (up to 106 bytes) and 44-point sparkline charts with no bitmap transfers. - NFC tap trigger (FM11NT083V) with double blue LED flash and outgoing Zigbee On/Off Toggle. - Battery reporting, 2550 mV brownout guard, NV flash persistence, OTA, and Zigbee2MQTT / ZHA / HA Blueprints.",
       "cover_path": "./assets/459be369_7181191796397025526.jpg",
-      "updated": "",
+      "updated": "1797431537",
       "slug": "207483-zbee154",
       "files_count": 5,
       "assets_count": 14,
@@ -16,7 +16,7 @@
       "name": "badge437",
       "summary": "badge437 turns a discarded 4.37-inch four-color electronic shelf label Hanshow Nebular Pro 437Q-N (480×176 pixels, Telink TLSR8258) into a wireless picture frame and e-paper badge controlled straight from Chrome or Edge over Web Bluetooth—no vendor gateway or app store needed. The custom firmware stores up to 24 compressed slides in flash, supports 4-color and 8-color dithering from an installable offline PWA control page, cycles slides on a timer or on an NFC phone tap, supports OpenDisplay direct writes, and handles Bluetooth OTA updates with automatic trial-and-rollback protection. Stage 1 requires a one-time wired flash using an RP2040 programmer bridge (backing up the tag's factory flash first); after that, every picture, setting, and firmware update runs wirelessly over Bluetooth. Released binaries, web console, tools, and documentation are free for personal, non-commercial use (source code for the firmware remains closed).",
       "cover_path": "./assets/46f072e1_7850131796132824154.jpg",
-      "updated": "1797013931",
+      "updated": "",
       "slug": "207488-badge437",
       "files_count": 4,
       "assets_count": 10,
@@ -60,7 +60,7 @@
       "name": "Open1603: Polimaster PM1603 IrDA Web App",
       "summary": "The Polimaster PM1603 is a silicone-potted, IP67-rated wristwatch dosimeter built to handle anything from background radiation up to 5 or 10 Sv/h while running for months on a coin cell. Its hardware refuses to age, yet its only interface is 2000s-era IrDA locked to legacy Windows software and a MySQL server. Open1603 replaces that legacy setup with a clean IrDA TinyTP protocol reference and a single-file WebUSB app that runs directly in Android Chrome over USB-OTG (or desktop Chrome/Edge) with SigmaTel STIr4200 adapters like the WBT-3052. Features include live dose and battery diagnostics, multi-unit conversion (uSv, mSv, mrem, mR), clock sync, alarm thresholds, watch menu toggles, and 1000-record history graphing with CSV export. Notes on compatible IrDA chips and microcontroller integration are also included.",
       "cover_path": "./assets/386ba3ef_7769951796918627347.jpg",
-      "updated": "",
+      "updated": "1796919812",
       "slug": "207682-open1603-polimaster-pm1603-irda-web-app",
       "files_count": 11,
       "assets_count": 16,
@@ -74,8 +74,8 @@
       "updated": "",
       "slug": "207733-zbee213-zigbee-3-0-for-hanshow-stellar-2-13-esl",
       "files_count": 11,
-      "assets_count": 21,
-      "logs_count": 1
+      "assets_count": 23,
+      "logs_count": 2
     }
   },
   "assets_cache": {
@@ -987,6 +987,42 @@
       "name": "6456091797272121134.png",
       "sha256": "23424f67ca29c61d82ba0e28d34b528f0fd4bbdcb8009d57fb3bbe53cb1fcd1d",
       "size": 907283
+    },
+    "207733:https://cdn.hackaday.io/images/2610351797449800635.jpg": {
+      "url": "https://cdn.hackaday.io/images/2610351797449800635.jpg",
+      "downloaded_from": "https://cdn.hackaday.io/images/2610351797449800635.jpg",
+      "storage": "git",
+      "path": "assets/c4df3ed3_2610351797449800635.jpg",
+      "name": "2610351797449800635.jpg",
+      "sha256": "f7473161aeaf283d188d8cad9bb0a57f1182fa9f0ab37131ebd344ae90e89fd3",
+      "size": 377672
+    },
+    "207733:https://cdn.hackaday.io/images/4780051797428165383.jpg": {
+      "url": "https://cdn.hackaday.io/images/4780051797428165383.jpg",
+      "downloaded_from": "https://cdn.hackaday.io/images/4780051797428165383.jpg",
+      "storage": "git",
+      "path": "assets/90c62758_4780051797428165383.jpg",
+      "name": "4780051797428165383.jpg",
+      "sha256": "e0042ee355844e88131da5cb9e4a37905ffed682659f1807fcf2284182a5962b",
+      "size": 660581
+    },
+    "207733:https://cdn.hackaday.io/images/6114881797428381710.jpg": {
+      "url": "https://cdn.hackaday.io/images/6114881797428381710.jpg",
+      "downloaded_from": "https://cdn.hackaday.io/images/6114881797428381710.jpg",
+      "storage": "git",
+      "path": "assets/1208dbdf_6114881797428381710.jpg",
+      "name": "6114881797428381710.jpg",
+      "sha256": "4b1742c71338a5c2c84c3c69d0f97e349fff313dbad5158fbfc1a17de9f35a9b",
+      "size": 200556
+    },
+    "207733:https://cdn.hackaday.io/images/8767021797449815041.jpg": {
+      "url": "https://cdn.hackaday.io/images/8767021797449815041.jpg",
+      "downloaded_from": "https://cdn.hackaday.io/images/8767021797449815041.jpg",
+      "storage": "git",
+      "path": "assets/5311b1b4_8767021797449815041.jpg",
+      "name": "8767021797449815041.jpg",
+      "sha256": "f58468b336313fc2358286ef7103be4e167b744e23420f129d9f006f0f1f8a5c",
+      "size": 556199
     }
   }
 }

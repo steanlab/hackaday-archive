@@ -151,7 +151,7 @@
 
             <div class="description-metainfo">
                 <span class="identity-card" data-id="1917002"><a href="/steanlab"><img     src="https://cdn.hackaday.io/images/resize/24x24/9917201794737289560.jpg"     alt="siarhei-besarab" />Siarhei Besarab</a></span> <!--&bull;
-                <span class='time-card' style='margin: 0' title='12/12/2026 at 09:29'>3 days ago</span>-->
+                <span class='time-card' style='margin: 0' title='12/12/2026 at 09:29'>5 days ago</span>-->
             </div>
 
         </div>
@@ -177,7 +177,7 @@
             <li class="active hfr-is-capitalized">
                 
                     <a href="/project/207733/logs">
-                        logs <span>1</span>
+                        logs <span>2</span>
                     </a>
                 
             </li>
@@ -220,10 +220,28 @@
         
         <li>
             <h3 class="element-title">
+                <a href="/project/207733/log/254205-cracking-the-hybrid-stellar-mfn-e31a-hsel51021fm6000-adding-212x104-freezer-tag-support">Cracking the Hybrid Stellar-MFN@-E31A (HS_EL5102_1FM_60_00): Adding 212x104 Freezer Tag Support</a>
+                
+            </h3>
+            <small class="authorship"><span class='time-card' style='margin: 0' title='12/16/2026 at 13:39'>18 hours ago</span>  &bull;
+                <a class="gray-link" href="/project/207733/log/254205#discussion-list">
+                    0 comments
+                </a>
+                </small>
+            <div style="position:relative">
+                <div id="post-body-254205"><p>Many makers picking up cheap 2.13-inch Hanshow shelf labels end up with older Stellar-MFN@-E31A freezer tags (212x104 black-and-white panels with two snowflakes on the bezel) instead of the newer 250x122 BWR Pro-213R-N or M3N@ models. Until now, ZBee213 blocked these 212x104 boards. Thanks to a reader who sent over a live Stellar-MFN@-E31A unit (PCB silkscreen HS_EL5102_1FM_60_00), I dumped its full 512 KiB flash over SWire with the RP2040 bridge and disassembled the 0x3D000 loadable display plugin to see why community presets kept failing on it too.</p><figure><img data-src="https://cdn.hackaday.io/images/6114881797428381710.jpg" class="lazy"></figure><p>The dump revealed a sneaky hybrid layout. The glass runs Solomon Systech SSD1680/SSD1675B commands for 104x212 (exact 13-byte scanlines, active-HIGH BUSY on PA1, 0x01 D3 00, 0x44 00 0C, 0x45 D3 00, and Display Update Control 0x21 00 80), while panel power is switched active-LOW through PB7 (0 = ON) just like JD79656 boards rather than PC5. Because the &quot;F&quot; freezer glass is strictly 2-color B/W without red ink, red/accent pixels also needed mapping into the 0x24 BW plane along with X-axis mirroring (EPD_SSD_X_MIRROR = 1) to align upright at 0 degrees. Meanwhile, the LEDs (PD2, PD3, PA7), NFC I2C (PC0, PC1, PC4, PC6), VBAT ADC (PB3), and upper factory calibration sectors (&gt;= 0x78000, including 0x7F000 XTAL byte 0x54 and 0x7A000 type=0x02 104x212 geometry) match the rest of the family.</p>
+
+<p>I added a fourth firmware target (ZBee213-MFN-SSD1680, OTA IMAGE_TYPE 0x8216) with 212x104 scaling across all 7 layouts, QR codes, adaptive dashboards, and LZ4/XOR custom images, plus automatic 104x212 detection in flash_zbee213.py. ZBee213-MFN is now built and hardware-verified on the live Stellar-MFN@-E31A freezer tag.</p><figure><img data-src="https://cdn.hackaday.io/images/4780051797428165383.jpg" class="lazy"></figure></div>
+            </div>
+        </li>
+    
+        
+        <li>
+            <h3 class="element-title">
                 <a href="/project/207733/log/254105-solderless-flashing-3d-printed-pogo-pin-jig-for-hanshow-213-esls">Solderless Flashing: 3D-Printed Pogo-Pin Jig for Hanshow 2.13&#34; ESLs</a>
                 
             </h3>
-            <small class="authorship"><span class='time-card' style='margin: 0' title='12/14/2026 at 18:06'>a day ago</span>  &bull;
+            <small class="authorship"><span class='time-card' style='margin: 0' title='12/14/2026 at 18:06'>3 days ago</span>  &bull;
                 <a class="gray-link" href="/project/207733/log/254105#discussion-list">
                     0 comments
                 </a>
@@ -324,7 +342,7 @@
   gtag('config', 'G-9XKDJZELWD');
 </script>
 <script>
-    var csrftoken = 'Nw80VFNB-ZBfG65WSEiKPD5fRruAj8rsgrCg';
+    var csrftoken = 'qXI0AHJI-kSgexc9XVDfrApAJDqZfyl86RN8';
 </script>
 
 
