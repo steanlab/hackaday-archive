@@ -16,6 +16,7 @@
 - [Hackster.io Guide & Pogo Jig STLs](https://www.hackster.io/steanlab/zbee213-zigbee-3-0-firmware-for-2-13-e-ink-esls-54de19)
 - [Сommunity.home-assistant.io](https://community.home-assistant.io/t/zbee213-using-2-13-hanshow-stellar-price-tags-directly-over-zigbee-3-0-z2m-zha-nfc-tap/1039811)
 - [Reddit Discussion (r/homeassistant)](https://www.reddit.com/r/homeassistant/comments/1yld09r/everyone_bought_cheap_213_hanshow_price_tags_and/)
+- [ZBee213: Preisschilder werden Displays für Home As](https://koennig.de/zbee213-preisschilder-werden-displays-fuer-home-assistant/)
 
 **Разделы**: [Инструкции по сборке](instructions.md) | [Компоненты (BOM)](bom.md) | [Файлы и медиа](files.md)
 
