@@ -120,9 +120,9 @@ If you have a similar tag with a different panel, flash the diagnostic build and
 ## Gallery
 
 ![](./assets/c5b9c4c6_2714871796044603616.jpg)
-![](./assets/bfcdcf87_4423291795640365587.jpg)
-![](./assets/37cd3416_5601781795640317682.jpg)
+![](./assets/a6d7e48a_3461101797668342565.jpg)
 ![](./assets/72228d6f_6171761795640533734.jpg)
+![](./assets/ff2c96b3_7080731797668387145.jpg)
+![](./assets/51080b10_7699571797668371600.jpg)
 ![](./assets/d3fc37cf_7757581795640253505.jpg)
-![](./assets/5ed6e6f0_7945531795640260548.jpg)
 ![](./assets/95d81a97_8921241795640474160.jpg)

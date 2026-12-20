@@ -1023,6 +1023,33 @@
       "name": "8767021797449815041.jpg",
       "sha256": "f58468b336313fc2358286ef7103be4e167b744e23420f129d9f006f0f1f8a5c",
       "size": 556199
+    },
+    "207441:https://cdn.hackaday.io/images/3461101797668342565.jpg": {
+      "url": "https://cdn.hackaday.io/images/3461101797668342565.jpg",
+      "downloaded_from": "https://cdn.hackaday.io/images/3461101797668342565.jpg",
+      "storage": "git",
+      "path": "assets/a6d7e48a_3461101797668342565.jpg",
+      "name": "3461101797668342565.jpg",
+      "sha256": "e54010001bd0ce11dff196e7f3de1d3a2acb123630aebd363ac2bc90f367079c",
+      "size": 331768
+    },
+    "207441:https://cdn.hackaday.io/images/7080731797668387145.jpg": {
+      "url": "https://cdn.hackaday.io/images/7080731797668387145.jpg",
+      "downloaded_from": "https://cdn.hackaday.io/images/7080731797668387145.jpg",
+      "storage": "git",
+      "path": "assets/ff2c96b3_7080731797668387145.jpg",
+      "name": "7080731797668387145.jpg",
+      "sha256": "0fe4af8cc6648828f7d70869a0c278301fba63a6950b9932aa0eccb5c21c4e60",
+      "size": 693460
+    },
+    "207441:https://cdn.hackaday.io/images/7699571797668371600.jpg": {
+      "url": "https://cdn.hackaday.io/images/7699571797668371600.jpg",
+      "downloaded_from": "https://cdn.hackaday.io/images/7699571797668371600.jpg",
+      "storage": "git",
+      "path": "assets/51080b10_7699571797668371600.jpg",
+      "name": "7699571797668371600.jpg",
+      "sha256": "b0b6975bdd7f8651c77425ee719fec15e98a92623eb9b77370f09611cb6d6d2b",
+      "size": 779900
     }
   }
 }
