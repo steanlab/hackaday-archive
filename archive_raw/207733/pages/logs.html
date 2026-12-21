@@ -151,7 +151,7 @@
 
             <div class="description-metainfo">
                 <span class="identity-card" data-id="1917002"><a href="/steanlab"><img     src="https://cdn.hackaday.io/images/resize/24x24/9917201794737289560.jpg"     alt="siarhei-besarab" />Siarhei Besarab</a></span> <!--&bull;
-                <span class='time-card' style='margin: 0' title='8 days ago'>12/12/2026 at 09:29</span>-->
+                <span class='time-card' style='margin: 0' title='9 days ago'>12/12/2026 at 09:29</span>-->
             </div>
 
         </div>
@@ -177,7 +177,7 @@
             <li class="active hfr-is-capitalized">
                 
                     <a href="/project/207733/logs">
-                        logs <span>2</span>
+                        logs <span>3</span>
                     </a>
                 
             </li>
@@ -220,10 +220,32 @@
         
         <li>
             <h3 class="element-title">
+                <a href="/project/207733/log/254428-adding-4-color-bwry-support-for-hanshow-polaris-pro-230sq-n-hsel30230m35">Adding 4-Color BWRY Support for Hanshow Polaris Pro 230SQ-N (HSEL3_02_30M_35)</a>
+                
+            </h3>
+            <small class="authorship"><span class='time-card' style='margin: 0' title='12/20/2026 at 15:18'>17 hours ago</span>  &bull;
+                <a class="gray-link" href="/project/207733/log/254428#discussion-list">
+                    0 comments
+                </a>
+                </small>
+            <div style="position:relative">
+                <div id="post-body-254428"><p>Just brought up the fifth hardware target in ZBee213: ZBee213-Polaris230-BWRY (OTA IMAGE_TYPE 0x8217) for the Hanshow Polaris Pro 230SQ-N (2.30&quot; 250x122 4-color Black/White/Red/Yellow ESL, PCB HSEL3_02_30M_35).</p><figure><img data-src="https://cdn.hackaday.io/images/6958801797779621786.jpg" class="lazy"></figure><p>Even though both Stellar Pro-213R-N and Polaris Pro 230SQ-N use Fitipower controllers (JD79656 vs JD79667) with overlapping command numbers, Polaris Pro 230SQ-N has a different hardware architecture. On HSEL3_02_30M_35, the HS9118 SiP integrates the TLSR8359 (0x026255), 0xEB6013 flash, and an internal Shanghai Fudan NFC die (0xA6 I2C), while panel geometry lives at 0x7E000 (122x250, size=230, dpi=125, pinout_mode=1, panel_code=0x26, active-low BUSY) instead of 0x7A000.</p>
+
+<p>Because pinout_mode=1 routes EPD_CS to PD2, EPD_CLK to PD7, EPD_DC to PB7, and LED_RED to PB4, Telink&apos;s hardware SPI_GPIO_GROUP_B6B7D2D7 conflicts with PB7 (SPI_DI), making GPIO bit-bang SPI mandatory. Unlike Stellar JD79656 and MFN tags, Polaris has no EPD_PWR_EN GPIO (PB5 and PC5 are unused by the display). The JD79667 panel takes an 8,000-byte 2-bpp BWRY frame on CMD 0x10 (32 bytes/row x 250 rows, 00 Black, 01 White 0x55, 10 Yellow, 11 Red), requires CMD 0x60 (0x02, 0x02) (TCON) before 0x61, and needs CS held LOW continuously across 0x70/0x92 reads.</p>
+
+<p>The trickiest cold-boot issue came from battery sensing on PB0 (B0P). Upstream ZigbeeTLc&apos;s adc_drv.c uses #ifndef USE_RC_VBAT (checking whether the macro is defined rather than its value) to decide whether to drive GPIO_VBAT HIGH during sampling. Having USE_RC_VBAT defined even as 0 left PB0 floating at 0 V, causing battery_detect(1) to read 0 mV and enter deep sleep in under 200 ms before LEDs or EPD ever ran. Leaving USE_RC_VBAT undefined and disabling unused BUTTON1 input on PD5 fixed cold boot and brought up the screen cleanly.</p>
+
+<p>For flashing Polaris 230SQ-N, the Stellar 3D pogo-jig does not fit this PCB. Remove both parallel CR2450 cells, wire RST and SWS (located right above RXD on the 4-pad group), and connect VCC/GND at the battery or labeled booster test points.</p><figure><img data-src="https://cdn.hackaday.io/images/6146391797779874603.jpg" class="lazy"></figure><p>flash_zbee213.py now identifies Polaris automatically via 0x7E000 and 0x3D000 so it never confuses it with JD79656, and if GP2 -&gt; NRST fails to connect during Activate, briefly tapping RST to GND manually brings it right into SWire. Both tools/img_to_zbee213.py --panel polaris and zbee213.mjs (&quot;accent&quot;: &quot;yellow&quot;) support native 4-color BWRY output.</p></div>
+            </div>
+        </li>
+    
+        
+        <li>
+            <h3 class="element-title">
                 <a href="/project/207733/log/254205-cracking-the-hybrid-stellar-mfn-e31a-hsel51021fm6000-adding-212x104-freezer-tag-support">Cracking the Hybrid Stellar-MFN@-E31A (HS_EL5102_1FM_60_00): Adding 212x104 Freezer Tag Support</a>
                 
             </h3>
-            <small class="authorship"><span class='time-card' style='margin: 0' title='12/16/2026 at 13:39'>4 days ago</span>  &bull;
+            <small class="authorship"><span class='time-card' style='margin: 0' title='12/16/2026 at 13:39'>5 days ago</span>  &bull;
                 <a class="gray-link" href="/project/207733/log/254205#discussion-list">
                     0 comments
                 </a>
@@ -241,7 +263,7 @@
                 <a href="/project/207733/log/254105-solderless-flashing-3d-printed-pogo-pin-jig-for-hanshow-213-esls">Solderless Flashing: 3D-Printed Pogo-Pin Jig for Hanshow 2.13&#34; ESLs</a>
                 
             </h3>
-            <small class="authorship"><span class='time-card' style='margin: 0' title='12/14/2026 at 18:06'>6 days ago</span>  &bull;
+            <small class="authorship"><span class='time-card' style='margin: 0' title='12/14/2026 at 18:06'>7 days ago</span>  &bull;
                 <a class="gray-link" href="/project/207733/log/254105#discussion-list">
                     0 comments
                 </a>
@@ -342,7 +364,7 @@
   gtag('config', 'G-9XKDJZELWD');
 </script>
 <script>
-    var csrftoken = 'av0b18Ft-d5m2eRT1R5J4OnHsKyxvxJr1ZjU';
+    var csrftoken = '66dJ21EQ-lj9TaxVm290aVab-7UEgL_UwTXY';
 </script>
 
 

@@ -1,5 +1,11 @@
 [
   {
+    "name": "flash_zbee213.py",
+    "description": "Bidirectional RP2040-Zero SWire backup, controller auto-detection, and verified flashing tool. Performs mandatory dual 512 KiB readback, wakes flash with 0xAB, unlocks 16-bit SR1+SR2 (0x407C), clears legacy NV regions, protects upper factory calibration (&gt;= 0x78000), and verifies full 512 KiB post-write readback. x-python - 39.00 kB - 12/20/2026 at 15:19",
+    "meta": "",
+    "url": "https://cdn.hackaday.io/files/2077338887648672/flash_zbee213.py"
+  },
+  {
     "name": "CR2450_ZBEE213.jpg",
     "description": "Factory battery cradle marking on the Hanshow Stellar 2.13&quot; tag: 1200 mAh at 3 V (two CR2450 coin cells wired in parallel). JPEG Image - 545.12 kB - 12/15/2026 at 11:58",
     "meta": "",
@@ -34,12 +40,6 @@
     "description": "Home Assistant ZHA custom quirk for ZBee213. Maps cluster 0xFC00 controls (layout, icon ID, accent, notify LED, invert, rotation), panel diagnostic sensors, and outgoing NFC toggle events. x-python - 4.42 kB - 12/14/2026 at 13:03",
     "meta": "",
     "url": "https://cdn.hackaday.io/files/2077338887648672/quirk_zbee213.py"
-  },
-  {
-    "name": "flash_zbee213.py",
-    "description": "Bidirectional RP2040-Zero SWire backup, controller auto-detection, and verified flashing tool. Performs mandatory dual 512 KiB readback, wakes flash with 0xAB, unlocks 16-bit SR1+SR2 (0x407C), clears legacy NV regions, protects upper factory calibration (&gt;= 0x78000), and verifies full 512 KiB post-write readback. x-python - 31.01 kB - 12/14/2026 at 13:03",
-    "meta": "",
-    "url": "https://cdn.hackaday.io/files/2077338887648672/flash_zbee213.py"
   },
   {
     "name": "zbee213.mjs",
