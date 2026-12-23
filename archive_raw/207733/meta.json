@@ -10,15 +10,15 @@
     },
     {
       "title": "Sibling Project (Zbee437)",
-      "url": "https://github.com/steanlab/ZBEE437"
+      "url": "https://github.com/steanlab/ZBee437"
     },
     {
       "title": "Hackster.io Guide & Pogo Jig STLs",
       "url": "https://www.hackster.io/steanlab/zbee213-zigbee-3-0-firmware-for-2-13-e-ink-esls-54de19"
     },
     {
-      "title": "Сommunity.home-assistant.io",
-      "url": "https://community.home-assistant.io/t/zbee213-using-2-13-hanshow-stellar-price-tags-directly-over-zigbee-3-0-z2m-zha-nfc-tap/1039811"
+      "title": "Community.home-assistant.io",
+      "url": "https://community.home-assistant.io/t/zbee-open-source-zigbee-3-0-firmware-for-15-hanshow-e-ink-price-tags-1-54-to-4-37-native-z2m-merged-zha-blueprints/1040825"
     },
     {
       "title": "Reddit Discussion (r/homeassistant)",
@@ -27,6 +27,22 @@
     {
       "title": "ZBee213: Preisschilder werden Displays für Home As",
       "url": "https://koennig.de/zbee213-preisschilder-werden-displays-fuer-home-assistant/"
+    },
+    {
+      "title": "Sibling Project (Zbee350 3.5\" BWRY)",
+      "url": "https://github.com/steanlab/ZBee350"
+    },
+    {
+      "title": "Sibling Project (ZBee420 4.2\" BWR)",
+      "url": "https://github.com/steanlab/ZBee420"
+    },
+    {
+      "title": "Zigbee2MQTT Native PR #14205 (Merged)",
+      "url": "https://github.com/Koenkk/zigbee-herdsman-converters/pull/14205"
+    },
+    {
+      "title": "Reddit Update (3.5\" & 4.2\" + Z2M)",
+      "url": "https://www.reddit.com/r/homeassistant/comments/1yqxkcw/a_comment_here_convinced_me_to_finish_the_42/"
     }
   ],
   "tags": [

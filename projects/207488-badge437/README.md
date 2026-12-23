@@ -90,3 +90,8 @@ Related projects in the same series: [frame970 (9.7-inch tag)](https://github.co
 ![](./assets/503c904d_6131881796133206910.jpg)
 ![](./assets/bfb46b5e_7359441796133034713.jpg)
 ![](./assets/46f072e1_7850131796132824154.jpg)
+
+
+## Project Logs
+
+- [Background & Story (from Reddit)](logs/001-background-story-from-reddit.md)

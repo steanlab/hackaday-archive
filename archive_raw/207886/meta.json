@@ -1,0 +1,71 @@
+{
+  "links": [
+    {
+      "title": "ZBee350 (3.5\" BWRY)",
+      "url": "https://github.com/steanlab/ZBee350"
+    },
+    {
+      "title": "ZBee420 (4.2\" BWR)",
+      "url": "https://github.com/steanlab/ZBee420"
+    },
+    {
+      "title": "ZBee213 (2.13\" & Polaris 230SQ)",
+      "url": "https://github.com/steanlab/ZBee213"
+    },
+    {
+      "title": "ZBee154 (1.54\"/1.60\")",
+      "url": "https://github.com/steanlab/ZBee154"
+    },
+    {
+      "title": "ZBee437 (4.37\" BWRY)",
+      "url": "https://github.com/steanlab/ZBee437"
+    },
+    {
+      "title": "Z2M PR #14205 (Merged)",
+      "url": "https://github.com/Koenkk/zigbee-herdsman-converters/pull/14205"
+    },
+    {
+      "title": "Z2M PR #14238 (ZBee350 & ZBee420)",
+      "url": "https://github.com/Koenkk/zigbee-herdsman-converters/pull/14238"
+    },
+    {
+      "title": "Home Assistant Community",
+      "url": "https://community.home-assistant.io/t/zbee-open-source-zigbee-3-0-firmware-for-15-hanshow-e-ink-price-tags-1-54-to-4-37-native-z2m-merged-zha-blueprints/1040825"
+    },
+    {
+      "title": "Reddit r/homeassistant",
+      "url": "https://www.reddit.com/r/homeassistant/comments/1yqxkcw/a_comment_here_convinced_me_to_finish_the_42/"
+    }
+  ],
+  "tags": [
+    "hardware",
+    "ongoing project",
+    "ZIGBEE",
+    "zigbee3",
+    "home assistant",
+    "Zigbee2mqtt",
+    "zha",
+    "epaper",
+    "e-ink",
+    "hanshow",
+    "Esl",
+    "telink",
+    "tlsr8258",
+    "tlsr8359",
+    "bwry",
+    "nfc",
+    "open source",
+    "Open Source Hardware",
+    "low power",
+    "smart home",
+    "iot",
+    "reverse engineering",
+    "ota",
+    "HS9118",
+    "SSD1683",
+    "uc8176",
+    "jadard",
+    "swire",
+    "teardown"
+  ]
+}

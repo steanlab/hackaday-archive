@@ -12,11 +12,15 @@
 
 - [Public Repo](https://github.com/steanlab/ZBee213)
 - [Zbee154 on Hackster.io](https://www.hackster.io/news/the-price-is-right-for-these-zigbee-displays-355e16c6c3db.)
-- [Sibling Project (Zbee437)](https://github.com/steanlab/ZBEE437)
+- [Sibling Project (Zbee437)](https://github.com/steanlab/ZBee437)
 - [Hackster.io Guide & Pogo Jig STLs](https://www.hackster.io/steanlab/zbee213-zigbee-3-0-firmware-for-2-13-e-ink-esls-54de19)
-- [Сommunity.home-assistant.io](https://community.home-assistant.io/t/zbee213-using-2-13-hanshow-stellar-price-tags-directly-over-zigbee-3-0-z2m-zha-nfc-tap/1039811)
+- [Community.home-assistant.io](https://community.home-assistant.io/t/zbee-open-source-zigbee-3-0-firmware-for-15-hanshow-e-ink-price-tags-1-54-to-4-37-native-z2m-merged-zha-blueprints/1040825)
 - [Reddit Discussion (r/homeassistant)](https://www.reddit.com/r/homeassistant/comments/1yld09r/everyone_bought_cheap_213_hanshow_price_tags_and/)
 - [ZBee213: Preisschilder werden Displays für Home As](https://koennig.de/zbee213-preisschilder-werden-displays-fuer-home-assistant/)
+- [Sibling Project (Zbee350 3.5" BWRY)](https://github.com/steanlab/ZBee350)
+- [Sibling Project (ZBee420 4.2" BWR)](https://github.com/steanlab/ZBee420)
+- [Zigbee2MQTT Native PR #14205 (Merged)](https://github.com/Koenkk/zigbee-herdsman-converters/pull/14205)
+- [Reddit Update (3.5" & 4.2" + Z2M)](https://www.reddit.com/r/homeassistant/comments/1yqxkcw/a_comment_here_convinced_me_to_finish_the_42/)
 
 **Разделы**: [Инструкции по сборке](instructions.md) | [Компоненты (BOM)](bom.md) | [Файлы и медиа](files.md)
 
@@ -86,10 +90,12 @@ Links to related projects in the ZBee family:
 ![](./assets/5a3573bd_6958801797779621786.jpg)
 ![](./assets/5311b1b4_8767021797449815041.jpg)
 ![](./assets/6bb23ca3_8768471797252854097.jpg)
+![](./assets/9311ab99_8778911797948482358.png)
 
 
 ## Project Logs
 
-- [Adding 4-Color BWRY Support for Hanshow Polaris Pro 230SQ-N (HSEL3_02_30M_35)](logs/001-adding-4-color-bwry-support-for-hanshow-polaris-pro-230sq-n-.md)
-- [Cracking the Hybrid Stellar-MFN@-E31A (HS_EL5102_1FM_60_00): Adding 212x104 Freezer Tag Support](logs/002-cracking-the-hybrid-stellar-mfn--e31a-hs_el5102_1fm_60_00-ad.md)
-- [Solderless Flashing: 3D-Printed Pogo-Pin Jig for Hanshow 2.13" ESLs](logs/003-solderless-flashing-3d-printed-pogo-pin-jig-for-hanshow-2-13.md)
+- [Native Zigbee2MQTT Support Merged (#14205) + Polaris Pro 230SQ-N (4-Color BWRY)](logs/001-native-zigbee2mqtt-support-merged-14205-polaris-pro-230sq-n-.md)
+- [Adding 4-Color BWRY Support for Hanshow Polaris Pro 230SQ-N (HSEL3_02_30M_35)](logs/002-adding-4-color-bwry-support-for-hanshow-polaris-pro-230sq-n-.md)
+- [Cracking the Hybrid Stellar-MFN@-E31A (HS_EL5102_1FM_60_00): Adding 212x104 Freezer Tag Support](logs/003-cracking-the-hybrid-stellar-mfn--e31a-hs_el5102_1fm_60_00-ad.md)
+- [Solderless Flashing: 3D-Printed Pogo-Pin Jig for Hanshow 2.13" ESLs](logs/004-solderless-flashing-3d-printed-pogo-pin-jig-for-hanshow-2-13.md)

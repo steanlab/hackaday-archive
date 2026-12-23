@@ -1,14 +1,6 @@
 {
   "links": [
     {
-      "title": "Github Public Repo",
-      "url": "https://github.com/steanlab/ZBee154"
-    },
-    {
-      "title": "Sibling BLE Slideshow Project (badge154)",
-      "url": "https://github.com/steanlab/badge154"
-    },
-    {
       "title": "Upstream SDK Base (ZigbeeTLc)",
       "url": "https://github.com/pvvx/ZigbeeTLc"
     },
@@ -31,6 +23,26 @@
     {
       "title": "MechaNoticias — ZBee154 convierte etiquetas de pre",
       "url": "https://noticias.mechatronicstore.cl/robotica/zbee154-convierte-etiquetas-de-precio-e-paper-en-pantallas-zigbee"
+    },
+    {
+      "title": "ZBee213 (2.13\"/2.30\")",
+      "url": "https://github.com/steanlab/ZBee213"
+    },
+    {
+      "title": "ZBee350 (3.50\" BWRY)",
+      "url": "https://github.com/steanlab/ZBee350"
+    },
+    {
+      "title": "ZBee420 (4.20\" BWR)",
+      "url": "https://github.com/steanlab/ZBee420"
+    },
+    {
+      "title": "ZBee437 (4.37\" BWRY)",
+      "url": "https://github.com/steanlab/ZBee437"
+    },
+    {
+      "title": "Zigbee2MQTT Upstream PR #14205 (Merged)",
+      "url": "https://github.com/Koenkk/zigbee-herdsman-converters/pull/14205"
     }
   ],
   "tags": [

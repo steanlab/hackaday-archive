@@ -10,14 +10,17 @@
 
 ## Links
 
-- [Github Public Repo](https://github.com/steanlab/ZBee154)
-- [Sibling BLE Slideshow Project (badge154)](https://github.com/steanlab/badge154)
 - [Upstream SDK Base (ZigbeeTLc)](https://github.com/pvvx/ZigbeeTLc)
 - [Home Assistant Community - Share your Projects](https://community.home-assistant.io/t/zbee154-turn-hanshow-nebular-154-pro-plus-qn-e-ink-price-tags-into-zigbee-3-0-displays-z2m-zha-blueprints/1037947?u=steanlab)
 - [Koenkk/zigbee2mqtt—Discussions—Show and tell](https://github.com/Koenkk/zigbee2mqtt/discussions/33927)
 - [ZBee154: Alte Preisschilder als Zigbee-Anzeige – m](https://koennig.de/zbee154-alte-preisschilder-als-zigbee-anzeige-mit-grenzen/)
 - [Hackster.io — The Price Is Right for These Zigbee](https://www.hackster.io/news/the-price-is-right-for-these-zigbee-displays-355e16c6c3db)
 - [MechaNoticias — ZBee154 convierte etiquetas de pre](https://noticias.mechatronicstore.cl/robotica/zbee154-convierte-etiquetas-de-precio-e-paper-en-pantallas-zigbee)
+- [ZBee213 (2.13"/2.30")](https://github.com/steanlab/ZBee213)
+- [ZBee350 (3.50" BWRY)](https://github.com/steanlab/ZBee350)
+- [ZBee420 (4.20" BWR)](https://github.com/steanlab/ZBee420)
+- [ZBee437 (4.37" BWRY)](https://github.com/steanlab/ZBee437)
+- [Zigbee2MQTT Upstream PR #14205 (Merged)](https://github.com/Koenkk/zigbee-herdsman-converters/pull/14205)
 
 **Разделы**: [Инструкции по сборке](instructions.md) | [Компоненты (BOM)](bom.md) | [Файлы и медиа](files.md)
 
@@ -108,6 +111,7 @@ Factory flash dump (optional, very welcome): if you already backed up the full 5
 ![](./assets/b469f6bb_1284021796748063002.jpg)
 ![](./assets/6be74d19_2426391796048001101.jpg)
 ![](./assets/ac09da77_3116071796048025672.jpg)
+![](./assets/7ca87b9f_3120191797948836469.png)
 ![](./assets/2007f405_431631796047992867.jpg)
 ![](./assets/9e572b1b_4783741797006090410.jpg)
 ![](./assets/c1bb4d34_598331796398574063.jpg)
@@ -118,6 +122,7 @@ Factory flash dump (optional, very welcome): if you already backed up the full 5
 
 ## Project Logs
 
-- [v0.3.5: Added Nebular 154R-N (BWR) & Fixed Stellar Pro-154R-N Power/LED Pinout](logs/001-v0-3-5-added-nebular-154r-n-bwr-fixed-stellar-pro-154r-n-pow.md)
-- [Polaris Pro-160SQ-NP & RP2040 Flashing Fix](logs/002-polaris-pro-160sq-np-rp2040-flashing-fix.md)
-- [Update: Added Hanshow Stellar Pro-154R-N-E4HW (BWR) support](logs/003-update-added-hanshow-stellar-pro-154r-n-e4hw-bwr-support.md)
+- [ZBee154 Now Natively Supported in Zigbee2MQTT (#14205) + Family Expanded to 4.37"](logs/001-zbee154-now-natively-supported-in-zigbee2mqtt-14205-family-e.md)
+- [v0.3.5: Added Nebular 154R-N (BWR) & Fixed Stellar Pro-154R-N Power/LED Pinout](logs/002-v0-3-5-added-nebular-154r-n-bwr-fixed-stellar-pro-154r-n-pow.md)
+- [Polaris Pro-160SQ-NP & RP2040 Flashing Fix](logs/003-polaris-pro-160sq-np-rp2040-flashing-fix.md)
+- [Update: Added Hanshow Stellar Pro-154R-N-E4HW (BWR) support](logs/004-update-added-hanshow-stellar-pro-154r-n-e4hw-bwr-support.md)

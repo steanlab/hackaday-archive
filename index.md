@@ -12,14 +12,14 @@
 
 > ZBee154 turns Hanshow 1.54"/1.60" retail price tags (Nebular 154 BWRY, Nebular 154R-N BWR, Stellar Pro-154R-N BWR, and Polaris Pro-160SQ-NP BWRY) into cloud-free Zigbee 3.0 devices for Home Assistant. Built on pvvx/ZigbeeTLc for Telink TLSR8359 and 200×200 BWRY/BWR e-paper panels, it provides: - Cluster 0xFC00 with 5 layouts (classic, sensor, alert, QR, chart), 24 icons, UTF-8 DejaVu Sans fonts (Latin, Cyrillic, Polish, Lithuanian), rotation (0/90/180/270°), dark mode, and red/yellow accents. - On-device QR codes (up to 106 bytes) and 44-point sparkline charts with no bitmap transfers. - NFC tap trigger (FM11NT083V) with double blue LED flash and outgoing Zigbee On/Off Toggle. - Battery reporting, 2550 mV brownout guard, NV flash persistence, OTA, and Zigbee2MQTT / ZHA / HA Blueprints.
 
-- **ID**: `207483` | **Файлов**: 5 | **Медиа/ассетов**: 14 | **Логов**: 3 | [Оригинал на Hackaday.io](https://hackaday.io/project/207483)
+- **ID**: `207483` | **Файлов**: 5 | **Медиа/ассетов**: 15 | **Логов**: 4 | [Оригинал на Hackaday.io](https://hackaday.io/project/207483)
 
 ### [badge437](projects/207488-badge437/README.md)
 ![badge437](projects/207488-badge437/assets/46f072e1_7850131796132824154.jpg)
 
 > badge437 turns a discarded 4.37-inch four-color electronic shelf label Hanshow Nebular Pro 437Q-N (480×176 pixels, Telink TLSR8258) into a wireless picture frame and e-paper badge controlled straight from Chrome or Edge over Web Bluetooth—no vendor gateway or app store needed. The custom firmware stores up to 24 compressed slides in flash, supports 4-color and 8-color dithering from an installable offline PWA control page, cycles slides on a timer or on an NFC phone tap, supports OpenDisplay direct writes, and handles Bluetooth OTA updates with automatic trial-and-rollback protection. Stage 1 requires a one-time wired flash using an RP2040 programmer bridge (backing up the tag's factory flash first); after that, every picture, setting, and firmware update runs wirelessly over Bluetooth. Released binaries, web console, tools, and documentation are free for personal, non-commercial use (source code for the firmware remains closed).
 
-- **ID**: `207488` | **Файлов**: 4 | **Медиа/ассетов**: 10 | **Логов**: 0 | [Оригинал на Hackaday.io](https://hackaday.io/project/207488)
+- **ID**: `207488` | **Файлов**: 4 | **Медиа/ассетов**: 10 | **Логов**: 1 | [Оригинал на Hackaday.io](https://hackaday.io/project/207488)
 
 ### [pin16](projects/207441-pin16/README.md)
 ![pin16](projects/207441-pin16/assets/d3fc37cf_7757581795640253505.jpg)
@@ -54,4 +54,11 @@
 
 > ZBee213 brings native Zigbee 3.0 End Device firmware to Hanshow Stellar Pro-213R-N-E4LW, Stellar-M3N-E31HA, and compatible 2.13-inch (250x122 BWR) TLSR8359 electronic shelf labels (HS_EL5102_1M_62_04 PCB), pairing directly with Zigbee2MQTT and Home Assistant without a dedicated Wi-Fi access point. Building on the ZBee154 (https://github.com/steanlab/ZBee154) and ZBEE437 (https://github.com/steanlab/ZBEE437) projects, it solves the silent screen update failures caused by the Fitipower JD79656 controller and PB7 active-low power control, while also shipping builds for SSD1680 and UC8151/UC8252 revisions. Features include 7 display layouts (classic, sensor, alert, QR, chart, adaptive 4-tile dashboard, and LZ4 custom bitmaps), runtime 0/90/180/270 rotation, 32 icons, multi-language UTF-8 fonts, NFC tap Zigbee toggle, OTA updates, brownout protection, and an RP2040 programmer with backup and variant detection. Source code, releases, and documentation: https://github.com/steanlab/ZBee213
 
-- **ID**: `207733` | **Файлов**: 11 | **Медиа/ассетов**: 25 | **Логов**: 3 | [Оригинал на Hackaday.io](https://hackaday.io/project/207733)
+- **ID**: `207733` | **Файлов**: 11 | **Медиа/ассетов**: 26 | **Логов**: 4 | [Оригинал на Hackaday.io](https://hackaday.io/project/207733)
+
+### [ZBee350 & ZBee420: 3.5" BWRY & 4.2" Zigbee ESLs](projects/207886-zbee350-zbee420-3-5-bwry-4-2-zigbee-esls/README.md)
+![ZBee350 & ZBee420: 3.5" BWRY & 4.2" Zigbee ESLs](projects/207886-zbee350-zbee420-3-5-bwry-4-2-zigbee-esls/assets/706e888e_8494101797950647394.png)
+
+> Open-source Zigbee 3.0 Sleepy End Device firmware (pvvx/ZigbeeTLc) turning surplus 3.50" BWRY and 4.20" BWR Hanshow ESLs into zero-standby Home Assistant dashboards with native Zigbee2MQTT and ZHA support, needing no BLE proxies or cloud hubs. ZBee350 runs on Polaris Pro 350EQ-HN (480x232 BWRY, JD7966x, HS9118, 1 MiB flash, single 2x CR2450 pack, FM11NT083V NFC, RGB LED). Pads face the front glass, requiring front teardown and RP2040-Zero SWire flashing while protecting 0x0F8000 LUT and 0x0FF000 XTAL trim. ZBee420 supports two 4.20" 400x300 BWR models with dual CR2450-2P3.0V bays (4 cells total) and battery-bay pad access (no teardown). Green XL-3N@ (HSEL5104_2M_69_01) uses TLSR8359 (512 KiB), NT082C NFC, PC5 reed, and USB-UART. Black 420R-N (HSEL5_04_20M_33) uses a single HS9118 (1 MiB), SSD1683, and RP2040 SWire (flash_zbee.py). Both deliver 7 layouts (0xFC00), 32 icons, rotation, LZ4 custom graphics, and OTA.
+
+- **ID**: `207886` | **Файлов**: 6 | **Медиа/ассетов**: 29 | **Логов**: 3 | [Оригинал на Hackaday.io](https://hackaday.io/project/207886)
