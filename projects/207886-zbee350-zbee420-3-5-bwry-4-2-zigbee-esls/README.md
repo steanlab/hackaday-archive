@@ -16,7 +16,7 @@
 - [ZBee154 (1.54"/1.60")](https://github.com/steanlab/ZBee154)
 - [ZBee437 (4.37" BWRY)](https://github.com/steanlab/ZBee437)
 - [Z2M PR #14205 (Merged)](https://github.com/Koenkk/zigbee-herdsman-converters/pull/14205)
-- [Z2M PR #14238 (ZBee350 & ZBee420)](https://github.com/Koenkk/zigbee-herdsman-converters/pull/14238)
+- [Z2M PR #14238 (Merged)](https://github.com/Koenkk/zigbee-herdsman-converters/pull/14238)
 - [Home Assistant Community](https://community.home-assistant.io/t/zbee-open-source-zigbee-3-0-firmware-for-15-hanshow-e-ink-price-tags-1-54-to-4-37-native-z2m-merged-zha-blueprints/1040825)
 - [Reddit r/homeassistant](https://www.reddit.com/r/homeassistant/comments/1yqxkcw/a_comment_here_convinced_me_to_finish_the_42/)
 
@@ -110,7 +110,7 @@ Caching 40-row bands turns D5LW's reverse row scan (299..0) from 300 full stream
 
 ZIGBEE2MQTT, ZHA & REPOSITORIES
 
-ZBee154, ZBee213 (including 230SQ-N), and ZBee437 are merged upstream in zigbee-herdsman-converters PR #14205 (26.145.0), and follow-up PR #14238 adds ZBee350 and ZBee420. Until PR #14238 ships in stable releases, drop-in .mjs external converters, ZHA quirks (custom\_zha\_quirks), Home Assistant Blueprints, and Python BWRY/BWR image payload tools are included in the MIT-licensed repositories at github.com/steanlab/ZBee350 and github.com/steanlab/ZBee420 (alongside ZBee154, ZBee213, and ZBee437).
+ZBee154, ZBee213 (including 230SQ-N), and ZBee437 are merged upstream in zigbee-herdsman-converters PR #14205 (26.145.0). Follow-up PR #14238 is now also merged (released in zigbee-herdsman-converters 26.146.0), so the entire ZBee family (ZBee154, ZBee213, ZBee350, ZBee420, ZBee437) is live in Z2M edge/dev and ships out of the box in the next standard HA Z2M add-on release. Drop-in .mjs converters remain in each repo for older Z2M installations. ZHA quirks (custom\_zha\_quirks), Home Assistant Blueprints, and Python BWRY/BWR image payload tools are included in the MIT-licensed repositories at github.com/steanlab/ZBee350 and github.com/steanlab/ZBee420 (alongside ZBee154, ZBee213, and ZBee437).
 
 ## Gallery
 
@@ -141,6 +141,7 @@ ZBee154, ZBee213 (including 230SQ-N), and ZBee437 are merged upstream in zigbee-
 
 ## Project Logs
 
-- [Two 4.2-Inch Hanshow Tags, Two PCBs: Green HSEL5104_2M_69_01 vs. Black HSEL5_04_20M_33](logs/001-two-4-2-inch-hanshow-tags-two-pcbs-green-hsel5104_2m_69_01-v.md)
-- [Teardown: 2024 Stellar Pro 420R-N (HSEL5_04_20M_33) SPI Scan & SWS Trace Defect](logs/002-teardown-2024-stellar-pro-420r-n-hsel5_04_20m_33-spi-scan-sw.md)
-- [Polaris Pro 350EQ-HN: Front Teardown, 12 KiB External LUT & Native Z2M PR #14238](logs/003-polaris-pro-350eq-hn-front-teardown-12-kib-external-lut-nati.md)
+- [PR #14238 & #14241 Merged: All 15 ZBee Models Now Upstream in Zigbee2MQTT (26.146.0)](logs/001-pr-14238-14241-merged-all-15-zbee-models-now-upstream-in-zig.md)
+- [Two 4.2-Inch Hanshow Tags, Two PCBs: Green HSEL5104_2M_69_01 vs. Black HSEL5_04_20M_33](logs/002-two-4-2-inch-hanshow-tags-two-pcbs-green-hsel5104_2m_69_01-v.md)
+- [Teardown: 2024 Stellar Pro 420R-N (HSEL5_04_20M_33) SPI Scan & SWS Trace Defect](logs/003-teardown-2024-stellar-pro-420r-n-hsel5_04_20m_33-spi-scan-sw.md)
+- [Polaris Pro 350EQ-HN: Front Teardown, 12 KiB External LUT & Native Z2M PR #14238](logs/004-polaris-pro-350eq-hn-front-teardown-12-kib-external-lut-nati.md)

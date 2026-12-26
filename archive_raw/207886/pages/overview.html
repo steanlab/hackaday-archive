@@ -91,7 +91,7 @@ ZBee420 supports two 4.20&amp;quot; 400x300 BWR models with dual CR2450-2P3.0V b
                 key: 'prize2023'
             },
             
-            _csrf: 'zuDw5RZl-FAWrHzLs9C5oA4MKxoUl65-C67k'
+            _csrf: 'RhZhd1cD-eGUOCMOlYwE4cXsLF_Sv17vvyfk'
         };
     </script>
 </head>
@@ -383,7 +383,7 @@ ZBee420 supports two 4.20&amp;quot; 400x300 BWR models with dual CR2450-2P3.0V b
 
 
                                 <input id="captchaInput" type="text" class="input-field onboarding-modal-captcha" placeholder="Enter captcha" name="captcha" autocomplete="new-password" style="width: -webkit-calc(100% - 115px);"/>
-                                <img src="/captcha.jpg#1798012645666" id="captchaUrl" style="vertical-align: middle;" class="onboarding-modal-captcha"/>
+                                <img src="/captcha.jpg#1798271581272" id="captchaUrl" style="vertical-align: middle;" class="onboarding-modal-captcha"/>
                                 <div class="signin-control">
                                     <button
                                         class="input-field gold-gold-button button-signin"
@@ -406,7 +406,7 @@ ZBee420 supports two 4.20&amp;quot; 400x300 BWR models with dual CR2450-2P3.0V b
                             <input 
                                 type="hidden" 
                                 name="_csrf" 
-                                value="zuDw5RZl-FAWrHzLs9C5oA4MKxoUl65-C67k" 
+                                value="RhZhd1cD-eGUOCMOlYwE4cXsLF_Sv17vvyfk" 
                             />
                             <input 
                                 type="hidden" 
@@ -602,7 +602,7 @@ ZBee420 supports two 4.20&amp;quot; 400x300 BWR models with dual CR2450-2P3.0V b
 
 
     <div class="stat-one view-count">
-        <span title="View Count">188</span>
+        <span title="View Count">249</span>
         <small>views</small>
     </div>
 
@@ -700,7 +700,7 @@ ZBee420 supports two 4.20&amp;quot; 400x300 BWR models with dual CR2450-2P3.0V b
 
 <li>
     
-        <a href="#menu-logs" class="menu-add-content menu-scroll">Logs <span>3</span></a>
+        <a href="#menu-logs" class="menu-add-content menu-scroll">Logs <span>4</span></a>
         <ul class="menu-add-content-dropdown">
             
             <li>
@@ -860,7 +860,7 @@ ZBee420 supports two 4.20&amp;quot; 400x300 BWR models with dual CR2450-2P3.0V b
     </div>
 
 
-            <span class="view_count">188</span>
+            <span class="view_count">249</span>
         </div>
     
     <div class="action-comment-with-hover" title="Comments">
@@ -1088,7 +1088,7 @@ ZBee420 supports two 4.20&amp;quot; 400x300 BWR models with dual CR2450-2P3.0V b
     </div>
 
 
-                        <span>Z2M PR #14238 (ZBee350 &amp; ZBee420)</span>
+                        <span>Z2M PR #14238 (Merged)</span>
                     </a>
                 </li>
             
@@ -1261,7 +1261,7 @@ ZBee420 supports two 4.20&amp;quot; 400x300 BWR models with dual CR2450-2P3.0V b
             
                 created on 12/22/2026
                 
-                     and last updated 12 hours ago.
+                     and last updated 19 hours ago.
                 
             
     </p>
@@ -1303,7 +1303,7 @@ ZBee420 supports two 4.20&#34; 400x300 BWR models with dual CR2450-2P3.0V bays (
 
         
             <div class="post-content details-content">
-                <p><p>HARDWARE INVESTIGATION OVERVIEW</p><p>ZBee350 (3.50&quot; BWRY) and ZBee420 (4.20&quot; BWR) replace proprietary ESL firmware with standalone Zigbee 3.0 Sleepy End Device code built on pvvx/ZigbeeTLc (custom cluster 0xFC00 v2) running on Telink TLSR8258 / TLSR8359 silicon (TC32 core, 64 KiB SRAM with 32 KiB deep-sleep retention at 0x840000..0x847FFF). Across the three supported tags, identical-looking retail enclosures hide completely different PCBs, chipsets, power topologies, and flash memory layouts.</p><p>THREE-WAY HARDWARE COMPARISON</p><p>While both 4.2-inch tags share a 400x300 3-color BWR panel (~120 DPI, 0.212 mm square pixel pitch) and dual CR2450-2P3.0V battery bays (4 cells total) with direct battery-bay pad access, PCB inspection shows two distinct hardware designs.</p><p>Polaris Pro 350EQ-HN (ZBee350, OTA IMAGE_TYPE 0x8350): Carrier PCB HSEL4Q_03_50M_46 with FPC HS-E3.5LE-V4.0, 480x232 4-color BWRY panel (Jadard JD7966x, external LUT only), HS9118 SiP with 1 MiB internal flash (eb6014, 856014, c86014, 681014), FM11NT083V NFC on PC0/PC1/PC4/PC6 (400 kHz hardware I2C), single CR2450-2P3.0V pack (1200 mAh) requiring front teardown, EPD_ENABLE on PB5 (low = ON, 1M pullup off), RESET on PD4, CS on PD2, DC on PB7, CLK on PD7, MOSI on PB6, active-LOW BUSY on PA1, temp read via 0x41 0x00 then 0x40 (Q8.8), RGB LED on PB4/PD3/PA7 (SWS), VBAT ADC on PB3 (B3P), UART TX on PB1, protected upper flash at 0x0F8000..0x0FFFFF, flashed via RP2040-Zero SWire.</p><figure><img class="lazy" data-src="https://cdn.hackaday.io/images/741961797962613419.jpg"><figcaption>Polaris Pro 350EQ-HN inner plastic e-ink cradle and rear PCB side (FX-D1 2506) showing only the battery spring pads (TP35 - and TP36 +), proving there are no rear programming contacts without front teardown</figcaption></figure><figure><img class="lazy" data-src="https://cdn.hackaday.io/images/7302581797965959737.jpg"><figcaption>Polaris Pro 350EQ-HN front PCB side (HSEL4Q_03_50M_46) facing the e-ink glass, showing Hanshow HS9118 (244326009), soldered 26-pin display FPC (J6), RGB LED (D4), EPD test points, and the 4 red-marked SWire pads on TP31 (GND, VCC, SWS, RST)</figcaption></figure><p>Stellar-XL-3N@ E31PA (Zbee420-XL3N, OTA IMAGE_TYPE 0x8420): Green PCB marked HSEL5104_2M_69_01 on the battery-contact side, discrete TLSR8359 F512ET32 (512 KiB internal flash), 24 MHz crystal, 10-pin NT082C NFC IC, magnetic reed switch on PC5 (10K pullup), populated EPD boost stage (K4 diodes, S10 and R1A transistors, 2R2 resistor, inductor), dual CR2450-2P3.0V battery bays (4 cells total, battery-bay 4-pad access with no teardown), 400x300 BWR panel (UC8176 / IL0398, OTP LUT), EPD_ENABLE on PB7 (low = ON, 10K pullup off), RESET on PD4, CS on PB4, DC on PD7, CLK on PB5, MOSI on PB6, active-LOW BUSY on PA1, temp read via 0x40 after rising PB5, dedicated red LED on PD2, green on PD3, blue/SWS on PA7, VBAT ADC on PB0 (B0P), factory calibration preserved at 0x77000 (0x5E000..0x7FFFF), flashed via 3.3 V USB-UART.</p><figure><img class="lazy" data-src="https://cdn.hackaday.io/images/8412411797961892155.jpg"><figcaption>Green Stellar-XL-3N@ PCB (marking HSEL5104_2M_69_01 on the battery-contact side) showing TLSR8359 F512ET32, 24 MHz crystal, 10-pin NT082C NFC IC, and populated EPD boost stage</figcaption></figure><p>Stellar Pro 420R-N D5LW (ZBee420RN, OTA IMAGE_TYPE 0x8421): Black PCB marked HSEL5_04_20M_33 on the MCU side, carries only a single encapsulated Hanshow HS9118 IC (1 MiB internal flash eb6014, no other ICs on the PCB) and unpopulated boost footprints, dual CR2450-2P3.0V battery bays (4 cells total, 6-pad edge header under battery cover with no teardown), 400x300 BWR panel (SSD1683, 0x2F = 0x01, OTP LUT), EPD_ENABLE on PB7 (low = ON, 10K pullup off), RESET on PD4, CS shared with red LED on PB4, DC on PD7, CLK on PB5, MOSI on PB6, active-HIGH BUSY on PA1, temp read via 0x1B before rising PB5, green LED on PD3, blue/SWS on PA7, no reed switch, VBAT ADC on PB0 (B0P) with PA6/PB3 kept Hi-Z, calibration preserved at 0xFE000 (stock data at 0x0C000, MAC at 0xFF000), flashed via RP2040-Zero SWire.</p><p>FINDING 1: TRACING A DEAD SWS PORT TO A COPPER CAVITY UNDER SOLDER MASK (HSEL5_04_20M_33)</p><p>One black 420R-N tag built around the encapsulated Hanshow HS9118 module refused all connection attempts on the 6-pad edge programming header (GND, RST, TX, VCC, RX, SWS). After ruling out voltage, reset timing,...</p>
+                <p><p>HARDWARE INVESTIGATION OVERVIEW</p><p>ZBee350 (3.50&quot; BWRY) and ZBee420 (4.20&quot; BWR) replace proprietary ESL firmware with standalone Zigbee 3.0 Sleepy End Device code built on pvvx/ZigbeeTLc (custom cluster 0xFC00 v2) running on Telink TLSR8258 / TLSR8359 silicon (TC32 core, 64 KiB SRAM with 32 KiB deep-sleep retention at 0x840000..0x847FFF). Across the three supported tags, identical-looking retail enclosures hide completely different PCBs, chipsets, power topologies, and flash memory layouts.</p><p>THREE-WAY HARDWARE COMPARISON</p><p>While both 4.2-inch tags share a 400x300 3-color BWR panel (~120 DPI, 0.212 mm square pixel pitch) and dual CR2450-2P3.0V battery bays (4 cells total) with direct battery-bay pad access, PCB inspection shows two distinct hardware designs.</p><p>Polaris Pro 350EQ-HN (ZBee350, OTA IMAGE_TYPE 0x8350): Carrier PCB HSEL4Q_03_50M_46 with FPC HS-E3.5LE-V4.0, 480x232 4-color BWRY panel (Jadard JD7966x, external LUT only), HS9118 SiP with 1 MiB internal flash (eb6014, 856014, c86014, 681014), FM11NT083V NFC on PC0/PC1/PC4/PC6 (400 kHz hardware I2C), single CR2450-2P3.0V pack (1200 mAh) requiring front teardown, EPD_ENABLE on PB5 (low = ON, 1M pullup off), RESET on PD4, CS on PD2, DC on PB7, CLK on PD7, MOSI on PB6, active-LOW BUSY on PA1, temp read via 0x41 0x00 then 0x40 (Q8.8), RGB LED on PB4/PD3/PA7 (SWS), VBAT ADC on PB3 (B3P), UART TX on PB1, protected upper flash at 0x0F8000..0x0FFFFF, flashed via RP2040-Zero SWire.</p><figure><img class="lazy" data-src="https://cdn.hackaday.io/images/741961797962613419.jpg"><figcaption>Polaris Pro 350EQ-HN inner plastic e-ink cradle and rear PCB side (FX-D1 2506) showing only the battery spring pads (TP35 - and TP36 +), proving there are no rear programming contacts without front teardown</figcaption></figure><figure><img class="lazy" data-src="https://cdn.hackaday.io/images/7302581797965959737.jpg"><figcaption>Polaris Pro 350EQ-HN front PCB side (HSEL4Q_03_50M_46) facing the e-ink glass, showing Hanshow HS9118 (244326009), soldered 26-pin display FPC (J6), RGB LED (D4), EPD test points, and the 4 red-marked SWire pads on TP31 (GND, VCC, SWS, RST)</figcaption></figure><p>Stellar-XL-3N@ E31PA (Zbee420-XL3N, OTA IMAGE_TYPE 0x8420): Green PCB marked HSEL5104_2M_69_01 on the battery-contact side, discrete TLSR8359 F512ET32 (512 KiB internal flash), 24 MHz crystal, 10-pin NT082C NFC IC, magnetic reed switch on PC5 (10K pullup), populated EPD boost stage (K4 diodes, S10 and R1A transistors, 2R2 resistor, inductor), dual CR2450-2P3.0V battery bays (4 cells total, battery-bay 4-pad access with no teardown), 400x300 BWR panel (UC8176 / IL0398, OTP LUT), EPD_ENABLE on PB7 (low = ON, 10K pullup off), RESET on PD4, CS on PB4, DC on PD7, CLK on PB5, MOSI on PB6, active-LOW BUSY on PA1, temp read via 0x40 after rising PB5, dedicated red LED on PD2, green on PD3, blue/SWS on PA7, VBAT ADC on PB0 (B0P), factory calibration preserved at 0x77000 (0x5E000..0x7FFFF), flashed via 3.3 V USB-UART.</p><figure><img class="lazy" data-src="https://cdn.hackaday.io/images/8412411797961892155.jpg"><figcaption>Green Stellar-XL-3N@ PCB (marking HSEL5104_2M_69_01 on the battery-contact side) showing TLSR8359 F512ET32, 24 MHz crystal, 10-pin NT082C NFC IC, and populated EPD boost stage</figcaption></figure><p>Stellar Pro 420R-N D5LW (ZBee420RN, OTA IMAGE_TYPE 0x8421): Black PCB marked HSEL5_04_20M_33 on the MCU side, carries only a single encapsulated Hanshow HS9118 IC (1 MiB internal flash eb6014, no other ICs on the PCB) and unpopulated boost footprints, dual CR2450-2P3.0V battery bays (4 cells total, 6-pad edge header under battery cover with no teardown), 400x300 BWR panel (SSD1683, 0x2F = 0x01, OTP LUT), EPD_ENABLE on PB7 (low = ON, 10K pullup off), RESET on PD4, CS shared with red LED on PB4, DC on PD7, CLK on PB5, MOSI on PB6, active-HIGH BUSY on PA1, temp read via 0x1B before rising PB5, green LED on PD3, blue/SWS on PA7, no reed switch, VBAT ADC on PB0 (B0P) with PA6/PB3 kept Hi-Z, calibration preserved at 0xFE000 (stock data at 0x0C000, MAC at 0xFF000), flashed via RP2040-Zero SWire.</p><p>FINDING 1: TRACING A DEAD SWS PORT TO A COPPER CAVITY UNDER SOLDER MASK (HSEL5_04_20M_33)</p><p>One black 420R-N tag built around the encapsulated Hanshow HS9118 module refused all connection attempts on the 6-pad edge programming header (GND, RST, TX, VCC, RX, SWS). After ruling out voltage, reset...</p>
                     
                         <a class="readmore" href="/project/207886-zbee350-zbee420-35-bwry-42-zigbee-esls/details">Read more &raquo;</a>
                     
@@ -1632,14 +1632,33 @@ ZBee420 supports two 4.20&#34; 400x300 BWR models with dual CR2450-2P3.0V bays (
         
         <ul class="buildlogs-list j-buildlogs-list post-content details-content">
         
-            <li  data-order="0" data-id="254539">
+            <li  data-order="0" data-id="254647">
+                <h3 class="element-title">
+                    <a href="/project/207886/log/254647-pr-14238-14241-merged-all-15-zbee-models-now-upstream-in-zigbee2mqtt-261460">PR #14238 &amp; #14241 Merged: All 15 ZBee Models Now Upstream in Zigbee2MQTT (26.146.0)</a>
+                    
+                </h3>
+                <small class="authorship">
+                    <span class="gray-link"><span class="identity-card" data-id="1917002"><a href="/hacker/1917002-siarhei-besarab">Siarhei Besarab</a></span></span> &bull;
+                    <span class='time-card' style='margin: 0' title='12/25/2026 at 12:30'>19 hours ago</span>  &bull;
+                    <a class="gray-link" href="/project/207886/log/254647-pr-14238-14241-merged-all-15-zbee-models-now-upstream-in-zigbee2mqtt-261460#discussion-list">
+                        0 comments
+                    </a>
+                </small>
+                <div class="summary">
+                    <p><p>Quick update: follow-up PR #14238 (adding ZBee350 and ZBee420) and PR #14241 (fixing non-ASCII and QR display on ZBee154) are now merged and released in zigbee-herdsman-converters 26.146.0.</p><p>All five ZBee firmware families (15 Hanshow ESL hardware models from 1.54&quot; to 4.37&quot;) are now live out of the box in Zigbee2MQTT edge/dev and will ship automatically in the next regular Zigbee2MQTT release without manual external converters.</p>
+                        
+                    </p>
+                </div>
+            </li>
+        
+            <li  data-order="1" data-id="254539">
                 <h3 class="element-title">
                     <a href="/project/207886/log/254539-two-42-inch-hanshow-tags-two-pcbs-green-hsel51042m6901-vs-black-hsel50420m33">Two 4.2-Inch Hanshow Tags, Two PCBs: Green HSEL5104_2M_69_01 vs. Black HSEL5_04_20M_33</a>
                     
                 </h3>
                 <small class="authorship">
                     <span class="gray-link"><span class="identity-card" data-id="1917002"><a href="/hacker/1917002-siarhei-besarab">Siarhei Besarab</a></span></span> &bull;
-                    <span class='time-card' style='margin: 0' title='12/22/2026 at 18:39'>13 hours ago</span>  &bull;
+                    <span class='time-card' style='margin: 0' title='12/22/2026 at 18:39'>4 days ago</span>  &bull;
                     <a class="gray-link" href="/project/207886/log/254539-two-42-inch-hanshow-tags-two-pcbs-green-hsel51042m6901-vs-black-hsel50420m33#discussion-list">
                         0 comments
                     </a>
@@ -1651,14 +1670,14 @@ ZBee420 supports two 4.20&#34; 400x300 BWR models with dual CR2450-2P3.0V bays (
                 </div>
             </li>
         
-            <li  data-order="1" data-id="254518">
+            <li  data-order="2" data-id="254518">
                 <h3 class="element-title">
                     <a href="/project/207886/log/254518-teardown-2024-stellar-pro-420r-n-hsel50420m33-spi-scan-sws-trace-defect">Teardown: 2024 Stellar Pro 420R-N (HSEL5_04_20M_33) SPI Scan &amp; SWS Trace Defect</a>
                     
                 </h3>
                 <small class="authorship">
                     <span class="gray-link"><span class="identity-card" data-id="1917002"><a href="/hacker/1917002-siarhei-besarab">Siarhei Besarab</a></span></span> &bull;
-                    <span class='time-card' style='margin: 0' title='12/22/2026 at 14:51'>17 hours ago</span>  &bull;
+                    <span class='time-card' style='margin: 0' title='12/22/2026 at 14:51'>4 days ago</span>  &bull;
                     <a class="gray-link" href="/project/207886/log/254518-teardown-2024-stellar-pro-420r-n-hsel50420m33-spi-scan-sws-trace-defect#discussion-list">
                         0 comments
                     </a>
@@ -1670,14 +1689,14 @@ ZBee420 supports two 4.20&#34; 400x300 BWR models with dual CR2450-2P3.0V bays (
                 </div>
             </li>
         
-            <li  data-order="2" data-id="254515">
+            <li  data-order="3" data-id="254515">
                 <h3 class="element-title">
                     <a href="/project/207886/log/254515-polaris-pro-350eq-hn-front-teardown-12-kib-external-lut-native-z2m-pr-14238">Polaris Pro 350EQ-HN: Front Teardown, 12 KiB External LUT &amp; Native Z2M PR #14238</a>
                     
                 </h3>
                 <small class="authorship">
                     <span class="gray-link"><span class="identity-card" data-id="1917002"><a href="/hacker/1917002-siarhei-besarab">Siarhei Besarab</a></span></span> &bull;
-                    <span class='time-card' style='margin: 0' title='12/22/2026 at 14:29'>17 hours ago</span>  &bull;
+                    <span class='time-card' style='margin: 0' title='12/22/2026 at 14:29'>4 days ago</span>  &bull;
                     <a class="gray-link" href="/project/207886/log/254515-polaris-pro-350eq-hn-front-teardown-12-kib-external-lut-native-z2m-pr-14238#discussion-list">
                         0 comments
                     </a>
@@ -1695,7 +1714,7 @@ ZBee420 supports two 4.20&#34; 400x300 BWR models with dual CR2450-2P3.0V bays (
             
                 <a href="/project/207886/logs" class="grey-gold-button medium-button show">
                 
-                    View all 3 project logs
+                    View all 4 project logs
                 
                 </a>
             
@@ -1896,7 +1915,7 @@ sudo .venv/bin</span><span class="hljs-regexp">/python ~/</span>ZBee42<span clas
 
         <input type="hidden" name="categoryId" value="207886" />
         <input type="hidden" name="category" value="project" />
-        <input type="hidden" name="_csrf" value="zuDw5RZl-FAWrHzLs9C5oA4MKxoUl65-C67k" />
+        <input type="hidden" name="_csrf" value="RhZhd1cD-eGUOCMOlYwE4cXsLF_Sv17vvyfk" />
         <input type="hidden" name="replyTo" value="0" />
 
         <input type="submit" class="button-grey-gold-medium" value="Post comment" />
@@ -1977,12 +1996,12 @@ sudo .venv/bin</span><span class="hljs-regexp">/python ~/</span>ZBee42<span clas
                 <input type="password" class="input-field" placeholder="Pick a secure password" required name="password"  />
                 
                 <input id="captchaInput" type="text" class="input-field onboarding-modal-captcha" placeholder="Enter captcha" name="captcha" autocomplete="new-password" style="width: -webkit-calc(100% - 115px);"/>
-                <img src="/captcha.jpg#1798012645732" id="captchaUrl" style="vertical-align: middle;" class="onboarding-modal-captcha"/>
+                <img src="/captcha.jpg#1798271581310" id="captchaUrl" style="vertical-align: middle;" class="onboarding-modal-captcha"/>
                 <input type="hidden" name="okay_to_redirect" value="true" />
 
                 <input type="hidden" name="source" value="/project : alternate modal" />
                 <button class="gold-gold-button button-signin" type="submit">Sign up</button>
-                <input type="hidden" name="_csrf" value="zuDw5RZl-FAWrHzLs9C5oA4MKxoUl65-C67k" />
+                <input type="hidden" name="_csrf" value="RhZhd1cD-eGUOCMOlYwE4cXsLF_Sv17vvyfk" />
                 <input 
                     type="hidden" 
                     class="input-field" 
@@ -2043,55 +2062,6 @@ sudo .venv/bin</span><span class="hljs-regexp">/python ~/</span>ZBee42<span clas
     <div class="hfr-card-item">
 
         
-            <div class="hfr-card-flags">
-                
-                
-                    
-                
-            </div>
-        
-
-        <a href="/project/206745-arcdice-attiny13-digital-dice" title="ArcDice — ATtiny13 Digital Dice by MIklos M">
-
-            <div class="hfr-card-img hfr-card-img-landscape ">
-                
-                    <picture>
-                        <source srcset="https://cdn.hackaday.io/images/resize/600x400/2468991790107807067.jpg" media="(-webkit-min-device-pixel-ratio: 1.5), (min--moz-device-pixel-ratio: 1.5), (-o-min-device-pixel-ratio: 3/2), (min-device-pixel-ratio: 1.5), (min-resolution: 1.5dppx)">
-                        <source srcset="https://cdn.hackaday.io/images/resize/300x200/2468991790107807067.jpg">
-                        <img src="https://cdn.hackaday.io/images/resize/300x200/2468991790107807067.jpg">
-                    </picture>
-                
-            </div>
-
-            <div class="hfr-card-meta ">
-                <div class="hfr-card-summary">Pocket-sized digital dice built from an ATtiny13A — 1 KB flash, 7 LEDs driven
-from only 4 MCU pins via logical grouping, one tactile button,</div>
-            </div>
-
-        </a>
-
-    </div>
-
-    <div class="project-item-headline">
-        <span class="project-owner hide">Project Owner</span>
-        <span class="project-owner hide">Contributor</span>
-        <h3 class="element-title">
-            <a href="/project/206745-arcdice-attiny13-digital-dice" title="ArcDice — ATtiny13 Digital Dice">ArcDice — ATtiny13 Digital Dice</a>
-        </h3>
-        <p><span class="identity-card" data-id="1878780"><a href="/VorosEgyes"><img     src="https://cdn.hackaday.io/images/resize/24x24/5640671789332349509.JPG"     alt="miklos-m" />MIklos M</a></span></p>
-    </div>
-
-</div>
-
-
-                
-                    
-
-<div class="hfr-card-list-item">
-
-    <div class="hfr-card-item">
-
-        
 
         <a href="/project/207582-opening-up-the-switchbot-weather-station" title="Opening up the SwitchBot Weather Station by Rocken">
 
@@ -2120,6 +2090,47 @@ from only 4 MCU pins via logical grouping, one tactile button,</div>
             <a href="/project/207582-opening-up-the-switchbot-weather-station" title="Opening up the SwitchBot Weather Station">Opening up the SwitchBot Weather Station</a>
         </h3>
         <p><span class="identity-card" data-id="103313"><a href="/rocken"><img     src="https://cdn.hackaday.io/images/resize/24x24/default-avatar.png"     alt="rocken" />Rocken</a></span></p>
+    </div>
+
+</div>
+
+
+                
+                    
+
+<div class="hfr-card-list-item">
+
+    <div class="hfr-card-item">
+
+        
+
+        <a href="/project/207441-pin16" title="pin16 by Siarhei Besarab">
+
+            <div class="hfr-card-img hfr-card-img-landscape ">
+                
+                    <picture>
+                        <source srcset="https://cdn.hackaday.io/images/resize/600x400/7757581795640253505.jpg" media="(-webkit-min-device-pixel-ratio: 1.5), (min--moz-device-pixel-ratio: 1.5), (-o-min-device-pixel-ratio: 3/2), (min-device-pixel-ratio: 1.5), (min-resolution: 1.5dppx)">
+                        <source srcset="https://cdn.hackaday.io/images/resize/300x200/7757581795640253505.jpg">
+                        <img src="https://cdn.hackaday.io/images/resize/300x200/7757581795640253505.jpg">
+                    </picture>
+                
+            </div>
+
+            <div class="hfr-card-meta ">
+                <div class="hfr-card-summary">Custom Bluetooth firmware for Solum EL016Fxxxx/EL022Fxxxx e-paper tags: PWA, NFC control, optional OpenDisplay mode, BTHome beacon</div>
+            </div>
+
+        </a>
+
+    </div>
+
+    <div class="project-item-headline">
+        <span class="project-owner hide">Project Owner</span>
+        <span class="project-owner hide">Contributor</span>
+        <h3 class="element-title">
+            <a href="/project/207441-pin16" title="pin16">pin16</a>
+        </h3>
+        <p><span class="identity-card" data-id="1917002"><a href="/steanlab"><img     src="https://cdn.hackaday.io/images/resize/24x24/9917201794737289560.jpg"     alt="siarhei-besarab" />Siarhei Besarab</a></span></p>
     </div>
 
 </div>
@@ -2232,7 +2243,7 @@ from only 4 MCU pins via logical grouping, one tactile button,</div>
 
 <div class="signup-holder">
     <form id="onboarding-ga-footer" method="POST" action="/signup?returnUrl=/project/207886-zbee350-zbee420-35-bwry-42-zigbee-esls">
-        <input type="hidden" name="_csrf" value="zuDw5RZl-FAWrHzLs9C5oA4MKxoUl65-C67k" />
+        <input type="hidden" name="_csrf" value="RhZhd1cD-eGUOCMOlYwE4cXsLF_Sv17vvyfk" />
 
         
         <input
@@ -2350,7 +2361,7 @@ from only 4 MCU pins via logical grouping, one tactile button,</div>
   gtag('config', 'G-9XKDJZELWD');
 </script>
 <script>
-    var csrftoken = 'zuDw5RZl-FAWrHzLs9C5oA4MKxoUl65-C67k';
+    var csrftoken = 'RhZhd1cD-eGUOCMOlYwE4cXsLF_Sv17vvyfk';
 </script>
 
 
@@ -2431,7 +2442,7 @@ from only 4 MCU pins via logical grouping, one tactile button,</div>
 
         <textarea name="comment" class="j-report-comment" placeholder="Why do you report the project as inappropriate"></textarea>
 
-        <input type="hidden" name="_csrf" value="zuDw5RZl-FAWrHzLs9C5oA4MKxoUl65-C67k" />
+        <input type="hidden" name="_csrf" value="RhZhd1cD-eGUOCMOlYwE4cXsLF_Sv17vvyfk" />
         
             <input type="hidden" name="projectId" value="207886" />
         
@@ -2470,7 +2481,7 @@ Hello,
 I really like your project and I think I have skills to help you.
         </textarea>
         <p class="application-success">Your application has been submitted.</p>
-        <input type="hidden" name="_csrf" value="zuDw5RZl-FAWrHzLs9C5oA4MKxoUl65-C67k" />
+        <input type="hidden" name="_csrf" value="RhZhd1cD-eGUOCMOlYwE4cXsLF_Sv17vvyfk" />
         <input type="hidden" name="projectId" value="207886" />
 
         <div class="modal-footer">
@@ -2504,7 +2515,7 @@ I really like your project and I think I have skills to help you.
             a member for this project?
         </p>
         <p>Project owner will be notified upon removal.</p>
-        <input type="hidden" name="_csrf" value="zuDw5RZl-FAWrHzLs9C5oA4MKxoUl65-C67k" />
+        <input type="hidden" name="_csrf" value="RhZhd1cD-eGUOCMOlYwE4cXsLF_Sv17vvyfk" />
         <input type="hidden" name="projectId" value="207886" />
         <input type="hidden" name="remove_contributor_id" id="remove_contributor_id"/>
 
