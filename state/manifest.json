@@ -5,7 +5,7 @@
       "name": "Zbee154",
       "summary": "ZBee154 turns Hanshow 1.54\"/1.60\" retail price tags (Nebular 154 BWRY, Nebular 154R-N BWR, Stellar Pro-154R-N BWR, and Polaris Pro-160SQ-NP BWRY) into cloud-free Zigbee 3.0 devices for Home Assistant. Built on pvvx/ZigbeeTLc for Telink TLSR8359 and 200×200 BWRY/BWR e-paper panels, it provides: - Cluster 0xFC00 with 5 layouts (classic, sensor, alert, QR, chart), 24 icons, UTF-8 DejaVu Sans fonts (Latin, Cyrillic, Polish, Lithuanian), rotation (0/90/180/270°), dark mode, and red/yellow accents. - On-device QR codes (up to 106 bytes) and 44-point sparkline charts with no bitmap transfers. - NFC tap trigger (FM11NT083V) with double blue LED flash and outgoing Zigbee On/Off Toggle. - Battery reporting, 2550 mV brownout guard, NV flash persistence, OTA, and Zigbee2MQTT / ZHA / HA Blueprints.",
       "cover_path": "./assets/459be369_7181191796397025526.jpg",
-      "updated": "",
+      "updated": "1797948851",
       "slug": "207483-zbee154",
       "files_count": 5,
       "assets_count": 15,
@@ -38,7 +38,7 @@
       "name": "Moonlight: ESPHome Firmware for Yeelight W4L",
       "summary": "Cloud-free ESPHome firmware for the Yeelight Smart LED Bulb W4L Multicolor (YLQPD-0011, ESP-WROOM-32D, 4 MB flash). Teardown & quirks: Dumping stock flash/eFuses revealed a single-core ESP32 (DISABLE_APP_CPU) with an invalid factory MAC CRC8 in eFuse, requiring unicore mode and MAC CRC bypass in ESP-IDF 5.x. Bottom-side UART pads give wire access without desoldering. Warning: non-isolated mains PSU, flash at 3.3 V only. Features: A custom w4l_light component replicates Yeelight's extracted 14-point CCT curve (2700-6500 K), 3x3 CIE XYZ matrix, PWM floors, and a raw 468 nm blue bypass. Works standalone (web UI) or with Home Assistant: circadian adaptive light (solar + passive BLE Mi Flora lux), wind-down, 3 schedules, sunrise alarm, quick mains power-cycle gestures, encrypted UDP leader/follower sync, and an RTC event log. Drives 5 PWM channels (12-bit, 5 kHz) on GPIO19/21/23/26/27, leaves ~140 KB free heap, and builds factory/OTA images via GitHub Actions.",
       "cover_path": "./assets/7b44e2cb_5052111796141587571.jpg",
-      "updated": "1797013931",
+      "updated": "",
       "slug": "207503-moonlight-esphome-firmware-for-yeelight-w4l",
       "files_count": 10,
       "assets_count": 13,
@@ -60,7 +60,7 @@
       "name": "Open1603: Polimaster PM1603 IrDA Web App",
       "summary": "The Polimaster PM1603 is a silicone-potted, IP67-rated wristwatch dosimeter built to handle anything from background radiation up to 5 or 10 Sv/h while running for months on a coin cell. Its hardware refuses to age, yet its only interface is 2000s-era IrDA locked to legacy Windows software and a MySQL server. Open1603 replaces that legacy setup with a clean IrDA TinyTP protocol reference and a single-file WebUSB app that runs directly in Android Chrome over USB-OTG (or desktop Chrome/Edge) with SigmaTel STIr4200 adapters like the WBT-3052. Features include live dose and battery diagnostics, multi-unit conversion (uSv, mSv, mrem, mR), clock sync, alarm thresholds, watch menu toggles, and 1000-record history graphing with CSV export. Notes on compatible IrDA chips and microcontroller integration are also included.",
       "cover_path": "./assets/386ba3ef_7769951796918627347.jpg",
-      "updated": "",
+      "updated": "1796919812",
       "slug": "207682-open1603-polimaster-pm1603-irda-web-app",
       "files_count": 11,
       "assets_count": 16,
@@ -82,11 +82,22 @@
       "name": "ZBee350 & ZBee420: 3.5\" BWRY & 4.2\" Zigbee ESLs",
       "summary": "Open-source Zigbee 3.0 Sleepy End Device firmware (pvvx/ZigbeeTLc) turning surplus 3.50\" BWRY and 4.20\" BWR Hanshow ESLs into zero-standby Home Assistant dashboards with native Zigbee2MQTT and ZHA support, needing no BLE proxies or cloud hubs. ZBee350 runs on Polaris Pro 350EQ-HN (480x232 BWRY, JD7966x, HS9118, 1 MiB flash, single 2x CR2450 pack, FM11NT083V NFC, RGB LED). Pads face the front glass, requiring front teardown and RP2040-Zero SWire flashing while protecting 0x0F8000 LUT and 0x0FF000 XTAL trim. ZBee420 supports two 4.20\" 400x300 BWR models with dual CR2450-2P3.0V bays (4 cells total) and battery-bay pad access (no teardown). Green XL-3N@ (HSEL5104_2M_69_01) uses TLSR8359 (512 KiB), NT082C NFC, PC5 reed, and USB-UART. Black 420R-N (HSEL5_04_20M_33) uses a single HS9118 (1 MiB), SSD1683, and RP2040 SWire (flash_zbee.py). Both deliver 7 layouts (0xFC00), 32 icons, rotation, LZ4 custom graphics, and OTA.",
       "cover_path": "./assets/706e888e_8494101797950647394.png",
-      "updated": "1798201822",
+      "updated": "",
       "slug": "207886-zbee350-zbee420-3-5-bwry-4-2-zigbee-esls",
       "files_count": 6,
       "assets_count": 29,
       "logs_count": 4
+    },
+    "207941": {
+      "schema_version": 13,
+      "name": "Gecko Slide: Open Firmware for SES V300 5.9\" BWRY",
+      "summary": "Gecko Slide (formerly SESoid) turns the SES-imagotag V300 (GU510, EDG3-0590A) 5.9-inch 4-color e-paper shelf label into a standalone slideshow frame controlled via Web Bluetooth with no gateway or cloud. The board packs an EFR32FG22 (Flex Gecko Series 2) Cortex-M33 MCU at 38.4 MHz (256 KB flash, 32 KB RAM), HFXO and 32.768 kHz LFXO crystals, a PDi 720x256 BWRY display (0x0D04), a Winbond 512 KiB SPI NOR flash (EF 40 13), and a GPIO-powered NXP NTAG I2C plus NFC chip on five parallel CR2450 cells. Factory tags unlock via SWD DCI. With no buttons or LEDs, NFC field-detect wakes the tag from EM2 sleep, opens BLE windows, and unlocks sensitive actions like fail-safe A/B OTA updates. A custom bare-metal BLE link layer runs directly on RAIL while a single-file PWA handles dot-gain dithering, streaming uploads, and NDEF writing.",
+      "cover_path": "./assets/4e26e3b6_5533731798318219977.jpg",
+      "updated": "1798318242",
+      "slug": "207941-gecko-slide-open-firmware-for-ses-v300-5-9-bwry",
+      "files_count": 6,
+      "assets_count": 17,
+      "logs_count": 1
     }
   },
   "assets_cache": {
@@ -1358,6 +1369,159 @@
       "name": "3120191797948836469.png",
       "sha256": "1204db282676911956a3fe5c0816a32b9b261ebdb4a55eb7ee23a071891450db",
       "size": 1332464
+    },
+    "207941:https://cdn.hackaday.io/files/2079418896547744/ble_probe.py": {
+      "url": "https://cdn.hackaday.io/files/2079418896547744/ble_probe.py",
+      "downloaded_from": "https://cdn.hackaday.io/files/2079418896547744/ble_probe.py",
+      "storage": "git",
+      "path": "assets/faa3cab2_ble_probe.py",
+      "name": "ble_probe.py",
+      "sha256": "a8ad09a72f9521c384d15ee736a5464f66f9ad994842577035dce589e87d59b3",
+      "size": 15735
+    },
+    "207941:https://cdn.hackaday.io/files/2079418896547744/pico_debugprobe_to_efr32fg22_gm40_en_us.svg": {
+      "url": "https://cdn.hackaday.io/files/2079418896547744/pico_debugprobe_to_efr32fg22_gm40_en_us.svg",
+      "downloaded_from": "https://cdn.hackaday.io/files/2079418896547744/pico_debugprobe_to_efr32fg22_gm40_en_us.svg",
+      "storage": "git",
+      "path": "assets/1e2cacba_pico_debugprobe_to_efr32fg22_gm40_en_us.svg",
+      "name": "pico_debugprobe_to_efr32fg22_gm40_en_us.svg",
+      "sha256": "1a5a5d433f134531c190c6f018a9af811f575f19a75e3fc6c600540d814eb43c",
+      "size": 23441
+    },
+    "207941:https://cdn.hackaday.io/files/2079418896547744/pogo_both.stl": {
+      "url": "https://cdn.hackaday.io/files/2079418896547744/pogo_both.stl",
+      "downloaded_from": "https://cdn.hackaday.io/files/2079418896547744/pogo_both.stl",
+      "storage": "git",
+      "path": "assets/1212574c_pogo_both.stl",
+      "name": "pogo_both.stl",
+      "sha256": "de77ecb37157b98724ce9ba0e43f2350c2179b4f842bccb41a96890e8b3e5b72",
+      "size": 207684
+    },
+    "207941:https://cdn.hackaday.io/files/2079418896547744/pogo_case.stl": {
+      "url": "https://cdn.hackaday.io/files/2079418896547744/pogo_case.stl",
+      "downloaded_from": "https://cdn.hackaday.io/files/2079418896547744/pogo_case.stl",
+      "storage": "git",
+      "path": "assets/d79c1946_pogo_case.stl",
+      "name": "pogo_case.stl",
+      "sha256": "58fb0e3f2ae315058fbdf05872e52338c1292b5f8e6c9547d256d88393469ff3",
+      "size": 69084
+    },
+    "207941:https://cdn.hackaday.io/files/2079418896547744/pogo_lid.stl": {
+      "url": "https://cdn.hackaday.io/files/2079418896547744/pogo_lid.stl",
+      "downloaded_from": "https://cdn.hackaday.io/files/2079418896547744/pogo_lid.stl",
+      "storage": "git",
+      "path": "assets/9476044b_pogo_lid.stl",
+      "name": "pogo_lid.stl",
+      "sha256": "d27113ba31afb770c002d6302c552bc997cd79bd5cdf6bfba3d0b7d6ca34de69",
+      "size": 138684
+    },
+    "207941:https://cdn.hackaday.io/files/2079418896547744/v300_unlock.py": {
+      "url": "https://cdn.hackaday.io/files/2079418896547744/v300_unlock.py",
+      "downloaded_from": "https://cdn.hackaday.io/files/2079418896547744/v300_unlock.py",
+      "storage": "git",
+      "path": "assets/99420b95_v300_unlock.py",
+      "name": "v300_unlock.py",
+      "sha256": "a6fb64e8a26212e71922de1dee61dc5cfb87714e5210090476080d6fab15a452",
+      "size": 5863
+    },
+    "207941:https://cdn.hackaday.io/images/1117031798311025874.png": {
+      "url": "https://cdn.hackaday.io/images/1117031798311025874.png",
+      "downloaded_from": "https://cdn.hackaday.io/images/1117031798311025874.png",
+      "storage": "git",
+      "path": "assets/4936e459_1117031798311025874.png",
+      "name": "1117031798311025874.png",
+      "sha256": "b616da53c368e13460ff70ebd2a459aab89170f4e24a125ae3099da2db9382ea",
+      "size": 7667
+    },
+    "207941:https://cdn.hackaday.io/images/2137641798317918517.jpg": {
+      "url": "https://cdn.hackaday.io/images/2137641798317918517.jpg",
+      "downloaded_from": "https://cdn.hackaday.io/images/2137641798317918517.jpg",
+      "storage": "git",
+      "path": "assets/503ef381_2137641798317918517.jpg",
+      "name": "2137641798317918517.jpg",
+      "sha256": "56bb08d6562088e732f7faccbac6988f565c89cbd614517e9070b12a26589951",
+      "size": 57762
+    },
+    "207941:https://cdn.hackaday.io/images/314361798300305563.jpg": {
+      "url": "https://cdn.hackaday.io/images/314361798300305563.jpg",
+      "downloaded_from": "https://cdn.hackaday.io/images/314361798300305563.jpg",
+      "storage": "git",
+      "path": "assets/15bc66c3_314361798300305563.jpg",
+      "name": "314361798300305563.jpg",
+      "sha256": "7ae17e08f0b716d8296d6fa9c32ee9b026035c645c5d96e8c6c8d8eec4f2a683",
+      "size": 194636
+    },
+    "207941:https://cdn.hackaday.io/images/3710921798299778875.jpg": {
+      "url": "https://cdn.hackaday.io/images/3710921798299778875.jpg",
+      "downloaded_from": "https://cdn.hackaday.io/images/3710921798299778875.jpg",
+      "storage": "git",
+      "path": "assets/1af70a69_3710921798299778875.jpg",
+      "name": "3710921798299778875.jpg",
+      "sha256": "f0444a8dc42690e4ee8768c48eec96b16b937a4e124d38f6f35262c82eb015cd",
+      "size": 80825
+    },
+    "207941:https://cdn.hackaday.io/images/4113531798300264483.jpg": {
+      "url": "https://cdn.hackaday.io/images/4113531798300264483.jpg",
+      "downloaded_from": "https://cdn.hackaday.io/images/4113531798300264483.jpg",
+      "storage": "git",
+      "path": "assets/51650c8c_4113531798300264483.jpg",
+      "name": "4113531798300264483.jpg",
+      "sha256": "aad85e19fd28dd1029f863c875b4975ed9260307231aa3c0443af04c916c0503",
+      "size": 66383
+    },
+    "207941:https://cdn.hackaday.io/images/5533731798318219977.jpg": {
+      "url": "https://cdn.hackaday.io/images/5533731798318219977.jpg",
+      "downloaded_from": "https://cdn.hackaday.io/images/5533731798318219977.jpg",
+      "storage": "git",
+      "path": "assets/4e26e3b6_5533731798318219977.jpg",
+      "name": "5533731798318219977.jpg",
+      "sha256": "7e8a1e9b87627b4aaee9cc3d1305918978cbbb17154c9d6d0f36ee2bfa8dd88a",
+      "size": 1858036
+    },
+    "207941:https://cdn.hackaday.io/images/6367681798311287268.png": {
+      "url": "https://cdn.hackaday.io/images/6367681798311287268.png",
+      "downloaded_from": "https://cdn.hackaday.io/images/6367681798311287268.png",
+      "storage": "git",
+      "path": "assets/ebf551c4_6367681798311287268.png",
+      "name": "6367681798311287268.png",
+      "sha256": "2172f6b52920d97ef526a3325fd72ac9074889b14d16abff1060af716d214274",
+      "size": 242235
+    },
+    "207941:https://cdn.hackaday.io/images/9235581798299997430.jpg": {
+      "url": "https://cdn.hackaday.io/images/9235581798299997430.jpg",
+      "downloaded_from": "https://cdn.hackaday.io/images/9235581798299997430.jpg",
+      "storage": "git",
+      "path": "assets/d0ce57fe_9235581798299997430.jpg",
+      "name": "9235581798299997430.jpg",
+      "sha256": "dfb1fa0073530ca10299f113cc03e3852dcb6da659c153618e1cd316169b2d86",
+      "size": 201009
+    },
+    "207941:https://cdn.hackaday.io/images/9637081798299592278.jpg": {
+      "url": "https://cdn.hackaday.io/images/9637081798299592278.jpg",
+      "downloaded_from": "https://cdn.hackaday.io/images/9637081798299592278.jpg",
+      "storage": "git",
+      "path": "assets/8a8a48da_9637081798299592278.jpg",
+      "name": "9637081798299592278.jpg",
+      "sha256": "4840900e068867e3f67249b0da582dc1893af610608b80b416f38c02086fe11f",
+      "size": 240965
+    },
+    "207941:https://cdn.hackaday.io/images/965021798299653784.jpg": {
+      "url": "https://cdn.hackaday.io/images/965021798299653784.jpg",
+      "downloaded_from": "https://cdn.hackaday.io/images/965021798299653784.jpg",
+      "storage": "git",
+      "path": "assets/7fc719cf_965021798299653784.jpg",
+      "name": "965021798299653784.jpg",
+      "sha256": "db9d30540643aeb6053dab42cbc682b7b30818fcdd4f0e32c11d1441444b280c",
+      "size": 95578
+    },
+    "207941:https://cdn.hackaday.io/images/9988711798298045263.png": {
+      "url": "https://cdn.hackaday.io/images/9988711798298045263.png",
+      "downloaded_from": "https://cdn.hackaday.io/images/9988711798298045263.png",
+      "storage": "git",
+      "path": "assets/e7f943fb_9988711798298045263.png",
+      "name": "9988711798298045263.png",
+      "sha256": "348544a9bf09660f393d15fccd49860b5455605cdefe209524d7e9bfd410e390",
+      "size": 135817
     }
   }
 }

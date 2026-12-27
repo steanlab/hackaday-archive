@@ -1,0 +1,38 @@
+[
+  {
+    "name": "pogo_lid.stl",
+    "description": "6 mm keyed lid for 5x P75 pogo pins (1.22 mm holes) with engraved VCC, GND, RST, CLK, DIO, and ANT labels. Print this part first to verify pad alignment before printing the body. Standard Tesselated Geometry - 135.43 kB - 12/26/2026 at 20:39",
+    "meta": "",
+    "url": "https://cdn.hackaday.io/files/2079418896547744/pogo_lid.stl"
+  },
+  {
+    "name": "pogo_case.stl",
+    "description": "Support-free slotted body for the 0.65 mm SES-imagotag V300 (EDG3-0590A) PCB, featuring an entry lead-in funnel, antenna-end stop, and bottom counterbores for 3x M3x16 nylon support screws. Standard Tesselated Geometry - 67.46 kB - 12/26/2026 at 20:39",
+    "meta": "",
+    "url": "https://cdn.hackaday.io/files/2079418896547744/pogo_case.stl"
+  },
+  {
+    "name": "pogo_both.stl",
+    "description": "Exploded 3D assembly view combining both body and lid for visual reference (lid floats 5 mm above body, so print pogo_case_body.stl and pogo_case_lid.stl separately). Standard Tesselated Geometry - 202.82 kB - 12/26/2026 at 20:38",
+    "meta": "",
+    "url": "https://cdn.hackaday.io/files/2079418896547744/pogo_both.stl"
+  },
+  {
+    "name": "v300_unlock.py",
+    "description": "Unlocks factory-locked EFR32FG22 tags over Silicon Labs DCI on AP1 before flashing Gecko Slide x-python - 5.73 kB - 12/26/2026 at 18:44",
+    "meta": "",
+    "url": "https://cdn.hackaday.io/files/2079418896547744/v300_unlock.py"
+  },
+  {
+    "name": "ble_probe.py",
+    "description": "Host-side Python utility using pyOCD and a CMSIS-DAP probe to flash the combined Gecko Slide firmware image (gecko-slide-full-v*.bin) to address 0x00000 and read live diagnostics over SWD x-python - 15.37 kB - 12/26/2026 at 18:44",
+    "meta": "",
+    "url": "https://cdn.hackaday.io/files/2079418896547744/ble_probe.py"
+  },
+  {
+    "name": "pico_debugprobe_to_efr32fg22_gm40_en_us.svg",
+    "description": "Wiring a Raspberry Pi Pico (Debugprobe) to an EFR32FG22C121F256GM40 for SWD programming svg+xml - 22.89 kB - 12/26/2026 at 18:43",
+    "meta": "",
+    "url": "https://cdn.hackaday.io/files/2079418896547744/pico_debugprobe_to_efr32fg22_gm40_en_us.svg"
+  }
+]

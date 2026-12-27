@@ -1,0 +1,48 @@
+{
+  "links": [
+    {
+      "title": "GitHub Repository (Firmware, Bootloader, Tools)",
+      "url": "https://github.com/steanlab/gecko-slide"
+    },
+    {
+      "title": "Gecko Slide Web Bluetooth Control Page (PWA)",
+      "url": "https://steanlab.github.io/gecko-slide/"
+    },
+    {
+      "title": "Hardware Reverse Engineering Notes",
+      "url": "https://github.com/steanlab/gecko-slide/blob/main/docs/HARDWARE.md"
+    },
+    {
+      "title": "Factory Tag Unlock Guide",
+      "url": "https://github.com/steanlab/gecko-slide/blob/main/docs/FACTORY_TAG.md"
+    },
+    {
+      "title": "Gecko Slide on Hackster.io",
+      "url": "https://www.hackster.io/steanlab/gecko-slide-open-firmware-for-ses-v300-5-9-bwry-82dd8f"
+    }
+  ],
+  "tags": [
+    "hardware",
+    "ongoing project",
+    "e-paper",
+    "pervasive displays",
+    "epaper",
+    "Esl",
+    "electronic shelf label",
+    "SES Imagotag",
+    "SES",
+    "v300",
+    "vusion",
+    "efr32fg22",
+    "ble",
+    "WEB BLUETOOTH",
+    "nfc",
+    "ntag",
+    "Pwa",
+    "bwry",
+    "reverse engineering",
+    "hardware hacking",
+    "bootloader",
+    "ota"
+  ]
+}
