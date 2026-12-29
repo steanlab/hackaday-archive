@@ -151,7 +151,7 @@
 
             <div class="description-metainfo">
                 <span class="identity-card" data-id="1917002"><a href="/steanlab"><img     src="https://cdn.hackaday.io/images/resize/24x24/9917201794737289560.jpg"     alt="siarhei-besarab" />Siarhei Besarab</a></span> <!--&bull;
-                <span class='time-card' style='margin: 0' title='12/25/2026 at 15:27'>2 days ago</span>-->
+                <span class='time-card' style='margin: 0' title='12/25/2026 at 15:27'>4 days ago</span>-->
             </div>
 
         </div>
@@ -177,7 +177,7 @@
             <li class="active hfr-is-capitalized">
                 
                     <a href="/project/207941/logs">
-                        logs <span>1</span>
+                        logs <span>2</span>
                     </a>
                 
             </li>
@@ -220,10 +220,98 @@
         
         <li>
             <h3 class="element-title">
+                <a href="/project/207941/log/254736-ble-on-a-proprietary-only-efr32fg22-and-debugging-150-us-timings-without-an-ellisys">BLE on a &#34;Proprietary-Only&#34; EFR32FG22 and Debugging 150 us Timings Without an Ellisys</a>
+                
+            </h3>
+            <small class="authorship"><span class='time-card' style='margin: 0' title='12/28/2026 at 11:19'>a day ago</span>  &bull;
+                <a class="gray-link" href="/project/207941/log/254736#discussion-list">
+                    0 comments
+                </a>
+                </small>
+            <div style="position:relative">
+                <div id="post-body-254736"><p><span class="ng-star-inserted">Since publishing Gecko Slide, two technical questions have kept coming up in the embedded threads. One is about how Bluetooth Low Energy works at all on a chip listed strictly as proprietary, and the other is how the connection timings and encryption were handled without soldering on a different MCU or using a commercial protocol analyzer.</span><span class="ng-star-inserted"></span></p>
+
+<h2><span class="ng-star-inserted">EFR32FG22 and the Missing Official BLE Stack<br><br></span></h2><blockquote><span class="ng-star-inserted">FG22 shouldn&#x2019;t be BLE capable. AFAIK it&#x2019;s proprietary only and you should need a BG22 for BLE. I&#x2019;m not sure why this even works</span></blockquote>
+
+<p><span class="ng-star-inserted">On Silicon Labs product pages and datasheets, the EFR32FG22 is indeed listed under Proprietary wireless only, while the official Bluetooth SDK is locked to the BG22 and MG22 parts. However, the FG22, BG22, and MG22 all belong to the same EFR32xG22 Series 2 silicon family and share the exact same 2.4 GHz radio peripheral with a 1 Mbps GFSK physical layer.</span></p>
+
+<p><span class="ng-star-inserted">Crucially, Silicon Labs&apos; low-level RAIL library still runs its BLE PHY helper functions on the FG22, and RAIL_SupportsProtocolBLE returns true on real hardware. Calling RAIL_BLE_Init, RAIL_BLE_ConfigPhy1MbpsViterbi, and RAIL_BLE_ConfigChannelRadioParams lets the radio accelerator handle whitening, CRC generation, and channel frequency mapping. Everything above the physical packet level had to be written from scratch in bare-metal C inside ble_ll.c and ble_att.c, covering advertising, CONNECT_IND parsing, channel hopping, connection window anchoring, SN and NESN acknowledgment tracking, link-layer control PDUs, L2CAP framing, and the ATT/GATT server.</span><span class="ng-star-inserted"><br><br></span></p>
+
+<h2><span class="ng-star-inserted">Why Not Swap a BG22, Skipping Encryption, and Catching 150 us Timings Without an Ellisys<br><br></span></h2><blockquote><span class="ng-star-inserted">A simpler solution for the BLE stack is to have just bought a BG22 fora few $ which is a drop-in replacement for the FG22 and is BLE capable. Nice project. I&apos;m curious how much trouble you had to go through (even with A) getting a BLE stack set up on proprietary. BLE timing is pretty tough to get right and radio RX/TX transition times can be quite significant. You would have also had to manage BLE encryption yourself too. Catching an unencrypted advertising packet is one thing, maintaining a connection is quite a task though. Without something like an Ellisys I&apos;m surprised you got it working.<br><br></span></blockquote><p><span class="ng-star-inserted"></span><br><span class="ng-star-inserted">Swapping in a pin-compatible QFN40 BG22 makes total sense on a custom board, yet it defeats the main goal of Gecko Slide, which is a zero-soldering, software-only workflow for sealed retail tags using a 3D-printable pogo-pin fixture. As for link-layer encryption and SMP, I intentionally left them out to keep the bare-metal stack minimal within the 32 KB SRAM budget. Instead, physical security lives out-of-band on the onboard NXP NTAG I2C plus chip, meaning you have to physically tap the tag with a phone to wake BLE from EM2 sleep and authorize sensitive actions such as OTA updates.</span></p>
+
+<p><span class="ng-star-inserted">On the timing side, a live BLE connection demands answering the master within a 150 microsecond RX-to-TX turnaround window and landing reliably on the next hopped channel every 18.75 ms. In Gecko Slide, the 150 microsecond turnaround runs in hardware through RAIL_SetRxTransitions and RAIL_SetStateTiming. The firmware measures actual RX-end to TX-start timestamps and self-tunes rxToTx, locking the on-air turnaround consistently between 150 and 152 microseconds.</span></p>
+
+<p><span class="ng-star-inserted">Debugging the connection state machine without a commercial BLE analyzer was tricky because pausing the Cortex-M33 with breakpoints drops the link immediately. Instead, I added a diagnostic struct (g_diag, framed in SRAM by magic words BLE2 and 2END) and wrote a host script, tools/ble_probe.py, that connects over SWD through pyOCD in non-halting attach mode every two seconds. While the tag keeps talking to nRF Connect on a phone, the script dumps all 32 KB of RAM without halting the CPU. Inside g_diag, a 24-slot circular ring buffer (evlog) timestamps radio interrupts such as SYNC1, RX_PKT, TX_STARTED, TX_SENT, and RX_TIMEOUT to the microsecond, alongside a 32-entry packet exchange trace and anchor drift bounds. Before touching real hardware, the SN and NESN state machine was also verified in a Python simulator (tools/ll_sim.py) with up to 60 percent packet loss in both directions.</span></p>
+
+<p><span class="ng-star-inserted">Here is the core non-halting SWD reader and microsecond event decoder from tools/ble_probe.py:</span></p><p><span class="ng-star-inserted"></span></p><pre class="hljs python"><span class="hljs-function"><span class="hljs-keyword">def</span> <span class="hljs-title">find_struct</span><span class="hljs-params">(target)</span>:</span>
+    ram = bytes(target.read_memory_block8(<span class="hljs-number">0x20000000</span>, <span class="hljs-number">0x8000</span>))
+    pos = ram.find(struct.pack(<span class="hljs-string">&apos;&lt;I&apos;</span>, MAGIC))
+    <span class="hljs-keyword">while</span> pos &gt;= <span class="hljs-number">0</span>:
+        size = struct.unpack_from(<span class="hljs-string">&apos;&lt;I&apos;</span>, ram, pos + <span class="hljs-number">4</span>)[<span class="hljs-number">0</span>]
+        <span class="hljs-keyword">if</span> <span class="hljs-number">128</span> &lt;= size &lt;= <span class="hljs-number">2048</span> <span class="hljs-keyword">and</span> ram[pos + size - <span class="hljs-number">4</span>:pos + size] == <span class="hljs-string">b&apos;2END&apos;</span>:
+            <span class="hljs-keyword">return</span> <span class="hljs-number">0x20000000</span> + pos, size
+        pos = ram.find(struct.pack(<span class="hljs-string">&apos;&lt;I&apos;</span>, MAGIC), pos + <span class="hljs-number">4</span>)
+    <span class="hljs-keyword">return</span> <span class="hljs-keyword">None</span>, <span class="hljs-keyword">None</span>
+
+<span class="hljs-comment"># Inside main(): connect with c (no CPU halt), then decode evlog:</span>
+n = min(d[<span class="hljs-string">&apos;evlog_pos&apos;</span>], EVLOG_N)
+first = d[<span class="hljs-string">&apos;evlog_pos&apos;</span>] - n
+prev = <span class="hljs-keyword">None</span>
+t0 = <span class="hljs-keyword">None</span>
+<span class="hljs-keyword">for</span> k <span class="hljs-keyword">in</span> range(n):
+    t, lo, hi = d[<span class="hljs-string">&apos;evlog&apos;</span>][(first + k) % EVLOG_N]
+    <span class="hljs-keyword">if</span> t0 <span class="hljs-keyword">is</span> <span class="hljs-keyword">None</span>:
+        t0 = t
+    print(<span class="hljs-string">&apos;   %9d %s  %s&apos;</span> % (
+        (t - t0) &amp; <span class="hljs-number">0xFFFFFFFF</span> <span class="hljs-keyword">if</span> t &gt;= t0 <span class="hljs-keyword">else</span> t - t0,
+        <span class="hljs-string">&apos;       &apos;</span> <span class="hljs-keyword">if</span> prev <span class="hljs-keyword">is</span> <span class="hljs-keyword">None</span> <span class="hljs-keyword">else</span> <span class="hljs-string">&apos;+%-6d&apos;</span> % ((t - prev) &amp; <span class="hljs-number">0xFFFFFFFF</span>),
+        ev_names(lo, hi)
+    ))
+    prev = t</pre><p>&#xA0;That live microsecond trace paid off right away. Early connections kept dying around 59 ms just before sending a reply, looking at first like a turnaround failure. Inspecting the dumped timestamps uncovered an unsigned integer wrap whenever the main loop subtracted a fresh RX timestamp written inside the radio interrupt, turning a tiny negative offset into a four-billion-microsecond supervision timeout. Switching that delta to signed arithmetic stabilized connections immediately, yielding clean microsecond traces like this while talking to nRF Connect (where TX_STARTED fires as the transmitter begins ramping and RAIL hardware timestamps verify the 150 to 152 us on-air gap):</p><pre class="hljs sql">mode: ScheduleRx | events with master heard but no answer sent (rx_no_tx): 0 | anchors rejected 0 | windows skipped (catch-up) 0
+connection age 27 ms at last <span class="hljs-keyword">end</span>, silence <span class="hljs-keyword">before</span> <span class="hljs-keyword">end</span> <span class="hljs-number">0</span> ms | anchor <span class="hljs-keyword">error</span> vs estimate: <span class="hljs-keyword">min</span> <span class="hljs-number">1252</span> <span class="hljs-keyword">max</span> <span class="hljs-number">1252</span> us
+<span class="hljs-keyword">last</span> RAIL <span class="hljs-keyword">events</span> (oldest <span class="hljs-keyword">first</span>):
+           <span class="hljs-number">0</span>          SCHED_RX_START
+        <span class="hljs-number">1638</span> +<span class="hljs-number">1638</span>    SYNC1
+        <span class="hljs-number">1751</span> +<span class="hljs-number">113</span>     RX_PKT
+        <span class="hljs-number">1861</span> +<span class="hljs-number">110</span>     TX_STARTED
+        <span class="hljs-number">1962</span> +<span class="hljs-number">101</span>     TX_SENT
+        <span class="hljs-number">2819</span> +<span class="hljs-number">857</span>     RX_TIMEOUT
+       <span class="hljs-number">19997</span> +<span class="hljs-number">17178</span>   SCHED_RX_START
+       <span class="hljs-number">20385</span> +<span class="hljs-number">388</span>     SYNC1
+       <span class="hljs-number">20450</span> +<span class="hljs-number">65</span>      RX_PKT</pre><p>&#xA0;After fixing the signed timestamp comparison, the very same monitor showed active channel hopping, connection parameter updates, a 150 to 152 us turnaround, and steady event cycles with zero TX failures:</p><pre class="hljs perl">RAIL <span class="hljs-number">2.16</span>.<span class="hljs-number">1</span>   <span class="hljs-keyword">state</span>: CONNECTED   firmware running
+parameters: interval <span class="hljs-number">18.75</span> ms, timeout <span class="hljs-number">5000</span> ms, latency <span class="hljs-number">0</span>, hop <span class="hljs-number">5</span>, AA <span class="hljs-number">0xaf9a9ddb</span>, CRCinit <span class="hljs-number">0x73eb67</span>, channel <span class="hljs-keyword">map</span> <span class="hljs-number">1</span>fffffffff
+events: armed <span class="hljs-number">199</span>, master heard in <span class="hljs-number">195</span>, missed <span class="hljs-number">4</span> | event counter <span class="hljs-number">198</span> | updates applied <span class="hljs-number">2</span>, channel maps <span class="hljs-number">0</span>
+packets: received <span class="hljs-number">324</span> good, <span class="hljs-number">23</span> bad, <span class="hljs-number">6</span> repeated | <span class="hljs-keyword">our</span> TX <span class="hljs-number">195</span> sent, <span class="hljs-number">0</span> failed | rx timeouts <span class="hljs-number">198</span> | FIFO overflow <span class="hljs-number">0</span> | <span class="hljs-keyword">our</span> packets acked <span class="hljs-number">188</span>, <span class="hljs-keyword">not</span> acked <span class="hljs-number">4</span>
+LL control received <span class="hljs-number">5</span>, answers <span class="hljs-number">2</span>, <span class="hljs-keyword">last</span>: CONNECTION_UPDATE_IND  <span class="hljs-number">00</span> <span class="hljs-number">03</span> <span class="hljs-number">02</span> <span class="hljs-number">00</span> <span class="hljs-number">27</span> <span class="hljs-number">00</span> <span class="hljs-number">00</span> <span class="hljs-number">00</span> f4 <span class="hljs-number">01</span> c9 <span class="hljs-number">00</span>
+<span class="hljs-keyword">last</span> exchanges (newest first): TX ch33 hdr <span class="hljs-number">01</span> len  <span class="hljs-number">2</span> A=<span class="hljs-number">188</span> | RX ch33 hdr <span class="hljs-number">01</span> len  <span class="hljs-number">0</span> A=<span class="hljs-number">188</span> | TX ch28 hdr <span class="hljs-number">01</span> len  <span class="hljs-number">2</span> A=<span class="hljs-number">187</span> | RX ch28 hdr 0d len  <span class="hljs-number">0</span> A=<span class="hljs-number">187</span> | TX ch23 hdr <span class="hljs-number">01</span> len  <span class="hljs-number">2</span> A=<span class="hljs-number">186</span> | RX ch23 hdr <span class="hljs-number">03</span> len <span class="hljs-number">12</span> A=<span class="hljs-number">186</span>
+main loop: <span class="hljs-number">836379</span> polls, longest gap between polls <span class="hljs-number">148</span> us | late polled starts <span class="hljs-number">0</span> | sync words seen <span class="hljs-number">196</span> | radio <span class="hljs-keyword">state</span> now <span class="hljs-number">0x1</span>
+<span class="hljs-keyword">last</span> RAIL events (oldest first):
+           <span class="hljs-number">0</span>          RX_PKT
+         <span class="hljs-number">117</span> +<span class="hljs-number">117</span>     TX_STARTED
+         <span class="hljs-number">219</span> +<span class="hljs-number">102</span>     TX_SENT
+        <span class="hljs-number">1078</span> +<span class="hljs-number">859</span>     RX_TIMEOUT
+       <span class="hljs-number">48594</span> +<span class="hljs-number">47516</span>   SYNC1
+       <span class="hljs-number">48748</span> +<span class="hljs-number">154</span>     RX_PKT
+       <span class="hljs-number">48865</span> +<span class="hljs-number">117</span>     TX_STARTED
+       <span class="hljs-number">48967</span> +<span class="hljs-number">102</span>     TX_SENT
+       <span class="hljs-number">49825</span> +<span class="hljs-number">858</span>     RX_TIMEOUT
+       <span class="hljs-number">97343</span> +<span class="hljs-number">47518</span>   SYNC1
+       <span class="hljs-number">97497</span> +<span class="hljs-number">154</span>     RX_PKT
+       <span class="hljs-number">97614</span> +<span class="hljs-number">117</span>     TX_STARTED
+       <span class="hljs-number">97716</span> +<span class="hljs-number">102</span>     TX_SENT
+       <span class="hljs-number">98574</span> +<span class="hljs-number">858</span>     RX_TIMEOUT</pre><p>&#xA0;Adding a writable runtime flag (knob_sched) inside the same RAM structure even allowed switching between polled StartRx and scheduled ScheduleRx over SWD without reflashing, and the same live telemetry struct later scaled to debug SPI flash erasing, display refresh stages, and NFC field polling.<span class="ng-star-inserted"></span></p>
+
+</div>
+            </div>
+        </li>
+    
+        
+        <li>
+            <h3 class="element-title">
                 <a href="/project/207941/log/254697-solderless-5-point-pogo-pin-swd-fixture-stl">Solderless 5-Point Pogo-Pin SWD Fixture (STL)</a>
                 
             </h3>
-            <small class="authorship"><span class='time-card' style='margin: 0' title='12/26/2026 at 20:45'>11 hours ago</span>  &bull;
+            <small class="authorship"><span class='time-card' style='margin: 0' title='12/26/2026 at 20:45'>3 days ago</span>  &bull;
                 <a class="gray-link" href="/project/207941/log/254697#discussion-list">
                     0 comments
                 </a>
@@ -312,7 +400,7 @@
   gtag('config', 'G-9XKDJZELWD');
 </script>
 <script>
-    var csrftoken = 'Khpn61MK-FibKbHRACouHAziyY7GCQfDXLA8';
+    var csrftoken = 'eSKRrB2m-Lhr_Te60RF7cJJsvmci_7_zz30g';
 </script>
 
 

@@ -10,7 +10,7 @@
 | [pogo_case.stl](assets/d79c1946_pogo_case.stl) | Support-free slotted body for the 0.65 mm SES-imagotag V300 (EDG3-0590A) PCB, featuring an entry lead-in funnel, antenna-end stop, and bottom counterbores for 3x M3x16 nylon support screws. Standard Tesselated Geometry - 67.46 kB - 12/26/2026 at 20:39 | — | 67.5 KB |
 | [pogo_both.stl](assets/1212574c_pogo_both.stl) | Exploded 3D assembly view combining both body and lid for visual reference (lid floats 5 mm above body, so print pogo_case_body.stl and pogo_case_lid.stl separately). Standard Tesselated Geometry - 202.82 kB - 12/26/2026 at 20:38 | — | 202.8 KB |
 | [v300_unlock.py](assets/99420b95_v300_unlock.py) | Unlocks factory-locked EFR32FG22 tags over Silicon Labs DCI on AP1 before flashing Gecko Slide x-python - 5.73 kB - 12/26/2026 at 18:44 | — | 5.7 KB |
-| [ble_probe.py](assets/faa3cab2_ble_probe.py) | Host-side Python utility using pyOCD and a CMSIS-DAP probe to flash the combined Gecko Slide firmware image (gecko-slide-full-v*.bin) to address 0x00000 and read live diagnostics over SWD x-python - 15.37 kB - 12/26/2026 at 18:44 | — | 15.4 KB |
+| [ble_probe.py](assets/faa3cab2_ble_probe.py) | Host Python tool using pyOCD in attach mode to flash gecko-slide-full and dump live BLE, flash, panel, and NFC telemetry from SRAM without halting the CPU x-python - 15.37 kB - 12/26/2026 at 18:44 | — | 15.4 KB |
 | [pico_debugprobe_to_efr32fg22_gm40_en_us.svg](assets/1e2cacba_pico_debugprobe_to_efr32fg22_gm40_en_us.svg) | Wiring a Raspberry Pi Pico (Debugprobe) to an EFR32FG22C121F256GM40 for SWD programming svg+xml - 22.89 kB - 12/26/2026 at 18:43 | — | 22.9 KB |
 
 ## Изображения из описания, галереи и логов

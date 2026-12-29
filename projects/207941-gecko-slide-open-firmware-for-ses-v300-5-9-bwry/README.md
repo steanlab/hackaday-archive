@@ -151,4 +151,5 @@ Issuing DCI command 0x430F0000 followed by an nRESET pulse and a brief power cyc
 
 ## Project Logs
 
-- [Solderless 5-Point Pogo-Pin SWD Fixture (STL)](logs/001-solderless-5-point-pogo-pin-swd-fixture-stl.md)
+- [BLE on a "Proprietary-Only" EFR32FG22 and Debugging 150 us Timings Without an Ellisys](logs/001-ble-on-a-proprietary-only-efr32fg22-and-debugging-150-us-tim.md)
+- [Solderless 5-Point Pogo-Pin SWD Fixture (STL)](logs/002-solderless-5-point-pogo-pin-swd-fixture-stl.md)

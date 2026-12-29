@@ -49,7 +49,7 @@
       "name": "LibreS3Lite: Open FW for Picooc S3 Lite Scale",
       "summary": "LibreS3Lite rescues Picooc S3 Lite Wi-Fi scales (ESP8266EX revision) from proprietary cloud lock-in and turns them into a fast, 100% local open-source smart scale. Unlike BLE scales needing a nearby phone or proxy, the built-in ESP8266EX talks directly to your network over Wi-Fi in ~1.2 seconds on 4 x AAA batteries using static IP and channel caching. Inside, a Holtek-class LQFP48 weighing MCU samples the load cells and 50 kHz BIA electrodes, then sends raw weight (0.1 kg) and raw impedance (1 Ohm) to the ESP8266EX over 9600 8N1 UART0 (0xAA frames, ~sum checksum, status=6 upload ACK). Includes all recovered BIA formulas (Body Fat, Muscle, Skeletal Muscle, Water, Bone, Protein, Visceral Fat, BMR, Metabolic Age, Ideal Weight) verified against the official app. Supports Home Assistant MQTT Auto-Discovery, multi-user profile matching, JSON Webhooks, openScale sync / Health Connect / Google Fit, Apple Health, CRC-protected LittleFS offline buffering, Captive Portal setup, and LAN/web OTA",
       "cover_path": "./assets/5a1ab9e6_1754781796643955604.jpg",
-      "updated": "",
+      "updated": "1797287324",
       "slug": "207586-libres3lite-open-fw-for-picooc-s3-lite-scale",
       "files_count": 10,
       "assets_count": 19,
@@ -60,7 +60,7 @@
       "name": "Open1603: Polimaster PM1603 IrDA Web App",
       "summary": "The Polimaster PM1603 is a silicone-potted, IP67-rated wristwatch dosimeter built to handle anything from background radiation up to 5 or 10 Sv/h while running for months on a coin cell. Its hardware refuses to age, yet its only interface is 2000s-era IrDA locked to legacy Windows software and a MySQL server. Open1603 replaces that legacy setup with a clean IrDA TinyTP protocol reference and a single-file WebUSB app that runs directly in Android Chrome over USB-OTG (or desktop Chrome/Edge) with SigmaTel STIr4200 adapters like the WBT-3052. Features include live dose and battery diagnostics, multi-unit conversion (uSv, mSv, mrem, mR), clock sync, alarm thresholds, watch menu toggles, and 1000-record history graphing with CSV export. Notes on compatible IrDA chips and microcontroller integration are also included.",
       "cover_path": "./assets/386ba3ef_7769951796918627347.jpg",
-      "updated": "1796919812",
+      "updated": "",
       "slug": "207682-open1603-polimaster-pm1603-irda-web-app",
       "files_count": 11,
       "assets_count": 16,
@@ -82,7 +82,7 @@
       "name": "ZBee350 & ZBee420: 3.5\" BWRY & 4.2\" Zigbee ESLs",
       "summary": "Open-source Zigbee 3.0 Sleepy End Device firmware (pvvx/ZigbeeTLc) turning surplus 3.50\" BWRY and 4.20\" BWR Hanshow ESLs into zero-standby Home Assistant dashboards with native Zigbee2MQTT and ZHA support, needing no BLE proxies or cloud hubs. ZBee350 runs on Polaris Pro 350EQ-HN (480x232 BWRY, JD7966x, HS9118, 1 MiB flash, single 2x CR2450 pack, FM11NT083V NFC, RGB LED). Pads face the front glass, requiring front teardown and RP2040-Zero SWire flashing while protecting 0x0F8000 LUT and 0x0FF000 XTAL trim. ZBee420 supports two 4.20\" 400x300 BWR models with dual CR2450-2P3.0V bays (4 cells total) and battery-bay pad access (no teardown). Green XL-3N@ (HSEL5104_2M_69_01) uses TLSR8359 (512 KiB), NT082C NFC, PC5 reed, and USB-UART. Black 420R-N (HSEL5_04_20M_33) uses a single HS9118 (1 MiB), SSD1683, and RP2040 SWire (flash_zbee.py). Both deliver 7 layouts (0xFC00), 32 icons, rotation, LZ4 custom graphics, and OTA.",
       "cover_path": "./assets/706e888e_8494101797950647394.png",
-      "updated": "",
+      "updated": "1798201822",
       "slug": "207886-zbee350-zbee420-3-5-bwry-4-2-zigbee-esls",
       "files_count": 6,
       "assets_count": 29,
@@ -93,11 +93,11 @@
       "name": "Gecko Slide: Open Firmware for SES V300 5.9\" BWRY",
       "summary": "Gecko Slide (formerly SESoid) turns the SES-imagotag V300 (GU510, EDG3-0590A) 5.9-inch 4-color e-paper shelf label into a standalone slideshow frame controlled via Web Bluetooth with no gateway or cloud. The board packs an EFR32FG22 (Flex Gecko Series 2) Cortex-M33 MCU at 38.4 MHz (256 KB flash, 32 KB RAM), HFXO and 32.768 kHz LFXO crystals, a PDi 720x256 BWRY display (0x0D04), a Winbond 512 KiB SPI NOR flash (EF 40 13), and a GPIO-powered NXP NTAG I2C plus NFC chip on five parallel CR2450 cells. Factory tags unlock via SWD DCI. With no buttons or LEDs, NFC field-detect wakes the tag from EM2 sleep, opens BLE windows, and unlocks sensitive actions like fail-safe A/B OTA updates. A custom bare-metal BLE link layer runs directly on RAIL while a single-file PWA handles dot-gain dithering, streaming uploads, and NDEF writing.",
       "cover_path": "./assets/4e26e3b6_5533731798318219977.jpg",
-      "updated": "1798318242",
+      "updated": "",
       "slug": "207941-gecko-slide-open-firmware-for-ses-v300-5-9-bwry",
       "files_count": 6,
       "assets_count": 17,
-      "logs_count": 1
+      "logs_count": 2
     }
   },
   "assets_cache": {

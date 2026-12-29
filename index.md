@@ -68,4 +68,4 @@
 
 > Gecko Slide (formerly SESoid) turns the SES-imagotag V300 (GU510, EDG3-0590A) 5.9-inch 4-color e-paper shelf label into a standalone slideshow frame controlled via Web Bluetooth with no gateway or cloud. The board packs an EFR32FG22 (Flex Gecko Series 2) Cortex-M33 MCU at 38.4 MHz (256 KB flash, 32 KB RAM), HFXO and 32.768 kHz LFXO crystals, a PDi 720x256 BWRY display (0x0D04), a Winbond 512 KiB SPI NOR flash (EF 40 13), and a GPIO-powered NXP NTAG I2C plus NFC chip on five parallel CR2450 cells. Factory tags unlock via SWD DCI. With no buttons or LEDs, NFC field-detect wakes the tag from EM2 sleep, opens BLE windows, and unlocks sensitive actions like fail-safe A/B OTA updates. A custom bare-metal BLE link layer runs directly on RAIL while a single-file PWA handles dot-gain dithering, streaming uploads, and NDEF writing.
 
-- **ID**: `207941` | **Файлов**: 6 | **Медиа/ассетов**: 17 | **Логов**: 1 | [Оригинал на Hackaday.io](https://hackaday.io/project/207941)
+- **ID**: `207941` | **Файлов**: 6 | **Медиа/ассетов**: 17 | **Логов**: 2 | [Оригинал на Hackaday.io](https://hackaday.io/project/207941)

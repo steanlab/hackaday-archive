@@ -25,7 +25,7 @@
   },
   {
     "name": "ble_probe.py",
-    "description": "Host-side Python utility using pyOCD and a CMSIS-DAP probe to flash the combined Gecko Slide firmware image (gecko-slide-full-v*.bin) to address 0x00000 and read live diagnostics over SWD x-python - 15.37 kB - 12/26/2026 at 18:44",
+    "description": "Host Python tool using pyOCD in attach mode to flash gecko-slide-full and dump live BLE, flash, panel, and NFC telemetry from SRAM without halting the CPU x-python - 15.37 kB - 12/26/2026 at 18:44",
     "meta": "",
     "url": "https://cdn.hackaday.io/files/2079418896547744/ble_probe.py"
   },

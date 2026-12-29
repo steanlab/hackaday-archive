@@ -21,6 +21,7 @@
 - [Sibling Project (ZBee420 4.2" BWR)](https://github.com/steanlab/ZBee420)
 - [Zigbee2MQTT Native PR #14205 (Merged)](https://github.com/Koenkk/zigbee-herdsman-converters/pull/14205)
 - [Reddit Update (3.5" & 4.2" + Z2M)](https://www.reddit.com/r/homeassistant/comments/1yqxkcw/a_comment_here_convinced_me_to_finish_the_42/)
+- [ZBee213 Turns Surplus Hanshow Price Tags Into Home](https://lockergnome.com/zbee213-hanshow-price-tags-home-assistant-zigbee-displays/)
 
 **Разделы**: [Инструкции по сборке](instructions.md) | [Компоненты (BOM)](bom.md) | [Файлы и медиа](files.md)
 
