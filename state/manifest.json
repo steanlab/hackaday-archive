@@ -5,7 +5,7 @@
       "name": "Zbee154",
       "summary": "ZBee154 turns Hanshow 1.54\"/1.60\" retail price tags (Nebular 154 BWRY, Nebular 154R-N BWR, Stellar Pro-154R-N BWR, and Polaris Pro-160SQ-NP BWRY) into cloud-free Zigbee 3.0 devices for Home Assistant. Built on pvvx/ZigbeeTLc for Telink TLSR8359 and 200×200 BWRY/BWR e-paper panels, it provides: - Cluster 0xFC00 with 5 layouts (classic, sensor, alert, QR, chart), 24 icons, UTF-8 DejaVu Sans fonts (Latin, Cyrillic, Polish, Lithuanian), rotation (0/90/180/270°), dark mode, and red/yellow accents. - On-device QR codes (up to 106 bytes) and 44-point sparkline charts with no bitmap transfers. - NFC tap trigger (FM11NT083V) with double blue LED flash and outgoing Zigbee On/Off Toggle. - Battery reporting, 2550 mV brownout guard, NV flash persistence, OTA, and Zigbee2MQTT / ZHA / HA Blueprints.",
       "cover_path": "./assets/459be369_7181191796397025526.jpg",
-      "updated": "1797948851",
+      "updated": "",
       "slug": "207483-zbee154",
       "files_count": 5,
       "assets_count": 15,
@@ -16,7 +16,7 @@
       "name": "badge437",
       "summary": "badge437 turns a discarded 4.37-inch four-color electronic shelf label Hanshow Nebular Pro 437Q-N (480×176 pixels, Telink TLSR8258) into a wireless picture frame and e-paper badge controlled straight from Chrome or Edge over Web Bluetooth—no vendor gateway or app store needed. The custom firmware stores up to 24 compressed slides in flash, supports 4-color and 8-color dithering from an installable offline PWA control page, cycles slides on a timer or on an NFC phone tap, supports OpenDisplay direct writes, and handles Bluetooth OTA updates with automatic trial-and-rollback protection. Stage 1 requires a one-time wired flash using an RP2040 programmer bridge (backing up the tag's factory flash first); after that, every picture, setting, and firmware update runs wirelessly over Bluetooth. Released binaries, web console, tools, and documentation are free for personal, non-commercial use (source code for the firmware remains closed).",
       "cover_path": "./assets/46f072e1_7850131796132824154.jpg",
-      "updated": "",
+      "updated": "1797013931",
       "slug": "207488-badge437",
       "files_count": 4,
       "assets_count": 10,
@@ -49,7 +49,7 @@
       "name": "LibreS3Lite: Open FW for Picooc S3 Lite Scale",
       "summary": "LibreS3Lite rescues Picooc S3 Lite Wi-Fi scales (ESP8266EX revision) from proprietary cloud lock-in and turns them into a fast, 100% local open-source smart scale. Unlike BLE scales needing a nearby phone or proxy, the built-in ESP8266EX talks directly to your network over Wi-Fi in ~1.2 seconds on 4 x AAA batteries using static IP and channel caching. Inside, a Holtek-class LQFP48 weighing MCU samples the load cells and 50 kHz BIA electrodes, then sends raw weight (0.1 kg) and raw impedance (1 Ohm) to the ESP8266EX over 9600 8N1 UART0 (0xAA frames, ~sum checksum, status=6 upload ACK). Includes all recovered BIA formulas (Body Fat, Muscle, Skeletal Muscle, Water, Bone, Protein, Visceral Fat, BMR, Metabolic Age, Ideal Weight) verified against the official app. Supports Home Assistant MQTT Auto-Discovery, multi-user profile matching, JSON Webhooks, openScale sync / Health Connect / Google Fit, Apple Health, CRC-protected LittleFS offline buffering, Captive Portal setup, and LAN/web OTA",
       "cover_path": "./assets/5a1ab9e6_1754781796643955604.jpg",
-      "updated": "1797287324",
+      "updated": "",
       "slug": "207586-libres3lite-open-fw-for-picooc-s3-lite-scale",
       "files_count": 10,
       "assets_count": 19,
@@ -60,7 +60,7 @@
       "name": "Open1603: Polimaster PM1603 IrDA Web App",
       "summary": "The Polimaster PM1603 is a silicone-potted, IP67-rated wristwatch dosimeter built to handle anything from background radiation up to 5 or 10 Sv/h while running for months on a coin cell. Its hardware refuses to age, yet its only interface is 2000s-era IrDA locked to legacy Windows software and a MySQL server. Open1603 replaces that legacy setup with a clean IrDA TinyTP protocol reference and a single-file WebUSB app that runs directly in Android Chrome over USB-OTG (or desktop Chrome/Edge) with SigmaTel STIr4200 adapters like the WBT-3052. Features include live dose and battery diagnostics, multi-unit conversion (uSv, mSv, mrem, mR), clock sync, alarm thresholds, watch menu toggles, and 1000-record history graphing with CSV export. Notes on compatible IrDA chips and microcontroller integration are also included.",
       "cover_path": "./assets/386ba3ef_7769951796918627347.jpg",
-      "updated": "",
+      "updated": "1796919812",
       "slug": "207682-open1603-polimaster-pm1603-irda-web-app",
       "files_count": 11,
       "assets_count": 16,
@@ -82,18 +82,18 @@
       "name": "ZBee350 & ZBee420: 3.5\" BWRY & 4.2\" Zigbee ESLs",
       "summary": "Open-source Zigbee 3.0 Sleepy End Device firmware (pvvx/ZigbeeTLc) turning surplus 3.50\" BWRY and 4.20\" BWR Hanshow ESLs into zero-standby Home Assistant dashboards with native Zigbee2MQTT and ZHA support, needing no BLE proxies or cloud hubs. ZBee350 runs on Polaris Pro 350EQ-HN (480x232 BWRY, JD7966x, HS9118, 1 MiB flash, single 2x CR2450 pack, FM11NT083V NFC, RGB LED). Pads face the front glass, requiring front teardown and RP2040-Zero SWire flashing while protecting 0x0F8000 LUT and 0x0FF000 XTAL trim. ZBee420 supports two 4.20\" 400x300 BWR models with dual CR2450-2P3.0V bays (4 cells total) and battery-bay pad access (no teardown). Green XL-3N@ (HSEL5104_2M_69_01) uses TLSR8359 (512 KiB), NT082C NFC, PC5 reed, and USB-UART. Black 420R-N (HSEL5_04_20M_33) uses a single HS9118 (1 MiB), SSD1683, and RP2040 SWire (flash_zbee.py). Both deliver 7 layouts (0xFC00), 32 icons, rotation, LZ4 custom graphics, and OTA.",
       "cover_path": "./assets/706e888e_8494101797950647394.png",
-      "updated": "1798201822",
+      "updated": "",
       "slug": "207886-zbee350-zbee420-3-5-bwry-4-2-zigbee-esls",
-      "files_count": 6,
-      "assets_count": 29,
-      "logs_count": 4
+      "files_count": 11,
+      "assets_count": 38,
+      "logs_count": 6
     },
     "207941": {
       "schema_version": 13,
       "name": "Gecko Slide: Open Firmware for SES V300 5.9\" BWRY",
       "summary": "Gecko Slide (formerly SESoid) turns the SES-imagotag V300 (GU510, EDG3-0590A) 5.9-inch 4-color e-paper shelf label into a standalone slideshow frame controlled via Web Bluetooth with no gateway or cloud. The board packs an EFR32FG22 (Flex Gecko Series 2) Cortex-M33 MCU at 38.4 MHz (256 KB flash, 32 KB RAM), HFXO and 32.768 kHz LFXO crystals, a PDi 720x256 BWRY display (0x0D04), a Winbond 512 KiB SPI NOR flash (EF 40 13), and a GPIO-powered NXP NTAG I2C plus NFC chip on five parallel CR2450 cells. Factory tags unlock via SWD DCI. With no buttons or LEDs, NFC field-detect wakes the tag from EM2 sleep, opens BLE windows, and unlocks sensitive actions like fail-safe A/B OTA updates. A custom bare-metal BLE link layer runs directly on RAIL while a single-file PWA handles dot-gain dithering, streaming uploads, and NDEF writing.",
       "cover_path": "./assets/4e26e3b6_5533731798318219977.jpg",
-      "updated": "",
+      "updated": "1798456758",
       "slug": "207941-gecko-slide-open-firmware-for-ses-v300-5-9-bwry",
       "files_count": 6,
       "assets_count": 17,
@@ -1522,6 +1522,87 @@
       "name": "9988711798298045263.png",
       "sha256": "348544a9bf09660f393d15fccd49860b5455605cdefe209524d7e9bfd410e390",
       "size": 135817
+    },
+    "207886:https://cdn.hackaday.io/files/2078868894194624/polaris_420q_all_plate.stl": {
+      "url": "https://cdn.hackaday.io/files/2078868894194624/polaris_420q_all_plate.stl",
+      "downloaded_from": "https://cdn.hackaday.io/files/2078868894194624/polaris_420q_all_plate.stl",
+      "storage": "git",
+      "path": "assets/c881a2ba_polaris_420q_all_plate.stl",
+      "name": "polaris_420q_all_plate.stl",
+      "sha256": "8068509af760aa9ffa9e31fe2ea285300aa923ffb98a1e2daf9b5fdd34347b5d",
+      "size": 846684
+    },
+    "207886:https://cdn.hackaday.io/files/2078868894194624/polaris_420q_insert_drill_a.stl": {
+      "url": "https://cdn.hackaday.io/files/2078868894194624/polaris_420q_insert_drill_a.stl",
+      "downloaded_from": "https://cdn.hackaday.io/files/2078868894194624/polaris_420q_insert_drill_a.stl",
+      "storage": "git",
+      "path": "assets/85ba3e2e_polaris_420q_insert_drill_a.stl",
+      "name": "polaris_420q_insert_drill_a.stl",
+      "sha256": "94a68cac85bfcef512695f3c5b2a1ad6271fb3a00e1b8ed866449556d2f498a0",
+      "size": 149484
+    },
+    "207886:https://cdn.hackaday.io/files/2078868894194624/polaris_420q_insert_drill_b.stl": {
+      "url": "https://cdn.hackaday.io/files/2078868894194624/polaris_420q_insert_drill_b.stl",
+      "downloaded_from": "https://cdn.hackaday.io/files/2078868894194624/polaris_420q_insert_drill_b.stl",
+      "storage": "git",
+      "path": "assets/8e9e269d_polaris_420q_insert_drill_b.stl",
+      "name": "polaris_420q_insert_drill_b.stl",
+      "sha256": "e651889d877038f674ee9d4d01211b7b649095a05fd1f20b52e954625b72b499",
+      "size": 189084
+    },
+    "207886:https://cdn.hackaday.io/files/2078868894194624/polaris_420q_insert_pogo.stl": {
+      "url": "https://cdn.hackaday.io/files/2078868894194624/polaris_420q_insert_pogo.stl",
+      "downloaded_from": "https://cdn.hackaday.io/files/2078868894194624/polaris_420q_insert_pogo.stl",
+      "storage": "git",
+      "path": "assets/45af43a9_polaris_420q_insert_pogo.stl",
+      "name": "polaris_420q_insert_pogo.stl",
+      "sha256": "8656574886b5ec23a72e074b881f168496fa4e89973fb696686c3ee0652a54c9",
+      "size": 155084
+    },
+    "207886:https://cdn.hackaday.io/files/2078868894194624/polaris_420q_insert_slot.stl": {
+      "url": "https://cdn.hackaday.io/files/2078868894194624/polaris_420q_insert_slot.stl",
+      "downloaded_from": "https://cdn.hackaday.io/files/2078868894194624/polaris_420q_insert_slot.stl",
+      "storage": "git",
+      "path": "assets/cf018b14_polaris_420q_insert_slot.stl",
+      "name": "polaris_420q_insert_slot.stl",
+      "sha256": "d4432596cca71a6000de86d90ed5e257e30bad73d934c43e66f20be698416d4b",
+      "size": 92284
+    },
+    "207886:https://cdn.hackaday.io/images/525771798569762924.jpg": {
+      "url": "https://cdn.hackaday.io/images/525771798569762924.jpg",
+      "downloaded_from": "https://cdn.hackaday.io/images/525771798569762924.jpg",
+      "storage": "git",
+      "path": "assets/ba9a962c_525771798569762924.jpg",
+      "name": "525771798569762924.jpg",
+      "sha256": "38a68c5383abfc2d65698fedd11db10a7c877cbc3d2943db2ddcc088f97fc558",
+      "size": 691568
+    },
+    "207886:https://cdn.hackaday.io/images/7246121798540917062.jpg": {
+      "url": "https://cdn.hackaday.io/images/7246121798540917062.jpg",
+      "downloaded_from": "https://cdn.hackaday.io/images/7246121798540917062.jpg",
+      "storage": "git",
+      "path": "assets/8a71f4d5_7246121798540917062.jpg",
+      "name": "7246121798540917062.jpg",
+      "sha256": "4ddf08f41bff5319759a8482143d9d214094eb8c1feb492e63c42d5a9e595f65",
+      "size": 421507
+    },
+    "207886:https://cdn.hackaday.io/images/8472451798569505986.jpg": {
+      "url": "https://cdn.hackaday.io/images/8472451798569505986.jpg",
+      "downloaded_from": "https://cdn.hackaday.io/images/8472451798569505986.jpg",
+      "storage": "git",
+      "path": "assets/7d30b331_8472451798569505986.jpg",
+      "name": "8472451798569505986.jpg",
+      "sha256": "f426026ebd802c92e38389b36a17268fc082d8769ad05ab68753d73b2c6f3f31",
+      "size": 92081
+    },
+    "207886:https://cdn.hackaday.io/images/8482581798570157099.jpg": {
+      "url": "https://cdn.hackaday.io/images/8482581798570157099.jpg",
+      "downloaded_from": "https://cdn.hackaday.io/images/8482581798570157099.jpg",
+      "storage": "git",
+      "path": "assets/125e0405_8482581798570157099.jpg",
+      "name": "8482581798570157099.jpg",
+      "sha256": "92e7c51af65f59770d3b2cfe65d563de2ed1b0efa08258e606db266e0a78bdfd",
+      "size": 400131
     }
   }
 }

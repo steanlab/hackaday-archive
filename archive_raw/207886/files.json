@@ -1,5 +1,35 @@
 [
   {
+    "name": "polaris_420q_all_plate.stl",
+    "description": "Combined print plate containing the main cradle and all four interchangeable inserts oriented flat on the bed for single-job slicing Standard Tesselated Geometry - 826.84 kB - 12/29/2026 at 18:30",
+    "meta": "",
+    "url": "https://cdn.hackaday.io/files/2078868894194624/polaris_420q_all_plate.stl"
+  },
+  {
+    "name": "polaris_420q_insert_slot.stl",
+    "description": "Optional single-slot routing template for cutting one 3.2 mm wide access window across the pad row instead of drilling four separate holes Standard Tesselated Geometry - 90.12 kB - 12/29/2026 at 18:30",
+    "meta": "",
+    "url": "https://cdn.hackaday.io/files/2078868894194624/polaris_420q_insert_slot.stl"
+  },
+  {
+    "name": "polaris_420q_insert_pogo.stl",
+    "description": "Four-pin programming insert aligned to NRST, SWS, VCC, and GND, sized at 11.0 mm total height for standard 16.5 mm P50 or P75 pogo pins. Standard Tesselated Geometry - 151.45 kB - 12/29/2026 at 18:30",
+    "meta": "",
+    "url": "https://cdn.hackaday.io/files/2078868894194624/polaris_420q_insert_pogo.stl"
+  },
+  {
+    "name": "polaris_420q_insert_drill_b.stl",
+    "description": "Second keyed drilling insert holding two metal guide bushings spaced 4.5 mm apart for the SWS and GND pads. Standard Tesselated Geometry - 184.65 kB - 12/29/2026 at 18:30",
+    "meta": "",
+    "url": "https://cdn.hackaday.io/files/2078868894194624/polaris_420q_insert_drill_b.stl"
+  },
+  {
+    "name": "polaris_420q_insert_drill_a.stl",
+    "description": "First keyed drilling insert holding two metal guide bushings spaced 9.0 mm apart for the NRST and VCC pads. Standard Tesselated Geometry - 145.98 kB - 12/29/2026 at 18:30",
+    "meta": "",
+    "url": "https://cdn.hackaday.io/files/2078868894194624/polaris_420q_insert_drill_a.stl"
+  },
+  {
     "name": "diag_350.py",
     "description": "Safe non-destructive SWire diagnostic tool for 3.5&quot; Polaris Pro 350EQ-HN (HSEL4Q_03_50M_46) to detect cracked-glass pin shorts (PA1/PB6/PB7 via areg 0xBD) and verify JD7966x SPI responses (0x70, 0x71, 0x40). x-python - 7.83 kB - 12/22/2026 at 19:44",
     "meta": "",
