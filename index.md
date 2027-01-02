@@ -8,7 +8,7 @@
 ## Проекты
 
 ### [Zbee154](projects/207483-zbee154/README.md)
-![Zbee154](projects/207483-zbee154/assets/459be369_7181191796397025526.jpg)
+![Zbee154](projects/207483-zbee154/assets/f731bb5b_6785721798839997822.jpg)
 
 > ZBee154 turns Hanshow 1.54"/1.60" retail price tags (Nebular 154 BWRY, Nebular 154R-N BWR, Stellar Pro-154R-N BWR, and Polaris Pro-160SQ-NP BWRY) into cloud-free Zigbee 3.0 devices for Home Assistant. Built on pvvx/ZigbeeTLc for Telink TLSR8359 and 200×200 BWRY/BWR e-paper panels, it provides: - Cluster 0xFC00 with 5 layouts (classic, sensor, alert, QR, chart), 24 icons, UTF-8 DejaVu Sans fonts (Latin, Cyrillic, Polish, Lithuanian), rotation (0/90/180/270°), dark mode, and red/yellow accents. - On-device QR codes (up to 106 bytes) and 44-point sparkline charts with no bitmap transfers. - NFC tap trigger (FM11NT083V) with double blue LED flash and outgoing Zigbee On/Off Toggle. - Battery reporting, 2550 mV brownout guard, NV flash persistence, OTA, and Zigbee2MQTT / ZHA / HA Blueprints.
 
@@ -50,7 +50,7 @@
 - **ID**: `207682` | **Файлов**: 11 | **Медиа/ассетов**: 16 | **Логов**: 0 | [Оригинал на Hackaday.io](https://hackaday.io/project/207682)
 
 ### [ZBee213: Zigbee 3.0 for Hanshow Stellar 2.13 ESL](projects/207733-zbee213-zigbee-3-0-for-hanshow-stellar-2-13-esl/README.md)
-![ZBee213: Zigbee 3.0 for Hanshow Stellar 2.13 ESL](projects/207733-zbee213-zigbee-3-0-for-hanshow-stellar-2-13-esl/assets/4f118519_5030321797252230606.jpg)
+![ZBee213: Zigbee 3.0 for Hanshow Stellar 2.13 ESL](projects/207733-zbee213-zigbee-3-0-for-hanshow-stellar-2-13-esl/assets/e7c3cdfb_3205021798840181373.jpg)
 
 > ZBee213 brings native Zigbee 3.0 End Device firmware to Hanshow Stellar Pro-213R-N-E4LW, Stellar-M3N-E31HA, and compatible 2.13-inch (250x122 BWR) TLSR8359 electronic shelf labels (HS_EL5102_1M_62_04 PCB), pairing directly with Zigbee2MQTT and Home Assistant without a dedicated Wi-Fi access point. Building on the ZBee154 (https://github.com/steanlab/ZBee154) and ZBEE437 (https://github.com/steanlab/ZBEE437) projects, it solves the silent screen update failures caused by the Fitipower JD79656 controller and PB7 active-low power control, while also shipping builds for SSD1680 and UC8151/UC8252 revisions. Features include 7 display layouts (classic, sensor, alert, QR, chart, adaptive 4-tile dashboard, and LZ4 custom bitmaps), runtime 0/90/180/270 rotation, 32 icons, multi-language UTF-8 fonts, NFC tap Zigbee toggle, OTA updates, brownout protection, and an RP2040 programmer with backup and variant detection. Source code, releases, and documentation: https://github.com/steanlab/ZBee213
 

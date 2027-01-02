@@ -2,7 +2,7 @@
 
 # ZBee213: Zigbee 3.0 for Hanshow Stellar 2.13 ESL
 
-![ZBee213: Zigbee 3.0 for Hanshow Stellar 2.13 ESL](./assets/4f118519_5030321797252230606.jpg)
+![ZBee213: Zigbee 3.0 for Hanshow Stellar 2.13 ESL](./assets/e7c3cdfb_3205021798840181373.jpg)
 
 - **Original URL**: https://hackaday.io/project/207733-zbee213-zigbee-30-for-hanshow-stellar-213-esl
 - **Summary**: ZBee213 brings native Zigbee 3.0 End Device firmware to Hanshow Stellar Pro-213R-N-E4LW, Stellar-M3N-E31HA, and compatible 2.13-inch (250x122 BWR) TLSR8359 electronic shelf labels (HS_EL5102_1M_62_04 PCB), pairing directly with Zigbee2MQTT and Home Assistant without a dedicated Wi-Fi access point. Building on the ZBee154 (https://github.com/steanlab/ZBee154) and ZBEE437 (https://github.com/steanlab/ZBEE437) projects, it solves the silent screen update failures caused by the Fitipower JD79656 controller and PB7 active-low power control, while also shipping builds for SSD1680 and UC8151/UC8252 revisions. Features include 7 display layouts (classic, sensor, alert, QR, chart, adaptive 4-tile dashboard, and LZ4 custom bitmaps), runtime 0/90/180/270 rotation, 32 icons, multi-language UTF-8 fonts, NFC tap Zigbee toggle, OTA updates, brownout protection, and an RP2040 programmer with backup and variant detection. Source code, releases, and documentation: https://github.com/steanlab/ZBee213
@@ -77,8 +77,8 @@ Links to related projects in the ZBee family:
 
 ## Gallery
 
-![](./assets/c86174d6_2473871797251789915.jpg)
 ![](./assets/c4df3ed3_2610351797449800635.jpg)
+![](./assets/e7c3cdfb_3205021798840181373.jpg)
 ![](./assets/87862088_4297611797352076142.jpg)
 ![](./assets/90c62758_4780051797428165383.jpg)
 ![](./assets/fe3be8e4_4792831797253116183.jpg)

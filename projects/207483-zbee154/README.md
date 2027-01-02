@@ -2,7 +2,7 @@
 
 # Zbee154
 
-![Zbee154](./assets/459be369_7181191796397025526.jpg)
+![Zbee154](./assets/f731bb5b_6785721798839997822.jpg)
 
 - **Original URL**: https://hackaday.io/project/207483-zbee154
 - **Summary**: ZBee154 turns Hanshow 1.54"/1.60" retail price tags (Nebular 154 BWRY, Nebular 154R-N BWR, Stellar Pro-154R-N BWR, and Polaris Pro-160SQ-NP BWRY) into cloud-free Zigbee 3.0 devices for Home Assistant. Built on pvvx/ZigbeeTLc for Telink TLSR8359 and 200×200 BWRY/BWR e-paper panels, it provides: - Cluster 0xFC00 with 5 layouts (classic, sensor, alert, QR, chart), 24 icons, UTF-8 DejaVu Sans fonts (Latin, Cyrillic, Polish, Lithuanian), rotation (0/90/180/270°), dark mode, and red/yellow accents. - On-device QR codes (up to 106 bytes) and 44-point sparkline charts with no bitmap transfers. - NFC tap trigger (FM11NT083V) with double blue LED flash and outgoing Zigbee On/Off Toggle. - Battery reporting, 2550 mV brownout guard, NV flash persistence, OTA, and Zigbee2MQTT / ZHA / HA Blueprints.
@@ -114,8 +114,8 @@ Factory flash dump (optional, very welcome): if you already backed up the full 5
 ![](./assets/7ca87b9f_3120191797948836469.png)
 ![](./assets/2007f405_431631796047992867.jpg)
 ![](./assets/9e572b1b_4783741797006090410.jpg)
-![](./assets/c1bb4d34_598331796398574063.jpg)
 ![](./assets/0ec59ab9_6766901796747893257.jpg)
+![](./assets/f731bb5b_6785721798839997822.jpg)
 ![](./assets/6033525d_7105181796047982603.jpg)
 ![](./assets/459be369_7181191796397025526.jpg)
 

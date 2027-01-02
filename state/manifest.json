@@ -4,8 +4,8 @@
       "schema_version": 13,
       "name": "Zbee154",
       "summary": "ZBee154 turns Hanshow 1.54\"/1.60\" retail price tags (Nebular 154 BWRY, Nebular 154R-N BWR, Stellar Pro-154R-N BWR, and Polaris Pro-160SQ-NP BWRY) into cloud-free Zigbee 3.0 devices for Home Assistant. Built on pvvx/ZigbeeTLc for Telink TLSR8359 and 200×200 BWRY/BWR e-paper panels, it provides: - Cluster 0xFC00 with 5 layouts (classic, sensor, alert, QR, chart), 24 icons, UTF-8 DejaVu Sans fonts (Latin, Cyrillic, Polish, Lithuanian), rotation (0/90/180/270°), dark mode, and red/yellow accents. - On-device QR codes (up to 106 bytes) and 44-point sparkline charts with no bitmap transfers. - NFC tap trigger (FM11NT083V) with double blue LED flash and outgoing Zigbee On/Off Toggle. - Battery reporting, 2550 mV brownout guard, NV flash persistence, OTA, and Zigbee2MQTT / ZHA / HA Blueprints.",
-      "cover_path": "./assets/459be369_7181191796397025526.jpg",
-      "updated": "",
+      "cover_path": "./assets/f731bb5b_6785721798839997822.jpg",
+      "updated": "1798840020",
       "slug": "207483-zbee154",
       "files_count": 5,
       "assets_count": 15,
@@ -16,7 +16,7 @@
       "name": "badge437",
       "summary": "badge437 turns a discarded 4.37-inch four-color electronic shelf label Hanshow Nebular Pro 437Q-N (480×176 pixels, Telink TLSR8258) into a wireless picture frame and e-paper badge controlled straight from Chrome or Edge over Web Bluetooth—no vendor gateway or app store needed. The custom firmware stores up to 24 compressed slides in flash, supports 4-color and 8-color dithering from an installable offline PWA control page, cycles slides on a timer or on an NFC phone tap, supports OpenDisplay direct writes, and handles Bluetooth OTA updates with automatic trial-and-rollback protection. Stage 1 requires a one-time wired flash using an RP2040 programmer bridge (backing up the tag's factory flash first); after that, every picture, setting, and firmware update runs wirelessly over Bluetooth. Released binaries, web console, tools, and documentation are free for personal, non-commercial use (source code for the firmware remains closed).",
       "cover_path": "./assets/46f072e1_7850131796132824154.jpg",
-      "updated": "1797013931",
+      "updated": "",
       "slug": "207488-badge437",
       "files_count": 4,
       "assets_count": 10,
@@ -70,7 +70,7 @@
       "schema_version": 13,
       "name": "ZBee213: Zigbee 3.0 for Hanshow Stellar 2.13 ESL",
       "summary": "ZBee213 brings native Zigbee 3.0 End Device firmware to Hanshow Stellar Pro-213R-N-E4LW, Stellar-M3N-E31HA, and compatible 2.13-inch (250x122 BWR) TLSR8359 electronic shelf labels (HS_EL5102_1M_62_04 PCB), pairing directly with Zigbee2MQTT and Home Assistant without a dedicated Wi-Fi access point. Building on the ZBee154 (https://github.com/steanlab/ZBee154) and ZBEE437 (https://github.com/steanlab/ZBEE437) projects, it solves the silent screen update failures caused by the Fitipower JD79656 controller and PB7 active-low power control, while also shipping builds for SSD1680 and UC8151/UC8252 revisions. Features include 7 display layouts (classic, sensor, alert, QR, chart, adaptive 4-tile dashboard, and LZ4 custom bitmaps), runtime 0/90/180/270 rotation, 32 icons, multi-language UTF-8 fonts, NFC tap Zigbee toggle, OTA updates, brownout protection, and an RP2040 programmer with backup and variant detection. Source code, releases, and documentation: https://github.com/steanlab/ZBee213",
-      "cover_path": "./assets/4f118519_5030321797252230606.jpg",
+      "cover_path": "./assets/e7c3cdfb_3205021798840181373.jpg",
       "updated": "",
       "slug": "207733-zbee213-zigbee-3-0-for-hanshow-stellar-2-13-esl",
       "files_count": 11,
@@ -1603,6 +1603,24 @@
       "name": "8482581798570157099.jpg",
       "sha256": "92e7c51af65f59770d3b2cfe65d563de2ed1b0efa08258e606db266e0a78bdfd",
       "size": 400131
+    },
+    "207733:https://cdn.hackaday.io/images/3205021798840181373.jpg": {
+      "url": "https://cdn.hackaday.io/images/3205021798840181373.jpg",
+      "downloaded_from": "https://cdn.hackaday.io/images/3205021798840181373.jpg",
+      "storage": "git",
+      "path": "assets/e7c3cdfb_3205021798840181373.jpg",
+      "name": "3205021798840181373.jpg",
+      "sha256": "1f0c4caace636cd3b884ceda861028fd8fef64d894bb2cbe5d722f47d3641490",
+      "size": 395238
+    },
+    "207483:https://cdn.hackaday.io/images/6785721798839997822.jpg": {
+      "url": "https://cdn.hackaday.io/images/6785721798839997822.jpg",
+      "downloaded_from": "https://cdn.hackaday.io/images/6785721798839997822.jpg",
+      "storage": "git",
+      "path": "assets/f731bb5b_6785721798839997822.jpg",
+      "name": "6785721798839997822.jpg",
+      "sha256": "515c74f884a1ec7a8ed6b2bdcea66b2b663c6e17e45ff44190d5c645caa05e08",
+      "size": 330211
     }
   }
 }
